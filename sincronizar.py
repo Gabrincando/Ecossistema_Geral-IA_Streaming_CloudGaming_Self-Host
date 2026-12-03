@@ -1,0 +1,265 @@
+"""Valida, recebe e publica os arquivos finais da Oliv’IA. Python 3.9+."""
+
+import argparse
+import hashlib
+import os
+from pathlib import Path, PurePosixPath
+import posixpath
+import re
+import subprocess
+import sys
+import tempfile
+from urllib.parse import unquote, urlsplit
+
+
+PROJETO = "Gabrincando/Ecossistema_Geral-IA_Streaming_CloudGaming_Self-Host"
+OBRIGATORIOS = {
+    "README.md", "AGENTS.md", "PC-PRINCIPAL.md", "DELL.md", "GUARDRAILS.md",
+    "REGISTRO.md", "sincronizar.py", "testar_guardrails.py", ".github/workflows/validar.yml",
+    "testar_sincronizacao.py",
+}
+IMAGEM = "ensaios/amostras/tela-captura.png"
+SHA_IMAGEM = "9d20214d7f7cf21e70f0e6b68cb49d71d3ddb7e6205ccce09d8932baaf505602"
+ENSAIOS = {"ensaios/calibrar_contexto.py", "ensaios/ensaio_busca.py",
+           "ensaios/economia_codex.py", "ensaios/amostra_codex.py"}
+MATERIAIS_ENSAIO = ENSAIOS | {IMAGEM, "ensaios/registro-codex.csv"}
+PERMITIDOS = OBRIGATORIOS | MATERIAIS_ENSAIO | {".gitattributes", ".codex/config.toml"}
+PADROES_PRIVADOS = {
+    "chave privada": r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----",
+    "credencial reconhecível": r"\b(?:gh[pousr]_[a-zA-Z0-9]{30,}|github_pat_[a-zA-Z0-9_]{50,}|sk-(?:proj-)?[a-zA-Z0-9_-]{32,})\b",
+    "credencial incorporada em URL": r"https?://[^\s/@:]+:[^\s/@]+@",
+    "perfil pessoal do Windows": r"(?i)\b[A-Z]:[\\/]Users[\\/](?!Public\b|<|%|\$)[a-z0-9_.-]+",
+    "link de conversa pessoal": r"(?:codex://threads/|chatgpt\.com/(?:c|s|share)/)[a-zA-Z0-9_-]{8,}",
+}
+LINK = re.compile(r'\[[^\]\n]*\]\((?:<([^>\n]+)>|([^\s)]+))(?:\s+"[^"]*")?\)')
+
+
+class Falha(Exception):
+    """Interrompe antes de sobrescrever ou publicar uma edição duvidosa."""
+
+
+def git(raiz, *args, aceitar=(0,)):
+    ambiente = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+    resultado = subprocess.run(["git", *args], cwd=raiz, env=ambiente, capture_output=True)
+    if resultado.returncode not in aceitar:
+        # As mensagens do transporte podem conter URLs autenticadas e valores privados.
+        raise Falha(f"Git falhou em {args[0]} (código {resultado.returncode}). "
+                    "Confira conectividade, acesso, identidade Git e alterações em conflito.")
+    return resultado
+
+
+def oid(raiz, ref):
+    return git(raiz, "rev-parse", "--verify", ref).stdout.decode().strip()
+
+
+def nomes_indexados(raiz):
+    saida = git(raiz, "ls-files", "-z").stdout
+    return {os.fsdecode(item) for item in saida.split(b"\0") if item}
+
+
+def validar_nomes(nomes, exigir_todos=True):
+    if nomes - PERMITIDOS:
+        raise Falha("Há caminho indexado ou versionado fora da lista de publicação. Revise o índice local.")
+    if exigir_todos and OBRIGATORIOS - nomes:
+        raise Falha("Arquivo obrigatório ausente: " + ", ".join(sorted(OBRIGATORIOS - nomes)))
+
+
+def ler_checkout(raiz):
+    validar_nomes(nomes_indexados(raiz), exigir_todos=False)
+    dados = {}
+    for nome in sorted(PERMITIDOS):
+        caminho = raiz / nome
+        if any(item.is_symlink() for item in (caminho, *caminho.parents) if item != raiz and raiz in item.parents):
+            raise Falha(f"Link simbólico em {nome}.")
+        if caminho.is_file():
+            dados[nome] = caminho.read_bytes()
+        elif caminho.exists():
+            raise Falha(f"Esperado arquivo regular em {nome}.")
+    return dados
+
+
+def ler_arvore(raiz, ref):
+    dados = {}
+    for item in git(raiz, "ls-tree", "-rz", ref).stdout.split(b"\0"):
+        if not item:
+            continue
+        cabecalho, caminho = item.split(b"\t", 1)
+        nome = os.fsdecode(caminho)
+        modo, tipo, objeto = cabecalho.decode().split()
+        validar_nomes({nome}, exigir_todos=False)
+        if modo not in ("100644", "100755") or tipo != "blob":
+            raise Falha(f"Tipo de arquivo inesperado em {nome}.")
+        dados[nome] = git(raiz, "cat-file", "blob", objeto).stdout
+    return dados
+
+
+def linhas_editoriais(texto):
+    cerca = ""
+    for numero, linha in enumerate(texto.splitlines(), start=1):
+        marca = re.match(r"^\s*(`{3,}|~{3,})", linha)
+        if marca:
+            if not cerca:
+                cerca = marca[1]
+            elif marca[1].startswith(cerca) and not linha[marca.end():].strip():
+                cerca = ""
+            continue
+        if not cerca:
+            yield numero, linha
+
+
+def conferir_textos(dados):
+    validar_nomes(set(dados))
+    textos = {}
+    for nome, conteudo in dados.items():
+        if nome == IMAGEM:
+            if hashlib.sha256(conteudo).hexdigest() != SHA_IMAGEM:
+                raise Falha("A imagem diverge do painel fictício aprovado para publicação.")
+            continue
+        try:
+            texto = conteudo.decode("utf-8-sig")
+        except UnicodeDecodeError as erro:
+            raise Falha(f"{nome} deve conter texto UTF-8.") from erro
+        if not texto.strip() or "\0" in texto:
+            raise Falha(f"Arquivo vazio ou binário: {nome}.")
+        for risco, padrao in PADROES_PRIVADOS.items():
+            achado = re.search(padrao, texto)
+            if achado:
+                linha = texto.count("\n", 0, achado.start()) + 1
+                raise Falha(f"{nome}, linha {linha}: revisar {risco}. Valor omitido.")
+        if nome.endswith(".md"):
+            textos[nome] = texto
+
+    ancoras = {}
+    for nome, texto in textos.items():
+        ids = set()
+        for _, linha in linhas_editoriais(texto):
+            ids.update(re.findall(r'<a\s+(?:id|name)=["\']([^"\']+)["\']', linha))
+            titulo = re.match(r"^#{1,6}\s+(.+?)(?:\s+#+)?$", linha)
+            if titulo:
+                base = re.sub(r"[^\w -]", "", titulo[1].lower()).replace(" ", "-")
+                ancora, sufixo = base, 0
+                while ancora in ids:
+                    sufixo += 1
+                    ancora = f"{base}-{sufixo}"
+                ids.add(ancora)
+        ancoras[nome] = ids
+    for nome, texto in textos.items():
+        for numero, linha in linhas_editoriais(texto):
+            for link in LINK.finditer(re.sub(r"`[^`]*`", "", linha)):
+                url = urlsplit(link[1] or link[2])
+                if url.scheme in ("http", "https", "mailto"):
+                    continue
+                caminho = unquote(url.path)
+                destino = posixpath.normpath(str(PurePosixPath(nome).parent / caminho)) if caminho else nome
+                if (url.scheme or url.netloc or destino not in dados
+                        or (url.fragment and unquote(url.fragment) not in ancoras.get(destino, set()))):
+                    raise Falha(f"{nome}, linha {numero}: destino local ou âncora inválida.")
+
+
+def validar(dados):
+    conferir_textos(dados)
+    programas = ["testar_guardrails.py"]
+    materiais = set(programas)
+    if MATERIAIS_ENSAIO <= dados.keys():
+        programas.extend(sorted(ENSAIOS))
+        materiais.update(MATERIAIS_ENSAIO)
+    # Os ensaios recebem exatamente os bytes conferidos, inclusive antes do commit.
+    with tempfile.TemporaryDirectory() as temporario:
+        for nome in materiais:
+            copia = Path(temporario) / nome
+            copia.parent.mkdir(parents=True, exist_ok=True)
+            copia.write_bytes(dados[nome])
+        for nome in programas:
+            caminho = Path(temporario) / nome
+            resultado = subprocess.run([sys.executable, "-B", str(caminho), "--check"],
+                                       cwd=caminho.parent, capture_output=True, timeout=90)
+            if resultado.returncode:
+                raise Falha(f"Ensaio reprovado. Rode {nome} --check para depurar.")
+
+
+def confirmar_origem(raiz):
+    permitidas = {f"https://github.com/{PROJETO}", f"git@github.com:{PROJETO}",
+                  f"ssh://git@github.com/{PROJETO}"}
+    for modo in ([], ["--push"]):
+        urls = git(raiz, "remote", "get-url", *modo, "--all", "origin").stdout.decode().splitlines()
+        if len(urls) != 1 or urls[0].removesuffix(".git") not in permitidas:
+            raise Falha("A origem configurada para leitura ou envio diverge do repositório da Oliv’IA.")
+
+
+def remoto(raiz):
+    consulta = git(raiz, "ls-remote", "--exit-code", "--heads", "origin", "refs/heads/main", aceitar=(0, 2))
+    return consulta.stdout.split()[0].decode() if consulta.returncode == 0 else None
+
+
+def atualizar(raiz):
+    if git(raiz, "symbolic-ref", "--quiet", "HEAD", aceitar=(0, 1)).returncode:
+        raise Falha("Escolha uma branch de trabalho antes da sincronização.")
+    confirmar_origem(raiz)
+    validar_nomes(nomes_indexados(raiz), exigir_todos=False)
+    alterados_no_indice = git(raiz, "diff", "--cached", "--name-only", "--no-renames", "-z").stdout
+    validar_nomes({os.fsdecode(i) for i in alterados_no_indice.split(b"\0") if i}, exigir_todos=False)
+    if git(raiz, "ls-files", "-u", "-z").stdout:
+        raise Falha("Há um conflito pendente no índice. Preserve as versões para reconciliação.")
+    topo = remoto(raiz)
+    if topo is None:
+        return None
+    git(raiz, "fetch", "--no-tags", "origin", "refs/heads/main")
+    topo = oid(raiz, "FETCH_HEAD")
+    tem_head = git(raiz, "rev-parse", "--verify", "--quiet", "HEAD", aceitar=(0, 1)).returncode == 0
+    if tem_head:
+        if git(raiz, "merge-base", "--is-ancestor", topo, "HEAD", aceitar=(0, 1)).returncode == 0:
+            return topo
+        if git(raiz, "merge-base", "--is-ancestor", "HEAD", topo, aceitar=(0, 1)).returncode != 0:
+            raise Falha("O histórico local divergiu de main. Registre as duas revisões e reconcilie as mudanças.")
+    conferir_textos(ler_arvore(raiz, topo))
+    git(raiz, "merge", "--ff-only", "--no-overwrite-ignore", topo)
+    return topo
+
+
+def publicar(raiz):
+    topo = atualizar(raiz)
+    dados = ler_checkout(raiz)
+    validar(dados)
+    caminhos = sorted(set(dados) | nomes_indexados(raiz))
+    git(raiz, "add", "-A", "--", *caminhos)
+    arvore = oid(raiz, "HEAD^{tree}") if git(raiz, "rev-parse", "--verify", "--quiet", "HEAD", aceitar=(0, 1)).returncode == 0 else None
+    candidata = git(raiz, "write-tree").stdout.decode().strip()
+    if candidata != arvore:
+        validar(ler_arvore(raiz, candidata))
+        git(raiz, "commit", "-m", "Atualiza a edição final dos planos da Oliv’IA")
+    local = oid(raiz, "HEAD")
+    # Uma tentativa anterior pode ter criado um commit e perdido o recibo.
+    # Conferir todas as árvores que seriam enviadas evita vazar um arquivo já retirado.
+    intervalo = f"{topo}..{local}" if topo else local
+    for revisao in git(raiz, "rev-list", intervalo).stdout.decode().splitlines():
+        conferir_textos(ler_arvore(raiz, revisao))
+    if topo != local:
+        git(raiz, "push", "--no-follow-tags", "origin", f"{local}:refs/heads/main")
+    if remoto(raiz) != local:
+        raise Falha("O SHA remoto diverge do local. Retome a consulta antes de repetir o envio.")
+    return local
+
+
+def main():
+    opcoes = argparse.ArgumentParser(description=__doc__)
+    grupo = opcoes.add_mutually_exclusive_group(required=True)
+    grupo.add_argument("--check", action="store_true", help="conferir a edição local sem rede")
+    grupo.add_argument("--atualizar", action="store_true", help="receber main por avanço rápido")
+    grupo.add_argument("--publicar", action="store_true", help="receber, conferir, versionar e enviar a edição final")
+    args = opcoes.parse_args()
+    raiz = Path(__file__).resolve().parent
+    try:
+        if args.check:
+            validar(ler_checkout(raiz))
+            print("Edição final, referências locais e ensaio de guardrails conferidos.")
+        elif args.atualizar:
+            topo = atualizar(raiz)
+            print(f"Revisão consultada em main: {topo or 'ainda sem referência'}.")
+        else:
+            print(f"Publicação verificada em origin/main: {publicar(raiz)}")
+    except (Falha, OSError, subprocess.TimeoutExpired, ValueError) as erro:
+        opcoes.exit(1, f"Sincronização interrompida. {erro}\n")
+
+
+if __name__ == "__main__":
+    main()

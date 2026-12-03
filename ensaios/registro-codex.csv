@@ -1,0 +1,6 @@
+tarefa,classe,modelo,esforco,velocidade,tentativa,resultado,creditos_observados,correcao_humana,evidencia
+TC01,inventario,gpt-6-luna,Low,Standard,1,bloqueada,,nao_avaliada,HTTP 401 na sonda curta de inventario. Sem resposta ou medicao de creditos.
+TC02,diagnostico,gpt-6.2-sol,High,Standard,0,pendente,,,fontes
+TC03,automacao,gpt-6-luna,High,Standard,0,pendente,,,teste
+TC04,tela,gpt-6.1-terra,Medium,Standard,0,pendente,,,tela
+TC05,integracao,gpt-6.2-sol,Medium,Standard,0,pendente,,,recuperacao
