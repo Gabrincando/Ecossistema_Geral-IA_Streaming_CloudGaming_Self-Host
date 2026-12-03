@@ -23,6 +23,20 @@ $pedidoInventario = [guid]::NewGuid().ToString()
 
 4. Mantenha os recibos no registro privado. Eles incluem identificador pseudônimo estável da instalação e detalhes técnicos da máquina. Para validar a passagem desta sessão, envie os dois JSON gerados pelo kit ao chat. O responsável pode revisar ambos no Bloco de Notas antes de enviá-los.
 
+## E23 · Comparar os recibos com o histórico
+
+Com os dois arquivos em uma pasta privada, execute o reconciliador na raiz de um clone. Passe os caminhos reais dos JSON como argumentos. No Windows, `py -3` pode substituir `python3`. [Reconciliador](reconciliar_inventario.py)
+
+~~~sh
+python3 windows/reconciliar_inventario.py W01-identidade.json W02-inventario.json
+~~~
+
+O relatório separa as medições compatíveis com o histórico, as diferenças e os dados indisponíveis. A faixa de 30 a 33 GiB é a tolerância usada para comparar com o relato de aproximadamente 32 GiB. A memória da GPU vem do nvidia-smi quando observada. Atribua os índices às placas no host antes de comparar um adaptador específico. Preserve os resultados e os recibos na pasta privada.
+
+Quando já houver um W01 de outra coleta vinculado ao PC principal por um canal confiável, forneça-o também com `--referencia-w01 CAMINHO`. Sem essa referência, o resultado informa que o par é consistente e a origem ainda está pendente. Confrontar o hardware com o histórico orienta o diagnóstico. A confirmação do aparelho vem da operação local ou do transporte autenticado.
+
+A inspeção dos marcadores e contagens de processos prepara E23. Para completar a etapa, atribua o atalho, os arquivos e as versões aos componentes efetivamente usados pelo painel. Registre a confirmação no host antes de escolher a amostra de restauro e o primeiro ensaio de inferência.
+
 ## Como interpretar o recibo
 
 | Situação | Próxima ação |

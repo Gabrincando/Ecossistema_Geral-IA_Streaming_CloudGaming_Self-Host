@@ -17,7 +17,7 @@ O computador Windows executa o assistente, os modelos de maior porte, os jogos e
 
 **Mídia do NAS.** [Jellyfin, Kodi e teste na sala](#jellyfin) · [Fichas JF01–JF08 no Dell](DELL.md#jellyfin) · [Avaliação independente com a técnica do vídeo](#avaliacao-sala)
 
-**Implementação inicial.** Use a primeira leitura do Windows para produzir o recibo de identidade e o inventário. Os resultados são pré-requisitos para a comparação E23 e para a decisão sobre restauração e primeiro teste de inferência. [Procedimento do PC principal](windows/Inicio-PC.md)
+**Implementação inicial.** Use a primeira leitura do Windows para produzir os recibos W01 e W02. O reconciliador confere o par e prepara a comparação E23. A verificação dos componentes ativos no host orienta a amostra de restauração e o primeiro teste de inferência. [Procedimento do PC principal](windows/Inicio-PC.md)
 
 **Fichas de implementação.** [A · contratos, estados e recibos](#contratos-execucao) · [B · seleção e reservas por recurso](#admissao-recursos) · [C · janela, orçamento e revisão integral](#calibracao-contexto) · [D · ingestão, busca e restauração](#ensaio-acervo) · [E · promoção e diagnóstico no Windows](#promocao-orquestracao). Para uma tarefa pequena, abra apenas a ficha que responde à pergunta.
 
@@ -90,6 +90,8 @@ O motor proprietário e o sincronizador previamente adotado têm custo de substi
 5. **E23.1** Comparar inventário e edição dos mestres. Para cada divergência, registrar a hipótese e a leitura que pode resolvê-la. Preservar o estado atual antes de reorganizar pastas ou atalhos.
 6. **W03** Pedir pelo transporte uma consulta sintética delimitada no tempo. Aceitar somente retorno do host da sessão com pedido, resultado e encerramento correspondentes. Uma tarefa expirada continua consultável por ID.
 7. **W04** Em pasta de ensaio autorizada, criar um rascunho com chave de efeito estável. Simular perda do recibo. Reabrir a tarefa, comparar versão e bytes no destino e recompor o recibo. Se houver divergência, manter o estado indeterminado e conservar os arquivos para diagnóstico.
+
+A prova de laboratório de W04 abre um banco SQLite e escreve um rascunho sintético em pasta temporária. Depois de simular a perda do recibo, uma nova conexão comprova o efeito por SHA-256 e recupera a confirmação. O ensaio cobre também tentativas simultâneas, alteração da intenção, destino divergente e remoção posterior do arquivo. A aceitação de W04 no desktop exige o mesmo percurso pela entrada normal do executor. [Ensaio reproduzível](ensaios/ensaio_recibos.py)
 
 ### E03–E08 · provar que a referência é recuperável
 

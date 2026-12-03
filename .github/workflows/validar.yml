@@ -53,4 +53,13 @@ jobs:
           $recusado = & powershell.exe -NoLogo -NoProfile -NonInteractive -File $coletor -Modo Inventario -Solicitacao $pedidoW02 -IdentidadeEsperada $outraIdentidade 2>$null
           if ($LASTEXITCODE -eq 0 -or $recusado) { throw 'W02 aceitou identidade divergente.' }
           Write-Host 'W01, W02 e recusa de um alvo divergente passaram no Windows de ensaio.'
+          $ErrorActionPreference = 'Stop'
+          $arquivoW01 = Join-Path $env:RUNNER_TEMP 'olivia-W01-identidade.json'
+          $arquivoW02 = Join-Path $env:RUNNER_TEMP 'olivia-W02-inventario.json'
+          $w01 | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $arquivoW01 -Encoding UTF8
+          $w02 | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $arquivoW02 -Encoding UTF8
+          python -B windows/reconciliar_inventario.py $arquivoW01 $arquivoW02 | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'E23 recusou os recibos do coletor no formato do kit.' }
+          python -B ensaios/ensaio_recibos.py --check
+          if ($LASTEXITCODE -ne 0) { throw 'Ensaio W04 falhou no Windows.' }
           exit 0

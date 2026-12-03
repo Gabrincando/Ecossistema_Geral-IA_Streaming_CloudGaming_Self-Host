@@ -25,10 +25,12 @@ SHA_IMAGEM = "9d20214d7f7cf21e70f0e6b68cb49d71d3ddb7e6205ccce09d8932baaf505602"
 ENSAIOS = {"ensaios/calibrar_contexto.py", "ensaios/ensaio_busca.py",
            "ensaios/economia_codex.py", "ensaios/amostra_codex.py"}
 MATERIAIS_ENSAIO = ENSAIOS | {IMAGEM, "ensaios/registro-codex.csv"}
+RECONCILIACAO = {"windows/reconciliar_inventario.py", "windows/testar_reconciliacao.py"}
+RECIBOS = "ensaios/ensaio_recibos.py"
 PERMITIDOS = OBRIGATORIOS | MATERIAIS_ENSAIO | {
     ".gitattributes", ".codex/config.toml", "windows/Inicio-PC.md",
-    "windows/Inventario-Olivia.ps1",
-}
+    "windows/Inventario-Olivia.ps1", RECIBOS,
+} | RECONCILIACAO
 PADROES_PRIVADOS = {
     "chave privada": r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----",
     "credencial reconhecível": r"\b(?:gh[pousr]_[a-zA-Z0-9]{30,}|github_pat_[a-zA-Z0-9_]{50,}|sk-(?:proj-)?[a-zA-Z0-9_-]{32,})\b",
@@ -185,6 +187,12 @@ def validar(dados):
     if MATERIAIS_ENSAIO <= dados.keys():
         programas.extend(sorted(ENSAIOS))
         materiais.update(MATERIAIS_ENSAIO)
+    if RECONCILIACAO <= dados.keys():
+        programas.append("windows/testar_reconciliacao.py")
+        materiais.update(RECONCILIACAO)
+    if RECIBOS in dados:
+        programas.append(RECIBOS)
+        materiais.add(RECIBOS)
     # Os ensaios recebem exatamente os bytes conferidos, inclusive antes do commit.
     with tempfile.TemporaryDirectory() as temporario:
         for nome in materiais:

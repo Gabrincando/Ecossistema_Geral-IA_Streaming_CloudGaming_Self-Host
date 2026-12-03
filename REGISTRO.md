@@ -37,3 +37,10 @@ E01/E02, na parte editorial, usam o README, o mestre do PC e o registro de decis
 O primeiro resultado do desktop será confrontado com o hardware e as versões históricas do mestre. E23 continua pendente da localização dos consumidores reais do painel, Hermes, motor, modelos e streaming. Um processo ausente ou um campo indisponível orienta uma leitura posterior. [Procedimento e limites da primeira leitura](windows/Inicio-PC.md)
 
 **Ensaio do servidor em Linux isolado.** O Jellyfin Server 12.4.0 com FFmpeg 8.1.3 iniciou em ambiente de laboratório com rede limitada ao próprio processo de teste. Uma conta comum encontrou a amostra sintética no catálogo. A rota estática entregou 1.024 bytes com HTTP 206, a resposta a uma solicitação parcial do arquivo. Uma posição de 22 segundos foi registrada e recuperada pela API. JF03, JF05–JF07 mantêm seus critérios no Dell, no Kodi e na reprodução física. [Critérios do piloto](DELL.md#jellyfin)
+
+## Continuidade no PC principal · 3 de dezembro de 2026
+
+| Etapa | Entrega e próxima evidência |
+|---|---|
+| W01/W02 → E23 | O reconciliador verifica identidade, IDs, versão, ordem temporal e medições nos dois recibos. Compara a GPU, CPU e RAM com o relato do desktop e indica lacunas. Nesta rodada, o desktop ainda precisa devolver os recibos. [Primeira leitura e reconciliação](windows/Inicio-PC.md) |
+| W04 · laboratório | O ensaio temporário exercita a recuperação do recibo após a gravação. Também comprova a preservação de conteúdo divergente e que tentativas simultâneas do mesmo pedido convergem para um rascunho. A prova pelo transporte e pelo executor do desktop continua pendente. [Ensaio](ensaios/ensaio_recibos.py) |
