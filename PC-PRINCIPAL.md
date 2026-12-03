@@ -17,6 +17,8 @@ O computador Windows executa o assistente, os modelos de maior porte, os jogos e
 
 **Mídia do NAS.** [Jellyfin, Kodi e teste na sala](#jellyfin) · [Fichas JF01–JF08 no Dell](DELL.md#jellyfin) · [Avaliação independente com a técnica do vídeo](#avaliacao-sala)
 
+**Implementação inicial.** Use a primeira leitura do Windows para produzir o recibo de identidade e o inventário. Os resultados são pré-requisitos para a comparação E23 e para a decisão sobre restauração e primeiro teste de inferência. [Procedimento do PC principal](windows/Inicio-PC.md)
+
 **Fichas de implementação.** [A · contratos, estados e recibos](#contratos-execucao) · [B · seleção e reservas por recurso](#admissao-recursos) · [C · janela, orçamento e revisão integral](#calibracao-contexto) · [D · ingestão, busca e restauração](#ensaio-acervo) · [E · promoção e diagnóstico no Windows](#promocao-orquestracao). Para uma tarefa pequena, abra apenas a ficha que responde à pergunta.
 
 <a id="evidencia"></a>

@@ -14,3 +14,43 @@ jobs:
         run: python3 -B sincronizar.py --check
       - name: Conferir o protocolo de sincronização com repositórios temporários
         run: python3 -B testar_sincronizacao.py
+  inventario-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Obter a revisão
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Conferir identidade e inventário em Windows de ensaio
+        shell: powershell
+        run: |
+          $coletor = (Resolve-Path ./windows/Inventario-Olivia.ps1).Path
+          $pedidoW01 = [guid]::NewGuid().ToString()
+          $textoW01 = & powershell.exe -NoLogo -NoProfile -NonInteractive -File $coletor -Modo Identidade -Solicitacao $pedidoW01
+          if ($LASTEXITCODE -ne 0) { throw 'W01 falhou.' }
+          $w01 = ($textoW01 -join "`n") | ConvertFrom-Json
+          if ($w01.solicitacao -cne $pedidoW01 -or $w01.identidade -cnotmatch '^[0-9a-f]{64}$' -or $w01.modo -cne 'Identidade' -or $w01.inventario) {
+              throw 'Recibo W01 inválido.'
+          }
+          if ($w01.sistema -ne 'Windows' -or $w01.versao_executor -notmatch '^\d+\.\d+\.\d+$') { throw 'Executor não identificado.' }
+          $pedidoW02 = [guid]::NewGuid().ToString()
+          $textoW02 = & powershell.exe -NoLogo -NoProfile -NonInteractive -File $coletor -Modo Inventario -Solicitacao $pedidoW02 -IdentidadeEsperada $w01.identidade
+          if ($LASTEXITCODE -ne 0) { throw 'W02 falhou.' }
+          $w02 = ($textoW02 -join "`n") | ConvertFrom-Json
+          if ($w02.solicitacao -cne $pedidoW02 -or $w02.identidade -cne $w01.identidade -or $w02.modo -cne 'Inventario') { throw 'Recibo W02 fora da sessão.' }
+          foreach ($campo in 'windows','cpu','ram','volume_c') {
+              if ($w02.inventario.PSObject.Properties[$campo].Value.estado -notin 'observado','nao_observado','indisponivel') { throw "Campo inválido em W02: $campo" }
+          }
+          if (!$w02.inventario.gpu.adaptadores -or !$w02.inventario.gpu.vram_nvidia -or !$w02.inventario.componentes) {
+              throw 'Inventário sem evidência sobre GPU ou componentes.'
+          }
+          foreach ($campo in 'windows','cpu','ram','volume_c') {
+              if ($w02.inventario.PSObject.Properties[$campo].Value.estado -ne 'observado') { throw "A leitura básica falhou em Windows: $campo" }
+          }
+          $outraIdentidade = ('0' * 64)
+          if ($outraIdentidade -eq $w01.identidade) { $outraIdentidade = ('1' * 64) }
+          $ErrorActionPreference = 'Continue'
+          $recusado = & powershell.exe -NoLogo -NoProfile -NonInteractive -File $coletor -Modo Inventario -Solicitacao $pedidoW02 -IdentidadeEsperada $outraIdentidade 2>$null
+          if ($LASTEXITCODE -eq 0 -or $recusado) { throw 'W02 aceitou identidade divergente.' }
+          Write-Host 'W01, W02 e recusa de um alvo divergente passaram no Windows de ensaio.'
+          exit 0

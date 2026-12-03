@@ -5,6 +5,7 @@ O PC principal fornece inferência de IA e transmite a área de trabalho e os jo
 | Qual é a tarefa? | Mestre | Primeira medição no aparelho |
 |---|---|---|
 | IA, modelos especialistas, executor Windows, contexto, GPU ou transmissão do desktop | **[PC principal](PC-PRINCIPAL.md)** | W01, confirmar pelo transporte a identidade e a versão do executor. Depois, W02 para inventário. |
+| Começar a implementação no Windows | [Primeira leitura do PC principal](windows/Inicio-PC.md) | Gerar a resposta W01. Após conferir o alvo, coletar W02 sem iniciar os componentes. |
 | Linux, discos, NAS, backup de dados, energia, Wake-on-LAN, Moonlight ou TV | **[Outro computador · Dell](DELL.md)** | D01, conferir hardware e estado do próprio Dell em leitura. |
 | Assistir na TV pelo Kodi e continuar no iPhone com o Windows desligado | **[Jellyfin no NAS · JF01–JF08](DELL.md#jellyfin)** · [Percursos de mídia e jogos](PC-PRINCIPAL.md#jellyfin) | JF01, medir o Dell. O piloto usa o complemento JellyCon e uma biblioteca de teste. |
 | Alterar uma regra de acesso, memória, execução de ferramenta ou publicação | [Guardrails e provas de aceite](GUARDRAILS.md) | Começar pelo ponto onde o programa recebe a permissão para produzir um efeito. |

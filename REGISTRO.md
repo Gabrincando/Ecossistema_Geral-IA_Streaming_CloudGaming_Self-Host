@@ -30,4 +30,10 @@ A revisão seguinte amplia no mestre do PC as fichas de orquestração, contexto
 | Avaliar o produto por uma sessão independente | A transcrição de Lucas Montano embasa um roteiro com usuário comum, resultado observável na sala, evidência mínima e versões para reproduzir regressões. | Um avaliador consegue controlar o filme, identificar a faixa de áudio, ler a legenda e reencontrar o ponto de reprodução. [Percurso](PC-PRINCIPAL.md#jellyfin) |
 | Promover a edição nova e arquivar a anterior | O responsável escolheu manter o caminho de recuperação principal e preservar a base pré-Jellyfin em pasta irmã. A promoção tem escopo único. | Conferir no Windows o recibo de restauro de cada geração, separado dos respectivos arquivos de recuperação. |
 
+## Início da implementação no PC principal
+
+E01/E02, na parte editorial, usam o README, o mestre do PC e o registro de decisões como entrada de uma mesma revisão. W01/W02 ganharam um coletor PowerShell de leitura. Ele devolve o ID da solicitação, uma identidade derivada da instalação Windows, a versão do executor e as medições disponíveis. O teste em executor Windows hospedado verifica o contrato da ferramenta. A nuvem ainda não recebeu uma resposta autenticada do desktop do responsável.
+
+O primeiro resultado do desktop será confrontado com o hardware e as versões históricas do mestre. E23 continua pendente da localização dos consumidores reais do painel, Hermes, motor, modelos e streaming. Um processo ausente ou um campo indisponível orienta uma leitura posterior. [Procedimento e limites da primeira leitura](windows/Inicio-PC.md)
+
 **Ensaio do servidor em Linux isolado.** O Jellyfin Server 12.4.0 com FFmpeg 8.1.3 iniciou em ambiente de laboratório com rede limitada ao próprio processo de teste. Uma conta comum encontrou a amostra sintética no catálogo. A rota estática entregou 1.024 bytes com HTTP 206, a resposta a uma solicitação parcial do arquivo. Uma posição de 22 segundos foi registrada e recuperada pela API. JF03, JF05–JF07 mantêm seus critérios no Dell, no Kodi e na reprodução física. [Critérios do piloto](DELL.md#jellyfin)

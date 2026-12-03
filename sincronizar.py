@@ -25,7 +25,10 @@ SHA_IMAGEM = "9d20214d7f7cf21e70f0e6b68cb49d71d3ddb7e6205ccce09d8932baaf505602"
 ENSAIOS = {"ensaios/calibrar_contexto.py", "ensaios/ensaio_busca.py",
            "ensaios/economia_codex.py", "ensaios/amostra_codex.py"}
 MATERIAIS_ENSAIO = ENSAIOS | {IMAGEM, "ensaios/registro-codex.csv"}
-PERMITIDOS = OBRIGATORIOS | MATERIAIS_ENSAIO | {".gitattributes", ".codex/config.toml"}
+PERMITIDOS = OBRIGATORIOS | MATERIAIS_ENSAIO | {
+    ".gitattributes", ".codex/config.toml", "windows/Inicio-PC.md",
+    "windows/Inventario-Olivia.ps1",
+}
 PADROES_PRIVADOS = {
     "chave privada": r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----",
     "credencial reconhecível": r"\b(?:gh[pousr]_[a-zA-Z0-9]{30,}|github_pat_[a-zA-Z0-9_]{50,}|sk-(?:proj-)?[a-zA-Z0-9_-]{32,})\b",
