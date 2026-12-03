@@ -50,3 +50,10 @@ python3 ensaios/economia_codex.py resumir ensaios/registro-codex.csv
 ~~~
 
 Para consultar qual modelo deve escrever uma ficha, use `python3 ensaios/economia_codex.py rota ficha`. O projeto confiável no Codex pode carregar a preferência Luna High Standard da [configuração](.codex/config.toml).
+
+## Notas de atualização para revisão
+
+A área [Atualizações](atualizacoes/README.md) reúne o efeito das mudanças, suas verificações, limites e recuperação. Cada mudança do projeto terá uma nota correspondente no Obsidian, conforme a autorização registrada, com revisão do usuário separada do estado de execução. A nova edição local dos mestres de Aprendizagem e dos guias ainda depende de publicação própria; as notas explicam esse limite.
+
+Nesta proposta, a publicação ocorre em branch e pull request para revisão. O comando histórico `--publicar` envia a `main`; não deve ser usado para substituir a revisão desta proposta.
+
