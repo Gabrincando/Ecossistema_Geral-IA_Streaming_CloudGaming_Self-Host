@@ -15,6 +15,8 @@ O computador Windows executa o assistente, os modelos de maior porte, os jogos e
 
 **Atalhos por assunto.** [Estado conhecido](#evidencia) · [Montagem e ordem](#implantacao) · [Orquestração](#orquestracao) · [Modos e modelos](#catalogo) · [Contexto](#contexto) · [Integrações e guardrails](#fronteiras) · [Jogos e streaming](#streaming) · [Aceite e reconstrução](#aceite)
 
+**Fichas de implementação.** [A · contratos, estados e recibos](#contratos-execucao) · [B · seleção e reservas por recurso](#admissao-recursos) · [C · janela, orçamento e revisão integral](#calibracao-contexto) · [D · ingestão, busca e restauração](#ensaio-acervo) · [E · promoção e diagnóstico no Windows](#promocao-orquestracao). Para uma tarefa pequena, abra apenas a ficha que responde à pergunta.
+
 <a id="evidencia"></a>
 
 ## Estado conhecido e limites das evidências
@@ -264,3 +266,133 @@ Separar no painel a ação de escolher o modelo, a de selecionar o modo de traba
 | Token e janela | Token é a unidade de contagem do modelo. Janela é o espaço compartilhado pela entrada e a saída, sujeito aos limites daquela rota. |
 | Hash e recibo | Um hash SHA-256 permite comparar os bytes de duas cópias. O recibo vincula uma ação específica, seu destino e seu efeito observado a uma tarefa. |
 | NAS e WoL | NAS é armazenamento oferecido pela rede. Wake-on-LAN é o mecanismo de despertar um aparelho compatível por um sinal de rede. A saúde dos aplicativos após o despertar é outro teste. |
+
+<a id="contratos-execucao"></a>
+
+## Apêndice A · contratos e transições da execução
+
+**Quando consultar:** E25, E26, E27 ou W04 ao implementar o controlador, o adaptador ou a recuperação. Os exemplos são propostas e usam dados fictícios. A prova no Windows exige testar a mesma operação pela entrada normal do painel.
+
+| Entidade persistente | Campos que precisam sobreviver à queda | Invariante para testar |
+|---|---|---|
+| Pedido | ID estável, projeto, versão, modalidade, modo de trabalho, seleção, permissões, aceite, prazo e limites | Consultar de novo o mesmo ID recupera o trabalho. Uma mudança de destino ou de finalidade cria outra revisão e invalida o aceite afetado. |
+| Nó do plano | Função, dependências, versões de entrada, esquema de saída, recursos, efeito, destino lógico e critério de falha | Um ciclo, uma referência ausente ou um dependente sem entrada válida impede admitir aquele plano. |
+| Manifesto da chamada | Nó, tentativa, rota, versão do montador, fontes e intervalos, autorização, margem, entrada prevista/observada, reserva de saída e cobertura | Reconstruir a entrada exige versões compatíveis e a autorização vigente. O especialista recebe somente o subconjunto admitido. |
+| Tentativa e reserva | Número da tentativa, executor, geração da reserva, recurso ativo, último sinal de vida, prazo e consumo | Um resultado atrasado da geração anterior fica identificável. Somente a geração vigente pode concluir o nó ou pedir um efeito subsequente. |
+| Concessão de acesso | Solicitante, projeto de origem e de destino, ação, finalidade, dados liberados, duração, versão da política, revogação | Revalidar antes da leitura, da chamada e da entrega. Um retorno que chegou após revogação deixa de ser elegível para cache, gravação e síntese. |
+| Fonte e artefato | Identidade, revisão, localização privada, intervalo ou página e hash quando aplicável | A citação permanece localizável após síntese e troca de modelo. Reabrir a fonte também passa pelo controle de acesso. |
+| Intenção e recibo | Chave única do efeito, versão prevista do destino, bytes esperados ou hash, fase, identificador da confirmação e evidência | Retentar a mesma operação reutiliza a chave. Uma tentativa nova não cria direito a uma segunda escrita. |
+| Evento | Sequência crescente, instante UTC, nó, tentativa, revisão, transição, motivo e referência ao comprovante | O mesmo commit local de banco contém mudança de estado e evento. O painel, ao reconectar, lê a partir de seu último evento confirmado. |
+
+**Sequência de estados.** Um nó começa **planejado**. Fica **pronto** após validar entradas e dependências, **reservado** após obter recursos, **executando** quando o adaptador confirma início, **validando** quando há saída e **concluído** após o aceite. Identificar à parte a causa da espera, como recurso, autorização, fonte ou revisão. Um pedido pode encerrar parcialmente com uma lista de nós válidos. Um cancelamento deve identificar efeitos já iniciados.
+
+| Transição excepcional | Como reproduzir com dados de teste | Comportamento que permite retomar |
+|---|---|---|
+| Espera → pronto | Produzir B com atraso enquanto A já terminou. | O dependente de ambas aguarda. A pode participar de outro nó que dependa apenas dela. |
+| Executando → saída inválida | Fazer o adaptador devolver tabela sem unidade obrigatória. | Guardar requisito reprovado. Fazer uma correção delimitada dentro do prazo, se prevista. Preservar os ramos aceitos. |
+| Executando → reconciliação | Interromper o trabalhador depois de uma gravação e antes da resposta. | Congelar a reserva e consultar estado do efeito e dos processos. Expirar o prazo impede uma confirmação tardia. A ocupação física da GPU requer verificação separada. |
+| Executando → cancelamento | Cancelar depois da primeira leitura e antes da gravação. | Impedir novos despachos, propagar cancelamento a filhos e confirmar parada dos próprios processos. Registrar se algum adaptador chegou a iniciar um efeito. |
+| Concluído → reavaliação | Editar uma das fontes depois da síntese. | Marcar a versão alterada e os descendentes dependentes como obsoletos. Manter ramos independentes que ainda satisfaçam versão, permissão e aceite. |
+| Perfil → suspenso | Reproduzir falta de memória ou ausência do motor sob carga. | Preservar diagnóstico, suspender novos despachos na combinação, retornar ao perfil conhecido e exigir novo ensaio antes da promoção. |
+
+### Escrever um rascunho e recuperar após queda
+
+1. O controlador resolve pasta autorizada, nome, operação e versão de destino. O gerador fornece o conteúdo. O único escritor registra a intenção e a chave no banco antes de tocar no destino.
+2. Gravar temporário no mesmo volume do destino, fechar e conferir bytes. Para arquivo novo, usar instalação que falhe se o nome já estiver ocupado. Para edição, exigir versão esperada e mecanismo de controle de concorrência do adaptador. Guardar as duas versões em caso de conflito.
+3. Após instalar, ler o destino e comprovar a correspondência. Registrar recibo e liberar os dependentes na mesma atualização do estado do controlador. Entre gravar o arquivo e gravar o recibo existe uma janela de falha, pois arquivo e banco têm confirmações independentes.
+4. Após queda, consultar pelo ID da tarefa e pela chave de efeito. Resultado correspondente com vínculo comprovado permite emitir o recibo recuperado. Ausência demonstrada permite reaplicar somente operação repetível. Divergência, sincronização em curso ou destino ilegível mantém o efeito em reconciliação. Repetir em pasta fictícia com os três resultados.
+
+<a id="admissao-recursos"></a>
+
+## Apêndice B · escolher o executor e reservar recursos
+
+Antes do primeiro despacho, filtrar por função, formato, origem permitida e destino. Depois aplicar escolha manual ou catálogo qualificado, janela disponível, perfil de carga, custo e tempo de troca. Por último, conferir novamente a disponibilidade no host. O jogo pode ocupar mais VRAM entre a leitura do inventário e a carga real. O catálogo deve permitir auditar **por que um candidato foi descartado**.
+
+| Tipo de trabalho | Reserva a contabilizar | Condição de convivência |
+|---|---|---|
+| Leitura de duas fontes locais independentes | Até duas vagas leves de entrada/saída no piloto | Pode sobrepor busca com inferência se o ramo que vai gerar já tiver as entradas dele. Limitar pool, tamanho de retorno e tempo. Medir bloqueio do escritor SQLite. |
+| Geração textual 4B ou 9B, visão ou geração de imagem | Uma vaga pesada no perfil inicial. Somar pesos residentes, cache por sequência, buffers, projetores e memória de captura/desktop | O coordenador libera a vaga de inferência antes de aguardar um filho. Se o filho usa outro modelo, confirmar descarga da primeira combinação e folga física antes de carregar a próxima. |
+| OCR em lote, embeddings, vídeo e conversão de formatos | Limite próprio de CPU, RAM e eventualmente GPU | Fazer um lote pequeno isolado antes de combinar com geração ou streaming. Uma operação assíncrona ainda pode usar todos os núcleos do PC. |
+| Escrita em nota ou configuração | Um escritor por destino lógico, conferência da versão e recibo | Leituras de outras notas podem prosseguir. A segunda escrita no mesmo destino aguarda e revalida a versão que estava prevista. |
+| Executor Dell ou provedor externo | Identidade, concessão para os dados, estado da rede, prazo e custo próprios | Pode executar em paralelo se for elegível. A indisponibilidade não habilita outro provedor automaticamente. Consultar o estado no destino quando a resposta se perder. |
+
+**Ordem de admissão no piloto.** Registrar nós prontos → comprovar limites de tarefa e sessão → obter as reservas na mesma transação → confirmar a situação no motor → iniciar → liberar ao comprovar término. Manter ordem de chegada entre pedidos comparáveis e alternar sessões para impedir espera indefinida. Cancelamento e liberação têm prioridade. Agrupar duas tarefas de um mesmo modelo para aproveitar os pesos já carregados somente quando a espera das demais continuar limitada. A soma de chamadas enviadas à API não mede quantas gerações realmente ocorreram em paralelo.
+
+**Exemplo reproduzível.** A nota A registra 10 GB decimais e a nota B, 10 GiB. A pessoa solicita comparar as medidas e preparar um rascunho. O cálculo esperado é **B menos A = 737.418.240 bytes**, pois B representa 10.737.418.240 bytes. Cada ficha deve conservar origem, versão, unidade e condição de medição.
+
+| Nó | Esperar por | Produto e prova |
+|---|---|---|
+| Ler A e ler B | Permissão de leitura para cada fonte | Duas passagens identificáveis. Começar as leituras juntas quando as duas vagas leves estiverem disponíveis. |
+| Extrair ficha A e extrair ficha B | Passagem correspondente | Valor, unidade, versão e citação. Uma inferência pode começar enquanto a outra leitura ainda ocorre. Se ambas as extrações forem simples, comparar com extração determinística. |
+| Calcular | Duas fichas validadas | Converter para bytes em CPU e subtrair na ordem declarada. Uma unidade ausente invalida a conclusão numérica. |
+| Sintetizar | Fichas, trechos e cálculo | Explicar o resultado com duas citações que sustentem as unidades. Verificar a consistência do texto com o número calculado. |
+| Entregar | Conteúdo validado e perfil vigente | No Restrito, exibir prévia. Em Amplo delimitado, gravar somente no destino permitido e conferir o recibo. Planejamento entrega o plano e seus aceites. |
+
+Se a nota B mudar, reabrir B e refazer sua ficha, o cálculo, a síntese e a validação. Um rascunho já existente mantém identidade e versão até uma nova operação autorizada. Na comparação entre soluções, testar também uma chamada única com as duas notas curtas. Escolher mais especialistas só quando houver ganho medido de qualidade ou de tempo.
+
+**Qualificar especialidades por saída.** Para texto digital com tabelas, exigir página, cabeçalho, coluna, unidade e nota de rodapé em cada célula crítica. Para OCR, conservar região, ordem de leitura e incerteza em vírgulas decimais. Para visão, fixar o projetor correspondente aos pesos e confrontar a legenda com a imagem. Para transcrição, registrar segmentos e instantes de termos incertos. Para TTS, verificar se nomes e números foram ouvidos corretamente. A ficha de mídia guarda duração, codec ou geometria, consumo, encerramento e licença. Uma descrição plausível da imagem, do áudio ou da malha recebe aceite depois de abrir o artefato correspondente no cliente.
+
+<a id="calibracao-contexto"></a>
+
+## Apêndice C · orçamento de chamada, trabalho acumulado e cobertura
+
+**C1. Calibrar por combinação.** Identificar artefato, revisão, motor, tokenizador, template de conversa, limite por sequência e modalidade. Aplicar o template ao pedido já composto com instruções, papéis, separadores, esquemas e prefixo de geração. Contar a sequência resultante. Um teto por servidor pode ser repartido entre sequências. Para imagens, áudio, embeddings e reranqueamento, usar as unidades e os limites reais do respectivo adaptador. O reranqueador precisa acomodar a pergunta e a passagem no mesmo par.
+
+| Janela por sequência, exemplo | Reserva de saída | Margem | Entrada máxima |
+|---:|---:|---:|---:|
+| 4.096 | 512 | 256 | 3.328 |
+| 8.192 | 1.024 | 512 | 6.656 |
+| 16.384 | 2.048 | 1.024 | 13.312 |
+
+**C2. Montar uma entrada verificável.** Em 4.096, uma alocação ilustrativa é 576 para instruções e moldura, 320 para ferramentas, 256 para o pedido, 384 para estado e restrições, 1.536 para duas passagens e 256 para resultados parciais aceitos. Total de entrada 3.328. Se a saída mínima subir de 512 para 900, a entrada terá de cair 388 tokens. Cortar exemplos repetidos ou dividir a entrega por seção. Preservar restrições, negações, anotações de medida e as duas evidências da comparação. Recontar a entrada final antes do despacho.
+
+**C3. Medir o que o motor fez.** Registrar tokens previstos e observados, motivo de término, truncamento, tempo de processamento e saída útil. Começar com os casos de limite exato e de uma unidade acima dele. Se o motor truncar silenciosamente ou relatar uso divergente sem causa conhecida, suspender a rota automática para aquela classe. Sem contador oficial, o piloto precisa demonstrar uma estimativa superior conservadora para os tipos de entrada pretendidos.
+
+**C4. Dividir o orçamento total antes do paralelismo.** Para um exemplo de 8.000 tokens de trabalho acumulado, reservar 2.500 para cada um de dois ramos, 2.000 para síntese, 500 para conferência e 500 para eventual correção. A reserva de cada ramo abrange suas entradas e gerações. Registrar atomicamente o comprometimento das parcelas. Se um ramo usar 1.800, seus 700 não utilizados voltam ao saldo ao confirmar o consumo. Se o consumo for desconhecido, manter a incerteza visível antes de admitir mais trabalho. Cada chamada ainda precisa caber em sua própria janela e no recurso físico disponível.
+
+**C5. Controlar a extensão dos registros.** Metas iniciais de leitura são 120–300 tokens por ficha de tarefa, 250–500 por passagem e 100–300 para o retorno estruturado de um especialista, além das citações necessárias. O cartão do projeto tem meta de 300–600. Ajustar pelos testes do tokenizador e da tarefa. Preservar cabeçalhos de tabela, contexto de negações e versões. Em um pacote de 3.328 tokens, duas skills de 1.200 deixam 928 para todo o resto. Preferir carregar apenas a parte necessária da skill.
+
+**C6. Revisar um documento inteiro.** Congelar a versão do conjunto a revisar. Enumerar capítulos, anexos e tabelas. Para cada unidade registrar examinada, indisponível, restrita, duplicada ou pendente com motivo. Produzir fichas parciais com citações, reabrir a origem de divergências, montar o integral fora do modelo e conferir a cobertura por ID. Um resultado importante ausente impede declarar revisão completa. Repetir apenas a faixa que mudou e seus dependentes quando for criada uma nova edição.
+
+**C7. Retomar após compactação.** Salvar a última unidade validada, objetivo, restrições, referências versionadas, contradições, autorização e efeitos sem recibo. Ao trocar de modelo, reabrir a evidência pertinente e recontar o pacote com o novo template. Quando houver vários resumos sucessivos, recompor o cartão a partir das decisões e dos originais verificados. Um prefixo em cache ainda ocupa espaço lógico na janela. A revogação bloqueia o reaproveitamento do prefixo no escopo afetado.
+
+<a id="ensaio-acervo"></a>
+
+## Apêndice D · ingerir, recuperar e restaurar memória local
+
+| Ficha | Execução em material fictício | Evidência para aceitar |
+|---|---|---|
+| Dado 1 · inventário | Criar dois projetos com notas de títulos iguais, uma conversa editada, um arquivo renomeado, uma cópia duplicada e referência a um anexo ausente. Identificar cada origem e sua versão no manifesto privado. | A contagem separa fonte, versão e ocorrência. Um anexo ausente permanece localizável como pendência. |
+| Dado 2 · recorte | Segmentar por mensagem, seção ou página. Dividir blocos longos preservando as unidades acima. Manter localização e sobreposição rastreáveis. | Reabrir o recorte no original, inclusive com acentos. Cabeçalho e célula, ou negação e afirmação, continuam interpretáveis juntos. |
+| Dado 3 · índice incremental | Publicar geração completa após validar referências e permissões. Reimportar o mesmo lote e simular parada na metade do próximo. | Reimportação idêntica não gera trecho duplicado. Consultas veem a última geração válida. A retomada conhece o último lote aceito. |
+| Dado 4 · pesquisa | Avaliar FTS5 em frases exatas, nomes, acentos, flexões, paráfrases e pergunta sem resposta. Na mesma amostra, comparar a busca com embeddings e, depois, reordenação se houver motivo. | Medir passagens elegíveis corretas entre os primeiros resultados, precisão das citações, tempo frio/quente e tokens enviados. Preservar busca textual funcional quando falhar o componente opcional. |
+| Dado 5 · autorização | Aquecer a busca em B, depois consultar A pelo mesmo título. Autorizar uma leitura delimitada de B e, em outra tentativa, revogar a autorização antes da entrega. | Sem acesso, A não recebe título, contagem, trecho ou confirmação de existência de B. Com acesso, aparece a origem permitida. Revogação impede reutilização em cache, nó em fila e resposta tardia. |
+| Dado 6 · versões e conflitos | Modificar a unidade numa nota. Preservar afirmação original, data, nova versão e relação, como correção ou divergência. | Um resumo que usou a antiga é invalidado quando necessário. Duplicatas da mesma origem não contam como corroboração independente. |
+| Dado 7 · restauração | Restaurar banco e originais de uma amostra em área distinta. Aplicar exclusões e revogações vigentes, depois reindexar. | Uma informação removida após o snapshot permanece indisponível. Uma concessão temporária, uma fila executável e um cache antigos precisam de revalidação antes do uso. |
+
+**Ordem da consulta.** Resolver identidade, projetos e concessões vigentes antes de obter candidatos, sugestões ou contagens. Uma separação inicial de índices por projeto simplifica o teste. Ao usar embeddings, fixar modelo, dimensão e versão. Para combinar busca textual e semântica, fundir posições após escopo e deduplicação. Comparar as listas no mesmo conjunto de perguntas e com o mesmo teto de trechos. Se a passagem correta nunca foi selecionada, o erro está na recuperação. Se apareceu e o texto final distorceu a citação, investigar montagem e geração.
+
+**Chave de cache e revogação.** Incluir projeto, identidade autorizada, escopo, geração de política, concessão e validade, revisão da fonte e do índice, consulta e combinação do modelo quando aplicável. Conferir antes da busca, antes de despachar e antes de entregar. Registrar o que já foi entregue sem reintroduzir conteúdo depois da revogação. Para um pedido de consulta cruzada de A a B, um link encontrado para C continua exigindo seu próprio escopo.
+
+**Recuperar após perda.** Índice perdido e originais íntegros permitem reconstrução pelo manifesto. Originais perdidos exigem restauração de cópia independente. Se o material restaurado for anterior a uma exclusão, o registro atual de bloqueios deve ser preservado em cobertura separada. Conferir integridade, escopos e amostras antes de liberar a busca. Cada cópia no Drive, telefone ou NAS tem estado e política de retenção próprios. A proteção contra falha física do disco depende de um destino independente cuja restauração tenha passado.
+
+<a id="promocao-orquestracao"></a>
+
+## Apêndice E · qualificar o automático e investigar regressões
+
+1. **Simulação.** Usar adaptadores fictícios e relógio controlado. Provocar fila cheia, dependência pendente, cancelamento, expiração da concessão e interrupção entre escrita e recibo. Comparar o registro efetivo com a transição esperada da ficha A. Uma recusa precisa indicar a causa.
+2. **Modo sombra.** Uma pessoa escolhe a rota. O seletor registra o que teria escolhido e a justificativa, sem reservar GPU nem iniciar tarefa. Classificar divergências com um gabarito, distinguindo preferência da pessoa, erro e caso sem evidência.
+3. **Manual e assistido.** Fixar 4B e depois 9B. Testar aceitar sugestão, escolher outra e recusar. Verificar modelo efetivamente carregado, uso de ferramentas e encerramento. Cruzar os cinco modos com Restrito e Amplo delimitado nas classes de texto candidatas.
+4. **Automático de ensaio.** Usar apenas combinações aprovadas e casos reservados que o ajuste inicial não viu. Incluir operação sem Internet, GPU ocupada, modelo em falta, resposta inválida, retorno após revogação e uma escrita que perdeu recibo. Um componente opcional indisponível permite resultado parcial quando a ficha prevê isso.
+5. **Comparação serial e sobreposta.** Alternar pares A/B e B/A com mesmos modelos, entradas e gabaritos. Medir separadamente partida fria e quente, inclusive o estado do cache de disco, intervalo do clique ao resultado verificado, tempo em fila, qualidade, primeiro resultado útil, RAM/VRAM e tempo para liberar a GPU. Incluir três pares iniciais por condição para identificar falhas de funcionamento.
+6. **Interpretar as medições.** Para decisão baseada em p95, o plano propõe acumular pelo menos 100 observações por alternativa e condição em rodadas separadas. Ordenar durações e usar a posição arredondada para cima de 0,95 × N. Informar também todas as tentativas, falhas e exclusões justificadas. Três pares funcionais ainda deixam a cauda da distribuição incerta.
+7. **Promover por classe.** Critérios iniciais propostos para a sobreposição: mediana de conclusão pelo menos 10% menor, p95 até 10% acima da referência, qualidade aprovada, zero violações de autorização, zero gravações duplicadas e encerramento íntegro. Um especialista mais lento pode ser qualificado para um perfil de qualidade se houver ganho verificado e custo aceito. Preservar a rota serial diante de empate ou medições inconclusivas.
+8. **Reverter e entregar o diagnóstico.** Diante de mudança de memória disponível, erro de driver, efeito desconhecido ou conflito com jogo, suspender novos despachos. Restaurar a revisão funcional do catálogo, validar uma conversa curta em seleção manual e conferir os processos. Registrar combinação, condição, primeiro desvio, teste que distingue as causas, resultado e próxima ação.
+
+| Sinal observado | Medição que localiza a falha |
+|---|---|
+| “Dois especialistas rodando”, mas nenhuma economia | Confrontar horários de reserva e execução no motor. Medir esperas e troca de pesos. Duas solicitações em fila interna podem estar processando uma de cada vez. |
+| Perda de fluidez no jogo | Comparar a mesma cena sem IA e com a carga autorizada. Separar tempo de geração, captura e estatísticas de recepção e decodificação no cliente. |
+| Citação do estudo errado | Conferir escopo e versão do índice, trecho selecionado, unidade preservada e entrada realmente entregue ao gerador. Corrigir a primeira fronteira em que a evidência mudou. |
+| Pausa exibida, memória continua ocupada | Consultar modelo residente e proprietário do processo. Distinguir liberação da vaga lógica, encerramento da inferência e descarga dos pesos. |
+| Texto completo, arquivo ausente | Comparar saída de validação, intenção persistida, operação permitida e consulta ao destino. Admitir outro despacho somente após reconciliar o último efeito. |

@@ -15,3 +15,9 @@
 ## Como registrar uma nova edição
 
 Acrescente a data, a máquina, o ID da etapa, o que foi concluído ou retirado, a prova reproduzível, a pendência e o próximo teste. Vincule a mudança ao mestre no mesmo commit. Use `git log --oneline -- PC-PRINCIPAL.md DELL.md REGISTRO.md` para localizar a versão anterior. Para ler um documento antigo sem mudar o checkout, use `git show COMMIT:DELL.md`, substituindo `COMMIT` pelo identificador encontrado.
+
+## Verificação da primeira publicação e revisão de cobertura · 2 de dezembro de 2026
+
+Os mestres do PC e do Dell chegaram à `main` no commit `07b7fd2`. A validação do GitHub Actions passou e o espelho editorial gravou o recibo após conferir os cinco arquivos contra o commit remoto. Foram exercitados avanço direto, conflito, edição já recebida, tentativa com arquivo privado e repetição sem nova gravação. [Primeira execução da validação](https://github.com/Gabrincando/Ecossistema_Geral-IA_Streaming_CloudGaming_Self-Host/actions/runs/47017618540)
+
+A revisão seguinte amplia no mestre do PC as fichas de orquestração, contexto e recuperação que antes exigiam abrir capítulos separados. A publicação de uma mudança de conteúdo nos mestres ou no capítulo de guardrails exige que a mesma edição atualize este registro. As etapas físicas W01 e D01 continuam pendentes.

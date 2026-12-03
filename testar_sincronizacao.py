@@ -31,6 +31,10 @@ class Sincronizacao(unittest.TestCase):
         fluxo.git(raiz, "config", "user.name", "Ensaio")
         fluxo.git(raiz, "config", "user.email", "teste@example.invalid")
 
+    def registrar(self, raiz, texto):
+        with (raiz / "REGISTRO.md").open("a", encoding="utf-8") as registro:
+            registro.write(f"\n{texto}\n")
+
     @contextlib.contextmanager
     def origem_de_ensaio(self):
         # Só a comparação da URL oficial é substituída por uma comparação equivalente local.
@@ -59,6 +63,7 @@ class Sincronizacao(unittest.TestCase):
             estilo.unlink()
             fluxo.git(self.repo, "add", "-u", "--", ".gitattributes")
             (self.repo / "DELL.md").write_text("# Nova revisão\n", encoding="utf-8")
+            self.registrar(self.repo, "Nova revisão do Dell.")
             # Simula perda de transporte depois do commit e antes do push.
             git_real = fluxo.git
             def falhar_no_push(raiz, *args, **kwargs):
@@ -80,6 +85,7 @@ class Sincronizacao(unittest.TestCase):
             fluxo.git(self.pasta, "clone", str(self.remoto), str(outro))
             self.identidade(outro)
             (outro / "DELL.md").write_text("# Outra edição\n", encoding="utf-8")
+            self.registrar(outro, "Outra edição do Dell.")
             segundo = fluxo.publicar(outro)
             self.assertNotEqual(primeiro, segundo)
             arquivo = self.repo / "DELL.md"
@@ -93,6 +99,7 @@ class Sincronizacao(unittest.TestCase):
             self.assertEqual(arquivo.read_text(encoding="utf-8"), "# Outra edição\n")
             for pasta, titulo in [(self.repo, "Local"), (outro, "Remota")]:
                 (pasta / "DELL.md").write_text("# " + titulo + "\n", encoding="utf-8")
+                self.registrar(pasta, titulo)
                 fluxo.git(pasta, "commit", "-am", titulo)
             local = fluxo.oid(self.repo, "HEAD")
             remoto = fluxo.publicar(outro)
@@ -127,9 +134,36 @@ class Sincronizacao(unittest.TestCase):
         (self.repo / "README.md").write_text("[etapa](DELL.md#ausente)\n", encoding="utf-8")
         with self.assertRaises(fluxo.Falha):
             fluxo.validar(fluxo.ler_checkout(self.repo))
+        (self.repo / "README.md").write_text("# Exemplo\n", encoding="utf-8")
         (self.repo / "DELL.md").unlink()
         with self.assertRaises(fluxo.Falha):
             fluxo.validar(fluxo.ler_checkout(self.repo))
+
+    def test_registro_na_mesma_edicao_dos_planos(self):
+        with self.origem_de_ensaio():
+            publicado = fluxo.publicar(self.repo)
+            for nome in fluxo.PLANOS_COM_REGISTRO:
+                arquivo = self.repo / nome
+                original = arquivo.read_bytes()
+                arquivo.write_bytes(original + b"\nAjuste.\n")
+                indice = fluxo.git(self.repo, "write-tree").stdout
+                with self.assertRaisesRegex(fluxo.Falha, "REGISTRO.md"):
+                    fluxo.publicar(self.repo)
+                self.assertEqual(fluxo.git(self.repo, "write-tree").stdout, indice)
+                self.assertEqual(fluxo.oid(self.repo, "HEAD"), publicado)
+                self.assertEqual(arquivo.read_bytes(), original + b"\nAjuste.\n")
+                arquivo.write_bytes(original)
+            # Um commit manual deficiente continua detectável mesmo após outro adicionar o registro.
+            self.registrar(self.repo, "Edição anterior.")
+            publicado = fluxo.publicar(self.repo)
+            with (self.repo / "GUARDRAILS.md").open("a", encoding="utf-8") as doc:
+                doc.write("\nRevisão do bloqueio.\n")
+            fluxo.git(self.repo, "commit", "-am", "Edição incompleta")
+            self.registrar(self.repo, "Registro tardio.")
+            fluxo.git(self.repo, "commit", "-am", "Registro em outra revisão")
+            with self.assertRaisesRegex(fluxo.Falha, "REGISTRO.md"):
+                fluxo.publicar(self.repo)
+            self.assertEqual(fluxo.remoto(self.repo), publicado)
 
     def test_fast_forward_preserva_arquivo_local_ignorado(self):
         with self.origem_de_ensaio():

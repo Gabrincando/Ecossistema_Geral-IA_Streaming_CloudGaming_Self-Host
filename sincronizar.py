@@ -13,6 +13,8 @@ from urllib.parse import unquote, urlsplit
 
 
 PROJETO = "Gabrincando/Ecossistema_Geral-IA_Streaming_CloudGaming_Self-Host"
+PLANOS_COM_REGISTRO = ("PC-PRINCIPAL.md", "DELL.md", "GUARDRAILS.md")
+ARQUIVOS_DA_EDICAO = (*PLANOS_COM_REGISTRO, "REGISTRO.md")
 OBRIGATORIOS = {
     "README.md", "AGENTS.md", "PC-PRINCIPAL.md", "DELL.md", "GUARDRAILS.md",
     "REGISTRO.md", "sincronizar.py", "testar_guardrails.py", ".github/workflows/validar.yml",
@@ -50,6 +52,23 @@ def git(raiz, *args, aceitar=(0,)):
 
 def oid(raiz, ref):
     return git(raiz, "rev-parse", "--verify", ref).stdout.decode().strip()
+
+
+def versoes_editoriais(raiz, ref):
+    if ref is None:
+        return {}
+    versoes = {}
+    for linha in git(raiz, "ls-tree", ref, "--", *ARQUIVOS_DA_EDICAO).stdout.decode().splitlines():
+        cabecalho, nome = linha.split("\t", 1)
+        versoes[nome] = cabecalho.split()[2]
+    return versoes
+
+
+def conferir_registro(anterior, atual):
+    if anterior.get("REGISTRO.md") == atual.get("REGISTRO.md"):
+        alterados = [nome for nome in PLANOS_COM_REGISTRO if anterior.get(nome) != atual.get(nome)]
+        if alterados:
+            raise Falha("Atualize REGISTRO.md na mesma edição que " + ", ".join(alterados) + ".")
 
 
 def nomes_indexados(raiz):
@@ -220,18 +239,25 @@ def publicar(raiz):
     topo = atualizar(raiz)
     dados = ler_checkout(raiz)
     validar(dados)
+    arvore = oid(raiz, "HEAD^{tree}") if git(raiz, "rev-parse", "--verify", "--quiet", "HEAD", aceitar=(0, 1)).returncode == 0 else None
+    anterior = versoes_editoriais(raiz, arvore)
+    # Conferir antes do git add preserva até seleções parciais do índice em caso de falha.
+    hashes = git(raiz, "hash-object", "--", *ARQUIVOS_DA_EDICAO).stdout.decode().splitlines()
+    conferir_registro(anterior, dict(zip(ARQUIVOS_DA_EDICAO, hashes)))
     caminhos = sorted(set(dados) | nomes_indexados(raiz))
     git(raiz, "add", "-A", "--", *caminhos)
-    arvore = oid(raiz, "HEAD^{tree}") if git(raiz, "rev-parse", "--verify", "--quiet", "HEAD", aceitar=(0, 1)).returncode == 0 else None
     candidata = git(raiz, "write-tree").stdout.decode().strip()
     if candidata != arvore:
+        conferir_registro(anterior, versoes_editoriais(raiz, candidata))
         validar(ler_arvore(raiz, candidata))
         git(raiz, "commit", "-m", "Atualiza a edição final dos planos da Oliv’IA")
     local = oid(raiz, "HEAD")
     # Uma tentativa anterior pode ter criado um commit e perdido o recibo.
     # Conferir todas as árvores que seriam enviadas evita vazar um arquivo já retirado.
     intervalo = f"{topo}..{local}" if topo else local
-    for revisao in git(raiz, "rev-list", intervalo).stdout.decode().splitlines():
+    for linha in git(raiz, "rev-list", "--parents", intervalo).stdout.decode().splitlines():
+        revisao, *pais = linha.split()
+        conferir_registro(versoes_editoriais(raiz, pais[0] if pais else None), versoes_editoriais(raiz, revisao))
         conferir_textos(ler_arvore(raiz, revisao))
     if topo != local:
         git(raiz, "push", "--no-follow-tags", "origin", f"{local}:refs/heads/main")
