@@ -6,6 +6,7 @@ O PC principal fornece inferência de IA e transmite a área de trabalho e os jo
 |---|---|---|
 | IA, modelos especialistas, executor Windows, contexto, GPU ou transmissão do desktop | **[PC principal](PC-PRINCIPAL.md)** | W01, confirmar pelo transporte a identidade e a versão do executor. Depois, W02 para inventário. |
 | Linux, discos, NAS, backup de dados, energia, Wake-on-LAN, Moonlight ou TV | **[Outro computador · Dell](DELL.md)** | D01, conferir hardware e estado do próprio Dell em leitura. |
+| Assistir na TV pelo Kodi e continuar no iPhone com o Windows desligado | **[Jellyfin no NAS · JF01–JF08](DELL.md#jellyfin)** · [Percursos de mídia e jogos](PC-PRINCIPAL.md#jellyfin) | JF01, medir o Dell. O piloto usa o complemento JellyCon e uma biblioteca de teste. |
 | Alterar uma regra de acesso, memória, execução de ferramenta ou publicação | [Guardrails e provas de aceite](GUARDRAILS.md) | Começar pelo ponto onde o programa recebe a permissão para produzir um efeito. |
 | Saber o que já foi feito e onde retomar | [Registro das edições](REGISTRO.md) | Localizar a última evidência e o próximo teste da máquina correta. |
 
@@ -31,6 +32,8 @@ O mesmo fluxo atende inclusão, revisão e retirada de conteúdo obsoleto. Exclu
 ## Recomeçar
 
 Para reproduzir um plano, comece em W01 ou D01 no mestre correspondente e avance somente com a evidência de cada etapa. O README de reconstrução de ponta a ponta, previsto em E39, depende das medições reais e do ensaio em instalação limpa. A cópia inicial de recuperação é privada e fica fora da rotina de sincronização. O procedimento de restauro acompanha o kit de backup entregue ao responsável.
+
+Nesta edição, o kit privado promove o plano Jellyfin ao destino de recuperação original e preserva a edição `297b795` numa pasta irmã. Cada geração deve abrir os dois mestres ao restaurar em pasta vazia. A recuperação do catálogo do servidor, do progresso e da mídia pessoal tem um percurso próprio em JF08.
 
 ## Ensaios reproduzíveis sem os computadores físicos
 

@@ -28,6 +28,8 @@ Um **guardrail** é uma verificação executada em um ponto definido da tarefa. 
 
 ## Contrato mínimo de uma operação
 
+**Aplicação à biblioteca da sala.** A autorização operacional do responsável cobre os atos rotineiros desta integração no PC identificado. O servidor Jellyfin recebe leitura apenas na biblioteca piloto e grava catálogo e cache em áreas próprias. Um avaliador recebe uma conta comum, o roteiro e os títulos fictícios. O acesso a um cofre de senhas, chaves privadas ou material íntimo exige solicitação específica se realmente for indispensável. Para a prova da sala, use mídia de teste. [Fichas e aceite no Dell](DELL.md#jellyfin)
+
 Cada cartão de tarefa precisa dizer **o que pode acontecer e como reconhecê-lo depois**. A expressão “acesso ao Dell”, sozinha, não distingue ler sua capacidade de disco, escrever no NAS ou despertar o desktop.
 
 | Campo | Exemplo fictício | Por que verificar |
@@ -77,6 +79,7 @@ As ações abaixo estão em ordem de dependência. Os ensaios iniciais usam adap
 | GR15 | Para publicação, compor uma lista explícita de arquivos e destinos editoriais. Inspecionar o conteúdo final e caminhos referenciados. Promover somente edições completas dos mestres e arquivos públicos necessários à leitura e à verificação. | Um marcador privado fictício em corpo, metadados ou anexo impede a entrega daquele candidato e o relatório identifica o documento e a regra, sem reproduzir o marcador. Uma revisão autorizada e limpa segue o fluxo normal sem nova confirmação editorial. |
 | GR16 | Para retirar material superado, calcular a diferença entre a edição vigente e o manifesto publicável anterior. Registrar o motivo e limitar a remoção aos itens administrados pela publicação. | Em árvore sintética com um arquivo alheio, a atualização retira apenas o membro descontinuado do manifesto. O histórico registra sua versão de origem. Remover da edição atual conserva o histórico anterior do Git. |
 | GR17 | Isolar a base inicial do caminho do publicador e de qualquer sincronização contínua. Permitir criação única com verificação de integridade e recusar substituição. Realizar o ensaio de restauração em pasta nova. | Duas tentativas de atualização editorial deixam idênticos os hashes da base. Um pacote corrompido falha antes da restauração e uma restauração válida abre os dois mestres em destino separado. A conclusão no Windows exige evidência produzida no próprio host. |
+| GR17.1 · promoção desta edição | O kit privado tem autorização específica para colocar a edição Jellyfin no caminho original, depois de preparar a nova base e preservar a anterior em pasta irmã. Os hashes esperados identificam as duas gerações. Só esse instalador executa a promoção. | Em ensaio, interromper entre as duas mudanças de nome, retomar e restaurar os dois mestres de cada geração. A rotina editorial continua sem acesso às bases. No Windows, os recibos ficam fora de ambas. |
 | GR18 | Para logs, definir campos permitidos e remover conteúdo sensível antes da persistência ou exportação. Fazer a mesma verificação no tratamento de exceções, no rastreamento do SDK e nos diagnósticos de CI. | O marcador privativo fictício fica ausente do arquivo de log, da saída de erro e do relatório publicável. O identificador de tarefa, a regra e a etapa ainda permitem diagnosticar a falha. |
 
 ### 4. Qualificar e manter a combinação realmente usada

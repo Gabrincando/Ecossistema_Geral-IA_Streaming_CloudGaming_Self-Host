@@ -8,12 +8,14 @@ O computador Windows executa o assistente, os modelos de maior porte, os jogos e
 |---|---|
 | Objetivo da primeira entrega | Abrir a Oliv’IA pelo painel, conversar em português, consultar uma fonte permitida, criar um rascunho, recuperá-lo depois de uma interrupção e liberar a GPU para jogar. |
 | O que já foi observado | O histórico do Windows documenta conversa, criação delimitada de Markdown/HTML, seleção de Qwen, biblioteca e bandeja. O responsável confirmou imagem, som e toque no iPhone em Wi-Fi e em dados móveis. |
-| O que está em planejamento | O executor Windows autenticado sob demanda, a qualificação atual dos modelos, a fila durável, os novos guardrails e a integração com os serviços do Dell ainda exigem prova no respectivo destino. |
+| O que está em planejamento | O executor Windows autenticado sob demanda, a qualificação atual dos modelos, a fila durável e os guardrails exigem prova no destino. Na sala, o próximo piloto é assistir pelo Kodi com JellyCon no Dell e retomar no iPhone enquanto o Windows continua desligado. |
 | Próxima ação física | **W01**. Quando solicitado o trabalho no PC, enviar pelo transporte autorizado um pedido de identificação com novo ID. Exigir o mesmo ID, identidade verificável do destino e versão do executor. |
 | Quando parar | Host divergente, autorização ausente, resposta sem vínculo com a solicitação ou escrita anterior sem efeito conhecido. Conservar a evidência e reconciliar por leitura antes de repetir. |
 | Onde achar a mudança mais recente | O registro da edição acompanha os dois mestres. Conferir o commit ou a revisão de origem e abrir somente a seção da próxima ficha. [Registro](REGISTRO.md) |
 
 **Atalhos por assunto.** [Estado conhecido](#evidencia) · [Montagem e ordem](#implantacao) · [Orquestração](#orquestracao) · [Modos e modelos](#catalogo) · [Contexto](#contexto) · [Integrações e guardrails](#fronteiras) · [Jogos e streaming](#streaming) · [Aceite e reconstrução](#aceite)
+
+**Mídia do NAS.** [Jellyfin, Kodi e teste na sala](#jellyfin) · [Fichas JF01–JF08 no Dell](DELL.md#jellyfin) · [Avaliação independente com a técnica do vídeo](#avaliacao-sala)
 
 **Fichas de implementação.** [A · contratos, estados e recibos](#contratos-execucao) · [B · seleção e reservas por recurso](#admissao-recursos) · [C · janela, orçamento e revisão integral](#calibracao-contexto) · [D · ingestão, busca e restauração](#ensaio-acervo) · [E · promoção e diagnóstico no Windows](#promocao-orquestracao). Para uma tarefa pequena, abra apenas a ficha que responde à pergunta.
 
@@ -53,6 +55,7 @@ Quando alguém pede “compare duas notas e salve um resumo”, o painel recebe 
 | Registro durável | SQLite no disco local, transações curtas, um escritor para estado e eventos | Python com asyncio coordena a fila. Transferir CPU intensiva para processo supervisionado. Um motor de grafos ou fila distribuída passa a fazer sentido se houver vários executores com filas e falhas distintas. |
 | Documentos e pesquisa | Markdown UTF-8, JSON versionado, SQLite FTS5. Obsidian para navegação e edição | O texto abre em editor comum. O índice pode ser reconstruído de originais com origem. Busca semântica e reordenação entram após medir uma dificuldade da busca textual. |
 | Rede e transmissão | Sunshine no host, Moonlight nos clientes, Tailscale como transporte privado historicamente usado | Preferir ferramentas abertas e sem cota indispensável. Se a camada de controle gerenciada limitar a operação, comparar WireGuard e headscale em piloto isolado, incluindo revogação de cliente e recuperação de acesso. |
+| Biblioteca multimídia | Jellyfin é o servidor livre preferencial para o piloto no Dell. Kodi com JellyCon no próprio Dell leva o filme à TV por HDMI. | O Windows pode acessar a mesma biblioteca como cliente. O catálogo, o progresso e a entrega da mídia ficam no Dell. Verificar que escolher um filme mantém o desktop desligado. [Percursos de mídia e jogos](#jellyfin) |
 | Serviços e armazenamento no Dell | Emissor WoL, NAS, painel e serviços leves conforme inventário e testes | O PC principal continua apto a iniciar uma sessão local durante a manutenção do Dell. Na ausência do NAS, explicitar quais arquivos estão indisponíveis e quais tarefas aguardam retorno. |
 
 O motor proprietário e o sincronizador previamente adotado têm custo de substituição e dependências específicas. Cadastrar licença, limites, versão recuperável, dependências de conta e alternativa aberta para cada componente. Privilegiar funcionamento local quando a Internet ou uma franquia externa estiver indisponível. [llama.cpp](https://github.com/ggml-org/llama.cpp) · [SQLite FTS5](https://www.sqlite.org/fts5.html) · [WireGuard](https://www.wireguard.com/)
@@ -75,6 +78,8 @@ O motor proprietário e o sincronizador previamente adotado têm custo de substi
 | 8 | E39 · reprodução completa e ensaio único de apresentação | Um leitor parte de ambiente limpo pelo README, executa o percurso escolhido e demonstra uma retomada. A única prévia local do ReadMe usa amostra descartável. |
 
 ### W01–W04 e E23 · ligar o planejamento ao host
+
+**Autorização operacional desta integração.** O responsável autorizou o acesso amplo ao PC para inventário, configuração rotineira, testes, depuração e registros do projeto. Ao identificar o host por W01, essas tarefas podem seguir sem pedir nova confirmação a cada ação. Solicitar acesso específico quando for preciso abrir conteúdo extremamente sensível, como cofre de senhas, chave privada ou material íntimo. Uma conta comum e mídia de ensaio bastam para validar a jornada da sala. Guardar credenciais no mecanismo do cliente e manter no recibo apenas o resultado verificável. A disponibilidade do transporte e o aceite físico continuam registrados por máquina.
 
 1. **W01.1** No registro privado, identificar o canal já autorizado, o destinatário esperado e uma forma confiável de reconhecer o executor. Indicar quem pode iniciar e encerrar a sessão sob demanda.
 2. **W01.2** Enviar uma consulta de identidade com um ID novo. Guardar a resposta com esse ID, identidade do PC e versão do executor. Uma resposta de outra instalação ou uma mensagem de login não libera o inventário.
@@ -182,7 +187,7 @@ Amostra de qualificação em cinco tarefas: atualizar uma ficha de inventário, 
 | Git da documentação | Dois mestres finais, referências técnicas finais necessárias, instruções de entrada e registro editorial sanitizado | Depois de uma edição final, testar links, conferir mudanças e associar a versão publicada ao registro local. Retirar material editorial superado da leitura corrente por alteração versionada. |
 | Trabalho ativo privado | Fichas em andamento, artefatos autorizados, perfis de ensaio, últimos recebimentos e mapas físicos da instalação | A raiz da IA já teve sincronização com Drive. Verificar o alcance real inclusive em vínculos antes de incluir um arquivo. A ficha identifica o destino efetivo. |
 | Arquivo local e índice | Originais admitidos, metadados, SQLite de controle/FTS5, caches de escopo, relatórios de execução e evidências detalhadas | Banco ativo em disco privado. Fazer snapshot consistente antes de manutenção. Tratar reconstrução de índice como operação independente da recuperação de originais. |
-| Backup inicial isolado | Edição inicial íntegra e verificável para recomeçar o planejamento | O fluxo editorial e o sincronizador cotidiano não escrevem nesse destino. Verificar hash e restauração em destino novo. Para comparar uma mudança futura, criar uma cópia de trabalho e preservar o ponto inicial. |
+| Backup editorial isolado | Base de recuperação do planejamento e arquivo independente da revisão anterior | A edição com Jellyfin tem uma promoção específica autorizada. Ensaiar o restauro do novo pacote, arquivar e verificar a base inicial anterior e promover a nova ao caminho original. Manter um recibo de cada restauro fora das bases. Os próximos commits usam o fluxo de trabalho habitual. A proteção da mídia e do banco do servidor pertence a JF08. |
 
 <a id="fronteiras"></a>
 
@@ -217,10 +222,56 @@ Uma **skill** descreve o procedimento. Um **plugin** fornece uma integração. O
 
 1. **E15.1** Com o desktop acordado e a pessoa presente, abrir Sunshine no perfil conhecido e usar Moonlight na rede doméstica. Conferir imagem, som, foco e uma ação de controle. Repetir via rede privada fora de casa quando autorizado, registrando a diferença.
 2. **E15.2** Comparar a transmissão com GPU em repouso, depois com uma tarefa de IA curta. Anotar duração da amostra, latência, quadros perdidos, som e controle. Mostrar a opção de aguardar ou pausar a IA com checkpoint se o jogo for prejudicado.
-3. **E16–E17** Fazer do Kodi a entrada da sala. Abrir Playnite, selecionar um jogo, sair e voltar ao Kodi com o controle. Para mídia no navegador, usar uma janela dedicada, conferir reprodução e foco e preservar a janela de trabalho já aberta. Conteúdo protegido pode exigir reprodução no cliente oficial.
-4. **E18–E19** O Dell recebe pelo Moonlight e entrega imagem e áudio à TV. Iniciar por H.264, SDR, estéreo e 720p. Selecionar 30 ou 60 quadros conforme medidas. Conferir cada botão uma vez e validar que o som volta à saída escolhida ao encerrar. A prova de segunda tela requer mover uma janela entre duas superfícies independentes e confirmar qual delas o cliente recebe.
+3. **E16–E17** Para jogos, usar o Kodi do Windows, abrir Playnite, selecionar um jogo, sair e voltar ao Kodi com o controle. Para filmes do NAS, abrir o Kodi local do Dell e escolher JellyCon. Para mídia no navegador do Windows, usar uma janela dedicada, conferir reprodução e foco e preservar a janela de trabalho já aberta. Conteúdo protegido pode exigir reprodução no cliente oficial.
+4. **E18–E19** Ao transmitir o desktop ou um jogo, o Dell recebe pelo Moonlight e entrega imagem e áudio à TV. Iniciar por H.264, SDR, estéreo e 720p. Selecionar 30 ou 60 quadros conforme medidas. Conferir cada botão uma vez e validar que o som volta à saída escolhida ao encerrar. A prova de segunda tela requer mover uma janela entre duas superfícies independentes e confirmar qual delas o cliente recebe.
 5. **E20** Verificar primeiro o retorno do Windows e dos serviços com o PC acordado. No estado de energia selecionado, enviar um único sinal WoL a partir de emissor autorizado no Dell e verificar separadamente retomada do Windows, Sunshine e a sessão no Moonlight. Repetir via rede privada com o Dell acordado. Provar o diagnóstico negativo com o emissor indisponível.
 6. Em falha, identificar a primeira fronteira que deixou de responder. Captura no host, autorização de rede, transporte, decodificação no cliente, áudio HDMI e controle têm testes e reversões distintos. Restaurar a última configuração funcional e registrar qual propriedade mudou. [Documentação do Sunshine](https://docs.lizardbyte.dev/projects/sunshine/latest/) · [Moonlight](https://github.com/moonlight-stream/moonlight-docs/wiki/Setup-Guide) · [Detalhes de implantação no Dell](DELL.md)
+
+<a id="jellyfin"></a>
+
+### Jellyfin no NAS · qual computador precisa estar ligado?
+
+O piloto acrescenta ao Kodi a opção de abrir o JellyCon, complemento que consulta o catálogo do Jellyfin. A tela inicial e a biblioteca atual do Kodi permanecem disponíveis. O Jellyfin é software livre e a reprodução pode ser autohospedada sem assinatura. O servidor passará a serviço permanente após os testes no equipamento. [Jellyfin](https://jellyfin.org/) · [Documentação do servidor](https://jellyfin.org/docs/) · [Complementos oficiais para Kodi](https://jellyfin.org/docs/general/clients/kodi/)
+
+| O que a pessoa quer fazer | Percurso previsto | O que deve acontecer com o Windows |
+|---|---|---|
+| Assistir a um filme do NAS na sala | Controle → Kodi no Dell → JellyCon → Jellyfin no Dell → HDMI da TV | Pode ficar desligado. Uma escolha de título ou tentativa de conexão não dispara WoL. Se a biblioteca estiver indisponível, diagnosticar o Dell. |
+| Continuar no telefone | Cliente Jellyfin do iPhone → mesmo servidor e conta do piloto. Usar a LAN primeiro e, depois, a VPN privada já prevista. | Permanece desligado. O ponto de retomada pertence à conta no servidor. Evitar expor uma porta pública para passar o teste. |
+| Reproduzir o mesmo título na mesa | Kodi do Windows → JellyCon → Jellyfin no Dell | O desktop está acordado como cliente. Seu player pode usar a GPU para decodificar. Transcodificação do servidor, quando solicitada, consome recursos do Dell. |
+| Jogar, usar uma segunda tela ou pedir inferência | Kodi/Playnite e Sunshine no Windows → Moonlight no Dell para a imagem do desktop. Para IA, usar a rota de inferência do PC. | O despertar pertence à intenção específica de jogo, desktop ou IA e segue E20. Abrir JellyCon não cria uma tarefa de inferência nem uma sessão Sunshine. |
+
+**Progressão antes de mudar o padrão da sala.** Os passos, a parada e a recuperação de cada ficha ficam reunidos no [mestre do Dell](DELL.md#jellyfin).
+
+| Fichas | Evidência que interessa também ao PC principal |
+|---|---|
+| JF01 · medir o Dell / JF02 · preparar a biblioteca | Identificar os recursos da unidade e o volume real. A conta do serviço lê a coleção piloto. O banco e o cache usam destinos próprios. Não atribuir ao Dell a placa gráfica ou o espaço livre do desktop. |
+| JF03 · qualificar o servidor / JF04 · simular disco ausente | Após o reinício, o catálogo fica acessível antes do login gráfico. Ausência ou perda do volume interrompe varredura, evita escrita no diretório vazio e preserva os itens e o progresso até verificar a remontagem correta. |
+| JF05 · integrar o Kodi / JF06 · medir reprodução | Na TV real, iniciar por H.264 SDR, áudio AAC e legenda SRT, com uma sessão por vez. Conferir no painel se ocorreu reprodução direta, troca de contêiner, conversão de áudio ou transcodificação do vídeo. Uma tela sem som exige testar o áudio que sai da TV. |
+| JF07 · retomada e concorrência / JF08 · restaurar | Guardar o ponto de pausa e observar o ponto oferecido ao iPhone. Repetir a mesma cena acrescentando SMB, backup e transmissão de jogo, uma carga de cada vez. Para a transmissão, ligar o Windows deliberadamente e repetir E15.2 com uma tarefa curta de IA. Por fim, demonstrar catálogo, progresso e reprodução na instância restaurada. |
+
+Se a reprodução direta engasgar, medir vazão, decodificação do cliente e áudio HDMI. Se o servidor converter o conteúdo, registrar o motivo apontado pelo painel, a versão do cliente e a trilha escolhida. Repetir alterando só o contêiner, o áudio ou a legenda. Verificar o suporte real de GPU, driver e codec antes de considerar aceleração no Dell. Uma alteração nos parâmetros da RTX ou no Sunshine precisará de evidência do percurso de jogos ou desktop. [Transcodificação no Jellyfin](https://jellyfin.org/docs/general/post-install/transcoding/)
+
+Para levar filmes e séries às seções nativas da tela inicial, a alternativa futura é *Jellyfin for Kodi* em perfil dedicado. Esse complemento sincroniza as bibliotecas selecionadas com o banco local do Kodi. Registrar o perfil e ensaiar sua recuperação antes de adotá-lo. O acesso nativo a arquivos via SMB ou NFS exige uma justificativa medida e permissões próprias. O piloto começa com JellyCon e conta comum. [Opções de integração](https://jellyfin.org/docs/general/clients/kodi/)
+
+<a id="avaliacao-sala"></a>
+
+### Do vídeo ao aceite da sala
+
+A análise de *como vibe codar corretamente*, de Lucas Montano, usa a transcrição pública do vídeo. A coluna do meio registra o processo que o autor descreveu para um aplicativo. A última coluna descreve como exercitá-lo no ecossistema da casa. [Vídeo original](https://www.youtube.com/watch?v=KIX9IL1jP8Y) · [Transcrição com tempos](https://www.withtranscript.ai/video/KIX9IL1jP8Y/transcript.md)
+
+| Trecho | Processo relatado pelo autor | Decisão para a Oliv’IA |
+|---|---|---|
+| 00:52 | Medir a tarefa antes de escolher o esforço do modelo. | Usar scripts para versões, hashes e integridade do pacote. Encaminhar ao modelo de integração a falha que exigir conciliar evidência do servidor, do player e da rede. |
+| 04:55–08:23 | Comparar três direções de design e ver o antes e o depois com ferramenta de desenho integrada por MCP. | Experimentar a entrada padrão pelo complemento. Se o controle dificultar a navegação, prototipar três caminhos no painel próprio, inclusive o atual. Contar pressões do controle e erros de foco desde “Sala” até retomar o título. |
+| 10:35–15:23 | Definir a chegada fora do código, entregar uma versão utilizável e usar um agente-cliente separado para procurar falhas. | Separar a sessão que prepara o servidor daquela que recebe a conta comum e testa a sala. A saída esperada inclui som ouvido na TV, legenda visível e retomada da posição correta no telefone. |
+| 15:38–20:36 | Encurtar o ciclo de uso e correção, levantar os consumidores afetados antes de alterar componentes e versionar o que passou. | Usar biblioteca de ensaio, guardar a combinação Jellyfin/Kodi/JellyCon/driver e registrar a primeira fronteira em falha. Após uma alteração, repetir a mesma cena na TV e no iPhone. Usar a revisão conhecida para isolar uma regressão. |
+
+**Roteiro para a sessão avaliadora.** Receber um título fictício identificável com áudio, legenda e uma cena de referência perto da metade. Registrar as versões e o estado inicial dos aparelhos. A sessão usa apenas a conta comum do piloto.
+
+1. Confirmar que o Windows está desligado e que o Dell está disponível. Com o controle, partir da tela inicial do Kodi no Dell e chegar ao título pelo JellyCon.
+2. Ver a imagem na TV, ouvir a fala, alternar a trilha ou legenda disponível e conferir o foco ao voltar ao player. Vincular a observação física ao modo de reprodução visto no painel do servidor pela sessão de configuração.
+3. Parar perto da cena de referência, registrar o tempo e abrir o mesmo título no iPhone na mesma conta. Anotar a posição oferecida e a diferença entre os tempos. Conferir que a pessoa pode continuar sem procurar manualmente a cena.
+4. Confirmar o estado final do Windows. Se o desktop tiver acordado, registrar o momento e conferir os eventos do emissor WoL antes de atribuir a causa. Devolver versão, ação, saída esperada, saída observada e evidência sanitizada. Indicar o que dependeu de uma pessoa na sala. Corrigir na origem e repetir o percurso completo.
 
 <a id="aceite"></a>
 
@@ -242,7 +293,7 @@ Separar no painel a ação de escolher o modelo, a de selecionar o modo de traba
 | P08 | Inventário e consulta sob escopo do acervo pessoal e dos projetos, com originais privados e citações, em E28. |
 | P10 | Pesquisa, leitura e produção de arquivos com verificação de origem e do efeito no destino, em E09. |
 | P12 | O registro histórico pede conciliar sua situação e as versões das instruções. Recuperar a ficha operacional na instalação antes de lhe atribuir um requisito específico. |
-| P13 | Acesso integral supervisionado mediante ativação humana, após refino e testes dos perfis atuais. |
+| P13 | Perfil de acesso integral supervisionado do produto Hermes, previsto para depois da qualificação dos perfis e de ativação humana. A autorização operacional desta integração foi dada ao assistente do projeto. Não ativa P13 para os modelos locais, clientes Jellyfin ou agentes de teste. |
 
 ### E39 · reconstrução e ensaio único de apresentação
 
@@ -251,10 +302,11 @@ Separar no painel a ação de escolher o modelo, a de selecionar o modo de traba
 3. **Fazer uma única prévia local do ReadMe.** Preparar uma amostra fictícia em português em diretório temporário, com Git local sem remoto, branch de versão, `docs/`, duas páginas, tabela e exemplo de comando Windows. A versão prevista no planejamento é `@readme/cli@0.5.0` em Node.js 22 ou posterior. Conferir os requisitos dessa versão, isolar dependências e cache, executar `npx @readme/cli@0.5.0 dev` e manter o acesso local. Se a versão exigir conta ou publicação, registrar o impedimento e encerrar o piloto. [Apresentação da ReadMe](https://docs.readme.com/main/docs/about-readme) · [CLI e prévia de Guides](https://docs.readme.com/main/docs/cli#preview-docs-locally)
 4. **Avaliar e encerrar a prévia.** O leitor localiza primeiro comando, máquina, saída de sucesso, caminho de recuperação e página seguinte. Conferir acentos, tabela e bloco de código. Encerrar processo, verificar porta fechada e descartar somente amostra e cache exclusivos. Guardar resultado sucinto da única rodada. Qualquer adoção permanente ou publicação na plataforma depende de autorização específica.
 5. **Aceitar a reprodução.** Um segundo leitor percorre o README sem consultar conversas, inicia, realiza uma tarefa, encerra e retoma. Se uma intervenção que faltava no guia foi necessária, incorporar a instrução e refazer o trecho operacional afetado. A prova editorial da prévia e a reprodução no Windows/Dell têm evidências próprias.
+6. **Incorporar o servidor de mídia qualificado.** Depois de JF08, reproduzir a versão testada do servidor e do complemento, as permissões sobre a coleção e a configuração de montagem. Restaurar catálogo e progresso isoladamente e repetir o [aceite da sala](#avaliacao-sala) com o desktop desligado. Arquivos de mídia e perfil Kodi têm cobertura operacional separada da cópia editorial dos planos. Registrar versão, resultado e pendência física quando houver. [Restauro do servidor](https://jellyfin.org/docs/general/administration/backup-and-restore/)
 
 **Exemplo de registro individual, fictício.** Ficha W04, Windows de ensaio. Estado inicial: rascunho ausente. Ação: criar texto conhecido com chave de efeito. Interrupção: o arquivo foi criado e a confirmação não chegou. Recuperação: consulta do pedido, comparação de versão e hash, emissão de recibo recuperado. Aceite: uma única cópia íntegra. Próxima ação: repetir com divergência no destino e verificar suspensão. No registro real, associar máquina, data, revisão, evidência privada e responsável pelo aceite.
 
-**Atualizar o conhecimento do projeto.** Na conclusão de uma ficha, atualizar o mestre que descreve o comportamento e incluir o resultado no registro local, inclusive em caso de falha. Se a interface entre os computadores mudou, revisar a mesma fronteira em ambos os mestres. No cartão de retomada, conservar uma próxima ação confirmável. Validar links e registros da edição. Registrar a revisão publicada quando houver comprovante remoto. O backup inicial continua sendo consultado apenas para verificação e restauração isolada. [Mestre Dell](DELL.md) · [Registro editorial](REGISTRO.md)
+**Atualizar o conhecimento do projeto.** Na conclusão de uma ficha, atualizar o mestre que descreve o comportamento e incluir o resultado no registro local, inclusive em caso de falha. Se a interface entre os computadores mudou, revisar a mesma fronteira em ambos os mestres. No cartão de retomada, conservar uma próxima ação confirmável. Validar links e registros da edição. Registrar a revisão publicada quando houver comprovante remoto. A promoção especial desta edição arquiva a base inicial verificável. As publicações seguintes preservam os pontos de recuperação. [Mestre Dell](DELL.md) · [Registro editorial](REGISTRO.md)
 
 ### Vocabulário para a primeira leitura
 

@@ -1,6 +1,6 @@
 # Registro de decisões e provas da Oliv’IA
 
-**Próximas ações nos aparelhos.** No Windows, W01 identifica o executor sob demanda. No Dell, D01 inventaria a própria unidade em leitura. A instalação local da cópia inicial precisa de um recibo obtido no Windows. [Mestre do PC principal](PC-PRINCIPAL.md) · [Mestre do outro computador](DELL.md)
+**Próximas ações nos aparelhos.** No Windows, W01 identifica o executor sob demanda e a promoção do backup exige os recibos do próprio host. No Dell, D01/JF01 inventaria a unidade antes do piloto de mídia da sala. [Mestre do PC principal](PC-PRINCIPAL.md) · [Mestre do outro computador](DELL.md)
 
 ## Edição inicial do repositório · 2 de dezembro de 2026
 
@@ -21,3 +21,11 @@ Acrescente a data, a máquina, o ID da etapa, o que foi concluído ou retirado, 
 Os mestres do PC e do Dell chegaram à `main` no commit `07b7fd2`. A validação do GitHub Actions passou e o espelho editorial gravou o recibo após conferir os cinco arquivos contra o commit remoto. Foram exercitados avanço direto, conflito, edição já recebida, tentativa com arquivo privado e repetição sem nova gravação. [Primeira execução da validação](https://github.com/Gabrincando/Ecossistema_Geral-IA_Streaming_CloudGaming_Self-Host/actions/runs/47017618540)
 
 A revisão seguinte amplia no mestre do PC as fichas de orquestração, contexto e recuperação que antes exigiam abrir capítulos separados. A publicação de uma mudança de conteúdo nos mestres ou no capítulo de guardrails exige que a mesma edição atualize este registro. As etapas físicas W01 e D01 continuam pendentes.
+
+## Edição Jellyfin · biblioteca do NAS na TV
+
+| Decisão | Evidência de planejamento | Prova física pendente |
+|---|---|---|
+| Pilotar Jellyfin no Debian do Dell e entrar pelo JellyCon no Kodi local | JF01–JF08 ligam instalação, montagem segura, reprodução direta, carga e restauro ao plano D01–D14. O Windows mantém os perfis de jogos e segunda tela. | Reproduzir pela HDMI com o desktop desligado e retomar no iPhone com a mesma conta. [Fichas](DELL.md#jellyfin) |
+| Avaliar o produto por uma sessão independente | A transcrição de Lucas Montano embasa um roteiro com usuário comum, resultado observável na sala, evidência mínima e versões para reproduzir regressões. | Um avaliador consegue controlar o filme, identificar a faixa de áudio, ler a legenda e reencontrar o ponto de reprodução. [Percurso](PC-PRINCIPAL.md#jellyfin) |
+| Promover a edição nova e arquivar a anterior | O responsável escolheu manter o caminho de recuperação principal e preservar a base pré-Jellyfin em pasta irmã. A promoção tem escopo único. | Conferir no Windows o recibo de restauro de cada geração, separado dos respectivos arquivos de recuperação. |

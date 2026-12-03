@@ -1,6 +1,6 @@
 # Projeto do outro computador · mestre do Dell Inspiron 5458
 
-**Objetivo.** Deixar o notebook disponível em casa como servidor leve, armazenamento de arquivos na rede (NAS), emissor de Wake-on-LAN e cliente de IA e streaming. Na mesa, o Dell também poderá exibir uma área de trabalho estendida do Windows. Na sala, poderá enviar pela própria saída HDMI a imagem e o áudio recebidos do desktop para a TV.
+**Objetivo.** Deixar o notebook disponível em casa como servidor leve, armazenamento de arquivos na rede (NAS), emissor de Wake-on-LAN e cliente de IA e streaming. Na sala, a primeira opção de mídia a qualificar é abrir o Kodi no próprio Dell, entrar no JellyCon e assistir pela HDMI à biblioteca do NAS com o desktop desligado. Para jogos e área estendida, o Dell continua recebendo imagem e áudio do desktop pela rede.
 
 **Estado desta edição.** O planejamento está consolidado. O modelo do Dell, o destino na TV AOC T2965MS e a intenção de usar controles Dobe compatíveis com DualShock 4 vêm do histórico. O streaming pelo iPhone funcionou em uma rodada anterior. Faltam inventário direto, ensaio de distribuição Linux e teste físico de cada serviço no Dell. Memória, GPU, disco, saúde da bateria, consumo e velocidades de rede ou decodificação continuam desconhecidos nesta unidade. Os exemplos deste documento são critérios de teste.
 
@@ -17,6 +17,7 @@
 | Encontrar qualquer etapa ou dependência | [Roteiro D01–D14](#roteiro) |
 | Executar inventário, live ou instalação piloto | [Fichas D01.01–D04.10](#fichas) |
 | Qualificar NAS, backups, WoL ou segunda tela | [Operação e recuperação](#operacao) |
+| Assistir pelo JellyCon na TV e continuar no iPhone | [Jellyfin no NAS · fichas JF01–JF08](#jellyfin) |
 | Testar acesso à IA com o desktop suspenso | [Painel e fila](#painel) |
 | Decidir se a distro foi aprovada | [Critérios de promoção](#promocao) |
 | Parar uma operação, tratar falha e guardar evidência | [Guardrails, registros e continuidade](#guardrails-dell) |
@@ -62,7 +63,8 @@ Se o Linux falhar no vídeo, HDMI, controle ou energia, recuperar e comparar com
 | Painel e fila | **Dell**, com serviço Python, interface web leve e banco local | O usuário vê a disponibilidade das máquinas, registra pedidos, acompanha a execução e encontra os resultados. A fila sobrevive ao fechamento do navegador e ao reinício do Dell. |
 | IA e orquestração | **Desktop**, usando o controlador, Hermes, modelos, ferramentas e permissões da Oliv’IA | Os modos Planejamento, Pensamento, Crítica, Elogio e Decisão usam a mesma arquitetura do projeto principal. O Dell encaminha a intenção e apresenta o resultado. |
 | Wake-on-LAN | **Dell**, com UpSnap, e placa de rede do desktop preparada para despertar | O Dell recebe o pedido autenticado e emite o sinal na rede doméstica. O painel verifica separadamente se o desktop acordou e se a aplicação ficou pronta. |
-| Jogos, Kodi, Playnite e captura | **Desktop**, com Sunshine | O desktop executa o jogo ou aplicativo. O Dell usa Moonlight para receber imagem e áudio e devolver os comandos. |
+| Mídia da casa · piloto Jellyfin | **Dell**, com Jellyfin Server e volume de mídia local | O servidor guarda catálogo e progresso. O Kodi local do Dell abre o complemento JellyCon e entrega imagem e som à TV; o iPhone poderá retomar o mesmo item com a mesma conta. |
+| Jogos, Playnite e captura | **Desktop**, com Kodi no Windows, Playnite e Sunshine | O desktop executa o jogo ou aplicativo. O Dell usa Moonlight para receber imagem e áudio e devolver os comandos. O Kodi do Windows também pode consultar a biblioteca do Dell. |
 | Monitor adicional | **Desktop** cria ou reconhece a segunda saída de vídeo. **Dell** exibe essa saída | Você consegue mover uma janela do monitor físico do desktop para uma área diferente exibida no notebook ou na TV. |
 | Backup | Ferramenta no equipamento de origem, repositório no **Dell** ou em destino independente conforme o conjunto | O Dell recebe backups escolhidos do desktop. Os dados cujo original está no Dell têm seu próprio destino de recuperação. |
 | Acesso privado | Tailscale nos dispositivos autorizados, LAN para os serviços locais | O acesso remoto usa a rede privada. SMB, painel administrativo e serviço de despertar terão acesso delimitado por dispositivo e função. |
@@ -74,8 +76,8 @@ O serviço do Dell será dono da **fila de encaminhamento**. O controlador do de
 | Componente | Escolha para o piloto |
 |---|---|
 | Sistema | Debian 13 Stable amd64. Usar a atualização pontual oficial vigente ao preparar a mídia. Registrar versão exata da ISO, assinatura, hash e data. |
-| Interface | Xfce, navegador e Moonlight Qt. Configurar idioma, teclado e acessibilidade conforme o equipamento realmente utilizado. |
-| Serviços permanentes | Samba, painel da Oliv’IA, fila local, busca textual FTS5, rotina de backup e emissor de Wake-on-LAN. Definir início e parada independentes da sessão Xfce. |
+| Interface | Xfce, navegador e Moonlight Qt. No piloto de mídia, acrescentar Kodi local com JellyCon. Configurar idioma, teclado e acessibilidade conforme o equipamento realmente utilizado. |
+| Serviços permanentes | Samba, painel da Oliv’IA, fila local, busca textual FTS5, rotina de backup e emissor de Wake-on-LAN. O candidato Jellyfin inicia como serviço independente do Xfce no piloto e passa a permanente após JF08. |
 | Pacotes | Preferir os repositórios estáveis da distribuição. Para Moonlight, usar o canal indicado pelo projeto para a distribuição e registrar versão do aplicativo e do runtime. Tailscale e UpSnap também terão origem e atualização próprias registradas. [Moonlight Qt](https://github.com/moonlight-stream/moonlight-qt#downloads) |
 | Dados | Sistema, estado de aplicações, compartilhamentos e repositórios de backup com funções e permissões distintas. SQLite ativo no disco local do serviço. O disco de dados deverá ser identificado de forma estável antes de compartilhar ou executar backup. |
 | Rede | Ethernet no primeiro ensaio. A interface integrada da família 5458 é **10/100 Mb/s**. Medir a velocidade negociada antes de atribuir lentidão à distribuição. USB 3.0 com adaptador gigabit permanece como expansão condicionada à medição. [Manual do Dell](https://dl.dell.com/manuals/all-products/esuprt_laptop/esuprt_inspiron_laptop/inspiron-14-5458-laptop_reference%20guide_en-us.pdf) |
@@ -180,6 +182,7 @@ O primeiro uso será **compartilhar novos arquivos e receber cópias versionadas
 |---|---|
 | `compartilhado` | Arquivos de uso doméstico ou de projeto, com acesso por grupo e escrita delimitada. |
 | `entregas` | Artefatos da Oliv’IA que o usuário decidiu disponibilizar no Dell. Cada entrega conserva ID, versão e origem. |
+| `midia` | Arquivos de vídeo e legendas autorizados. Leitura pela conta do Jellyfin. A gestão dos originais e a cópia de recuperação são separadas da conta de reprodução. |
 | `backups` | Repositórios versionados com contas próprias. O acesso cotidiano aos compartilhamentos não concede permissão para apagar históricos de backup. |
 | `aplicacao` | Estado local do painel, fila, índice e configuração dos serviços. Os bancos ativos ficam fora das pastas SMB de uso geral. |
 | `registros` | Saúde, testes, versões, falhas e restaurações. O mestre portátil incorpora resumos técnicos higienizados. |
@@ -195,16 +198,90 @@ O Dell precisa estar **ligado, acordado e na rede doméstica** para atuar como e
 | Estado | Experiência disponível |
 |---|---|
 | Dell acordado, desktop acordado | NAS, pesquisa, painel, IA remota, segunda tela e streaming conforme os respectivos testes. |
-| Dell acordado, desktop dormindo | NAS, pesquisa textual local, consulta à fila e pedido de despertar. A geração aguarda o desktop. |
+| Dell acordado, desktop dormindo | NAS, pesquisa textual local, consulta à fila e pedido de despertar. Após qualificação, o JellyCon reproduz a biblioteca do Dell e o iPhone consulta o progresso. Assistir a um filme do NAS deixa o desktop em seu estado de energia atual. A geração de IA aguarda o desktop. |
 | Desktop acordado, Dell indisponível | O desktop mantém sua IA e o percurso do iPhone já pareado. Arquivos e serviços exclusivos do Dell ficam indisponíveis. |
 | Os dois dormindo | O Dell não consegue atuar como emissor até voltar. Um futuro emissor independente poderá ser avaliado em etapa própria. |
 | Internet indisponível, LAN funcionando | NAS e funções locais devem ser testados pela LAN. A indisponibilidade do acesso externo recebe diagnóstico separado. |
 
 ### Jogos na TV e área de trabalho estendida
 
-O projeto entregará **dois modos selecionáveis**. No modo **Sala**, o Dell recebe a sessão de jogo ou mídia e pode enviá-la à TV pela sua saída HDMI. O ponto de partida histórico é H.264, **1280 × 720, 60 quadros/s, SDR, estéreo e cerca de 10 Mb/s**. É uma configuração de ensaio. Se houver perdas, repetir a mesma cena a 30 quadros/s e comparar decodificação, rede e qualidade antes de mudar outra variável. Conteúdo protegido que não puder ser capturado terá seu resultado documentado por serviço.
+O projeto entregará **dois modos selecionáveis**. No modo **Sala**, há duas entradas. **Mídia do NAS** abre o Kodi local e o JellyCon no Dell. **Jogos e aplicativos do Windows** abre Moonlight. Para a transmissão da tela do Windows, o ponto de partida histórico é H.264, **1280 × 720, 60 quadros/s, SDR, estéreo e cerca de 10 Mb/s**. É uma configuração de ensaio do Sunshine. Se houver perdas, repetir a mesma cena a 30 quadros/s e comparar decodificação, rede e qualidade antes de mudar outra variável. Conteúdo protegido que não puder ser capturado terá seu resultado documentado por serviço.
 
 No modo **Segunda tela**, o Windows do desktop precisa reconhecer dois monitores lógicos. A ordem de preferência será aproveitar uma saída já disponível, depois avaliar um adaptador físico de identificação de monitor ou um driver virtual compatível e com assinatura verificável. O Sunshine captura a saída escolhida. **O cabo HDMI do notebook leva a imagem do Dell à TV**. A imagem do desktop chega ao Dell pela rede. O aceite é conseguir trabalhar com conteúdos diferentes nas duas telas. Sessões simultâneas de usuários independentes são outra capacidade e exigiriam desenho próprio. [Configuração de saída do Sunshine](https://github.com/LizardByte/Sunshine/blob/master/docs/configuration.md#output_name) · [Moonlight para Linux](https://github.com/moonlight-stream/moonlight-qt#downloads)
+
+<a id="jellyfin"></a>
+
+## Jellyfin no NAS · da escolha do filme à retomada no iPhone
+
+**Decisão de arquitetura.** Jellyfin é a opção preferencial de servidor de mídia a testar no Dell. É software livre, com servidor e clientes sem assinatura. No Kodi do notebook, a escolha é **Complementos → JellyCon**. O complemento navega no catálogo do servidor sob demanda, preservando a tela inicial atual. O piloto começa na LAN com uma sessão, uma conta comum e uma pequena coleção de teste. A qualificação em hardware permanece pendente. [Projeto Jellyfin](https://jellyfin.org/) · [Documentação do servidor](https://jellyfin.org/docs/) · [Guia oficial dos complementos Kodi](https://jellyfin.org/docs/general/clients/kodi/)
+
+**Percurso físico.** O Jellyfin lê o volume de mídia do Dell. O JellyCon pede o título ao servidor, o Kodi reproduz e a HDMI do notebook leva a imagem e o áudio à TV. Ao parar a reprodução, o servidor guarda o progresso da conta. O iPhone, com essa conta e o mesmo item, consulta o ponto de retomada pela rede. Espera-se que o desktop possa ficar desligado do início ao fim. O caminho dos jogos e o teste de retorno ao Kodi do Windows estão no [mestre do PC principal](PC-PRINCIPAL.md#jellyfin).
+
+**Outras opções registradas.** Se as seções nativas Filmes e Séries passarem a ser uma exigência, qualificar *Jellyfin for Kodi* em perfil Kodi separado. Esse complemento sincroniza bibliotecas selecionadas com o banco local do Kodi e pode conflitar com outras fontes que escrevam nele. Começar pelo modo de reprodução *Add-on*. O modo *Native* desse complemento exige que o cliente consiga abrir o caminho do arquivo diretamente, com caminhos mapeados e permissões SMB/NFS específicas. Reavaliá-lo apenas se o ensaio demonstrar uma necessidade de acesso direto. *Direct Play* descreve o tratamento do arquivo e também pode ocorrer via Jellyfin com o JellyCon.
+
+### JF01 · Inventariar o Dell e registrar a referência
+
+1. Executar D01/D05 no Dell identificado. Medir CPU, RAM, GPU e driver, volume e espaço livre, velocidade negociada, energia e ventilação. Anotar os modos de vídeo e áudio que a TV realmente anuncia por HDMI.
+2. Reproduzir localmente um arquivo livre H.264 SDR com áudio AAC. Registrar resolução, saída de áudio, uso de CPU, temperatura disponível e funcionamento dos controles. Testar em separado a condição de tampa e tomada prevista para servir o NAS.
+3. **Aceite e parada.** Guardar a ficha da unidade com a capacidade de **decodificar no Kodi** e, em campo próprio, o estado da **codificação no servidor**. Esta última continua pendente até JF06. Instabilidade térmica, de energia ou de disco suspende o ensaio; voltar à condição estável de D05.
+
+### JF02 · Delimitar a biblioteca e os dados graváveis
+
+1. Após D06, escolher um volume de amostra identificável pelo UUID real. Preparar um filme e um episódio livres ou sintéticos, com duração suficiente para gravar progresso no meio, faixas de áudio distinguíveis e legenda SRT. Guardar nomes lógicos, duração e SHA-256 de cada original.
+2. Dar à conta dedicada do serviço leitura da raiz de mídia e travessia das pastas necessárias. Criar áreas graváveis separadas para configuração, banco local, metadados e cache de transcodificação. Manter o cache em área com limite de espaço e reserva para o sistema. O banco ativo fica em armazenamento local persistente.
+3. **Aceite e recuperação.** Conferir com a identidade real do serviço que ele pode ler a amostra e gravar o próprio estado, e que uma tentativa de criar um arquivo no diretório descartável de mídia é recusada. Verificar o isolamento de áreas particulares e de backup usando dados fictícios e as permissões de diretório. Corrigir grupos e ACLs antes da importação. [Armazenamento no Jellyfin](https://jellyfin.org/docs/general/administration/storage/)
+
+### JF03 · Iniciar o servidor sem depender da sessão gráfica
+
+1. Com D04–D06 aceitas, instalar o pacote estável pelo repositório oficial para a versão Debian do Dell. Registrar versão, fonte do pacote, unidade do serviço e diretórios efetivos. Preparar a dependência de montagem descrita em JF04 **antes de vincular a biblioteca ou habilitar tarefas automáticas**.
+2. Criar o administrador do piloto e uma conta comum restrita à coleção de teste, sem administração nem exclusão de mídia. Cadastrar apenas a raiz da amostra. Começar com metadados locais e conferir o que aparece no catálogo. Serviços externos de metadados ficam sujeitos à escolha de quais consultas podem sair da rede doméstica.
+3. Reiniciar o Dell com o volume presente. Antes do login no Xfce, abrir o catálogo em outro cliente na LAN e verificar se a conta comum consegue iniciar um item. Manter o acesso doméstico restrito à LAN, sem redirecionamento no roteador. Depois do aceite local, o acesso externo pode ser provado pelo percurso VPN já autorizado.
+4. **Aceite e recuperação.** Registrar início do serviço, disponibilidade do catálogo, papel da conta e versão testada com o desktop desligado. Em falha, consultar estado do serviço, montagem, permissões e conexão, nessa ordem. Desativar o piloto até corrigir a dependência. [Instalação Linux](https://jellyfin.org/docs/general/installation/linux/) · [Rede](https://jellyfin.org/docs/general/post-install/networking/)
+
+### JF04 · Impedir varredura após perda do volume
+
+1. No piloto, manter o monitoramento em tempo real e as varreduras/limpezas agendadas desativados até qualificar a montagem. Tarefas de manutenção podem retirar itens do catálogo quando a mídia desaparece. Fazer uma cópia consistente do estado do piloto antes do teste de falha.
+2. Cadastrar a montagem do volume correto em D06. No exemplo, o ponto é `/srv/midia` e a unidade correspondente se chama `srv-midia.mount` (obtida com `systemd-escape --path --suffix=mount /srv/midia`). Um *drop-in* de `jellyfin.service` pode usar o modelo abaixo. Substituir o marcador pelo UUID medido e ajustar todos os caminhos se a montagem escolhida for outra. O diretório de montagem vazio pertence à administração e fica sem permissão de escrita para o Jellyfin.
+
+~~~ini
+[Unit]
+BindsTo=srv-midia.mount
+After=srv-midia.mount
+
+[Service]
+ExecStartPre=/usr/bin/findmnt --noheadings --mountpoint /srv/midia --source UUID=SUBSTITUIR_PELO_UUID_MEDIDO --output TARGET
+ReadOnlyPaths=/srv/midia
+~~~
+
+3. Confirmar o *drop-in* carregado e o resultado da verificação como usuário do serviço. Testar com o volume certo, com o ponto de montagem vazio e com outro volume de teste montado no mesmo caminho. Conferir também a leitura de um pequeno arquivo de controle com hash conhecido na raiz da amostra. Um volume ainda montado pode devolver erros de leitura. Antes de cada varredura no piloto, conferir origem e leitura; diante de erro em operação, suspender manutenção e parar o serviço até apurar a falha.
+4. Com armazenamento **descartável** e catálogo previamente salvo, testar a retirada controlada da montagem durante o funcionamento. Verificar que o serviço é parado pela dependência. Medir o comportamento real na perda do dispositivo e após reinício com o volume ausente. Interromper se algum teste atingir um volume de produção.
+5. **Aceite e recuperação.** Um caminho vazio ou volume errado impede a abertura da biblioteca. Nenhum arquivo de mídia é gravado no disco do sistema. Remontar o UUID esperado, conferir o arquivo de controle e o estado do banco, reiniciar e comparar contagem, itens e progresso com a referência antes de autorizar nova varredura. Se o catálogo já tiver mudado, aplicar a restauração ensaiada em JF08, preservar os logs e rever a dependência. [Armazenamento](https://jellyfin.org/docs/general/administration/storage/) · [Dependências de unidades systemd](https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html)
+
+### JF05 · Reproduzir no Kodi e na TV
+
+1. Depois de JF03/JF04, registrar o perfil atual do Kodi no Dell. Instalar JellyCon a partir do repositório indicado pelo Jellyfin e acessar o servidor com a conta comum. Abrir o complemento a partir da tela conhecida.
+2. Com o desktop desligado, escolher o filme, selecionar uma faixa e uma legenda distinguíveis, pausar, continuar e sair. Repetir com o episódio usando o controle físico. Anotar foco do menu, número de ações, legibilidade da legenda, som que saiu da TV e estado do desktop ao terminar.
+3. **Aceite e recuperação.** Um segundo operador consegue repetir o percurso da sala sem intervenção administrativa. Se faltar áudio, tocar a amostra local no mesmo Kodi e conferir saída HDMI, faixa selecionada e TV antes de alterar o servidor. Se o complemento comprometer o perfil, desativá-lo e restaurar a referência guardada. [JellyCon e Jellyfin for Kodi](https://jellyfin.org/docs/general/clients/kodi/)
+
+### JF06 · Descobrir o custo real de reprodução
+
+1. Usar o arquivo de JF01 como referência, um cliente por vez. No painel do servidor, registrar o modo efetivamente observado, o motivo de conversão quando disponível, o tempo até o primeiro quadro, pausas, CPU, rede e pico de espaço temporário.
+2. Repetir a mesma cena variando **um** fator por vez: contêiner, formato de áudio incompatível, tipo de legenda ou limite de bitrate do cliente. Em *Direct Play*, o arquivo segue sem alteração. Em *Remux*, muda o contêiner. Em *Direct Stream*, o vídeo se mantém e o áudio é convertido. Em *Transcode*, o vídeo é recodificado. A legenda pode exigir composição no vídeo conforme o formato e o cliente.
+3. **Aceite e recuperação.** Conservar uma linha de medição por combinação e identificar uma referência reproduzível em *Direct Play*. Se faltar desempenho ou espaço, parar a sessão e voltar à combinação aprovada. Ensaiar aceleração de hardware separadamente, apenas após comprovar GPU, nó de renderização, driver, permissões e codecs suportados. Usar os logs do servidor para confirmar a aceleração efetiva. [Transcodificação](https://jellyfin.org/docs/general/post-install/transcoding/)
+
+### JF07 · Retomar no iPhone e introduzir cargas concorrentes
+
+1. Com JF05/JF06 concluídas, parar o filme perto da metade e sair da reprodução no Kodi. Registrar o tempo exibido e confirmar que o servidor guardou o progresso da conta. No iPhone, entrar com a mesma conta, na LAN, abrir o mesmo título e retomar. Anotar o segundo efetivo e conferir que continua na mesma cena. Repetir em dados móveis pela VPN só depois de passar na LAN.
+2. Em D12, comparar a referência isolada com uma cópia SMB e depois com o backup, voltando à referência entre rodadas. No ensaio com Moonlight, usar o desktop acordado deliberadamente; reproduzir o item do Jellyfin no iPhone enquanto o Dell exibe a sessão Moonlight. Assim cada imagem e faixa de áudio tem um cliente identificável. Registrar pausas, perda de quadros, atraso do áudio, duração e hash da cópia quando aplicável.
+3. **Aceite e recuperação.** O progresso sobrevive à troca de cliente, a leitura dos originais preserva os hashes e o registro identifica as combinações que o Dell sustenta. Se houver contenção, mudar o horário do backup ou o perfil de reprodução e repetir a cena. Uma falha de retomada pede verificar conta, item, duração mínima e percentuais de progresso configurados antes de reindexar.
+
+### JF08 · Restaurar e decidir sobre o uso permanente
+
+1. Registrar versões do servidor, Kodi, JellyCon e driver, montagem, permissões e caminho do catálogo. Fazer backup consistente do banco e da configuração seguindo o procedimento da versão instalada. Em cópia manual de instalação Debian nativa, parar o serviço antes de copiar `/etc/jellyfin` e `/var/lib/jellyfin`, ajustando os caminhos aos usados. Proteger esses dados como privados. As mídias originais e o perfil Kodi têm cópias próprias em D07. O cache temporário é reconstruível.
+2. Restaurar o servidor da mesma versão em destino isolado, com uma cópia conferida da amostra, os caminhos lógicos esperados e escrita restrita ao estado de teste. Verificar catálogo e progresso, abrir a mídia e testar o Kodi na TV com a conta comum. Restaurar também a amostra dos originais e o perfil Kodi em destino de teste. Preservar a instalação que atende a casa durante essa verificação.
+3. **Aceite e recuperação.** Registrar o tempo de restauro, versões, hashes e resultados por cliente. Só promover a permanente quando JF01–JF08 passarem no hardware real. Incorporar em D14/E39 o procedimento que funcionou. Se uma atualização quebrar reprodução, reproduzir com a combinação anteriormente aceita e sua cópia coerente de dados; uma versão antiga do executável pode ser incompatível com um banco já migrado. [Backup e restauração do Jellyfin](https://jellyfin.org/docs/general/administration/backup-and-restore/)
+
+**Ficha de evidência de cada rodada.** Guardar localmente ID JF, data, host, versões, conta de teste por papel, estado inicial do desktop, amostra lógica, ação, modo de reprodução observado, medidas, desvio, recuperação e próximo teste. O GitHub recebe o resultado técnico higienizado. A configuração rotineira, o diagnóstico e o registro da integração já estão autorizados. Pedir acesso específico se for preciso abrir conteúdo extremamente sensível. Os testes usam mídia sintética e uma conta comum. A cópia editorial congelada e os dados operacionais da biblioteca seguem rotinas de recuperação independentes.
 
 <a id="painel"></a>
 
@@ -217,7 +294,7 @@ A página inicial terá cinco ações úteis:
 1. **Arquivos** — abrir os compartilhamentos e pesquisar uma coleção autorizada.
 2. **Oliv’IA** — escolher um projeto e usar os modos já definidos no desktop. A interface mostra qual máquina executará o pedido.
 3. **Acordar o desktop** — acompanhar as etapas “pedido recebido”, “despertar solicitado”, “desktop identificado” e “IA disponível”.
-4. **Sala ou segunda tela** — iniciar o perfil certo e explicar o que fazer quando falta monitor lógico, áudio ou conexão.
+4. **Sala ou segunda tela** — abrir o Kodi/JellyCon local para mídia do NAS, o Moonlight para jogos do Windows ou a saída estendida para trabalho. Somente os percursos do Windows dependem da disponibilidade do desktop.
 5. **Estado e recuperação** — ver fila, espaço livre, último backup e última restauração comprovada.
 
 Cada pedido de IA carregará ID estável, projeto, operação, referências autorizadas, destino, validade e estado. Se o desktop voltar depois da expiração, o painel reavaliará o pedido antes do despacho. Se o resultado chegar após perda de conexão, consultará seu estado pelo mesmo ID. As respostas distinguirão **recebido no Dell**, **aguardando o desktop**, **executando no desktop**, **resultado validado**, **cancelado** e **efeito em verificação**.
