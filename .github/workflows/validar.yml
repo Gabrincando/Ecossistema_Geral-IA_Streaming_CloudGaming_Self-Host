@@ -63,3 +63,6 @@ jobs:
           python -B ensaios/ensaio_recibos.py --check
           if ($LASTEXITCODE -ne 0) { throw 'Ensaio W04 falhou no Windows.' }
           exit 0
+      - name: Exercitar a preparação do piloto e a recuperação E03
+        shell: powershell
+        run: ./windows/Testar-Piloto-PC.ps1

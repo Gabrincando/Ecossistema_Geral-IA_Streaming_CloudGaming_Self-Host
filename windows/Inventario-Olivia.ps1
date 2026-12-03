@@ -223,6 +223,8 @@ function Obter-Inventario {
     }
 }
 
+if ($MyInvocation.InvocationName -eq '.') { return }
+
 $pedido = [Guid]::Empty
 if (-not [Guid]::TryParse($Solicitacao, [ref]$pedido) -or $pedido -eq [Guid]::Empty) {
     Falhar 'Informe -Solicitacao com um GUID novo.'

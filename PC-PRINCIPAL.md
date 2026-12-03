@@ -9,7 +9,7 @@ O computador Windows executa o assistente, os modelos de maior porte, os jogos e
 | Objetivo da primeira entrega | Abrir a Oliv’IA pelo painel, conversar em português, consultar uma fonte permitida, criar um rascunho, recuperá-lo depois de uma interrupção e liberar a GPU para jogar. |
 | O que já foi observado | O histórico do Windows documenta conversa, criação delimitada de Markdown/HTML, seleção de Qwen, biblioteca e bandeja. O responsável confirmou imagem, som e toque no iPhone em Wi-Fi e em dados móveis. |
 | O que está em planejamento | O executor Windows autenticado sob demanda, a qualificação atual dos modelos, a fila durável e os guardrails exigem prova no destino. Na sala, o próximo piloto é assistir pelo Kodi com JellyCon no Dell e retomar no iPhone enquanto o Windows continua desligado. |
-| Próxima ação física | **W01**. Quando solicitado o trabalho no PC, enviar pelo transporte autorizado um pedido de identificação com novo ID. Exigir o mesmo ID, identidade verificável do destino e versão do executor. |
+| Próxima ação física | **E23/E03.** Os recibos W01/W02 chegaram por coleta manual. No mesmo Windows, conferir o atalho e os componentes em uso e provar o restauro de uma amostra. O despacho remoto ainda depende do canal autenticado. [Preparar o piloto](windows/Piloto-PC.md) |
 | Quando parar | Host divergente, autorização ausente, resposta sem vínculo com a solicitação ou escrita anterior sem efeito conhecido. Conservar a evidência e reconciliar por leitura antes de repetir. |
 | Onde achar a mudança mais recente | O registro da edição acompanha os dois mestres. Conferir o commit ou a revisão de origem e abrir somente a seção da próxima ficha. [Registro](REGISTRO.md) |
 
@@ -17,7 +17,7 @@ O computador Windows executa o assistente, os modelos de maior porte, os jogos e
 
 **Mídia do NAS.** [Jellyfin, Kodi e teste na sala](#jellyfin) · [Fichas JF01–JF08 no Dell](DELL.md#jellyfin) · [Avaliação independente com a técnica do vídeo](#avaliacao-sala)
 
-**Implementação inicial.** Use a primeira leitura do Windows para produzir os recibos W01 e W02. O reconciliador confere o par e prepara a comparação E23. A verificação dos componentes ativos no host orienta a amostra de restauração e o primeiro teste de inferência. [Procedimento do PC principal](windows/Inicio-PC.md)
+**Implementação inicial.** A coleta W01/W02 enviada pelo responsável permitiu reconciliar o equipamento com o histórico. Agora, o kit complementar usa o mesmo Windows para observar o atalho, os componentes, a capacidade e a restauração antes do primeiro teste de inferência. [Primeira coleta](windows/Inicio-PC.md) · [Preparar e observar o piloto](windows/Piloto-PC.md)
 
 **Fichas de implementação.** [A · contratos, estados e recibos](#contratos-execucao) · [B · seleção e reservas por recurso](#admissao-recursos) · [C · janela, orçamento e revisão integral](#calibracao-contexto) · [D · ingestão, busca e restauração](#ensaio-acervo) · [E · promoção e diagnóstico no Windows](#promocao-orquestracao). Para uma tarefa pequena, abra apenas a ficha que responde à pergunta.
 

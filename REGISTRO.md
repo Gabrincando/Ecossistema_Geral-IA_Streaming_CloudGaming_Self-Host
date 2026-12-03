@@ -44,3 +44,17 @@ O primeiro resultado do desktop será confrontado com o hardware e as versões h
 |---|---|
 | W01/W02 → E23 | O reconciliador verifica identidade, IDs, versão, ordem temporal e medições nos dois recibos. Compara a GPU, CPU e RAM com o relato do desktop e indica lacunas. Nesta rodada, o desktop ainda precisa devolver os recibos. [Primeira leitura e reconciliação](windows/Inicio-PC.md) |
 | W04 · laboratório | O ensaio temporário exercita a recuperação do recibo após a gravação. Também comprova a preservação de conteúdo divergente e que tentativas simultâneas do mesmo pedido convergem para um rascunho. A prova pelo transporte e pelo executor do desktop continua pendente. [Ensaio](ensaios/ensaio_recibos.py) |
+
+## Inventário recebido e primeiro piloto
+
+Na coleta manual de **3 de dezembro de 2026, às 03h39 em São Paulo**, os recibos W01/W02 têm IDs distintos, mesma identidade da instalação e ordem temporal coerente. Os originais e as somas de verificação foram guardados no acervo privado. O canal autenticado para despacho remoto permanece pendente.
+
+| Item | Observação do PC principal no momento de W02 |
+|---|---|
+| Sistema e CPU | Windows 11 Pro build 26200 e Intel Core i5‑9600K |
+| RAM | 31,92 GiB no total, 13,71 GiB livres |
+| GPU | GeForce RTX 4060 Ti, 8.188 MiB no total e 5.681 MiB livres |
+| Volume C: | 205,36 GiB livres de 930,23 GiB |
+| Serviços e arquivos | Sunshine e Tailscale em execução. As duas raízes previstas e os três arquivos de referência foram localizados. Seis processos corresponderam aos nomes do motor. O estado desses modelos e seus consumidores ainda depende do exame E23. |
+
+O kit complementar confere a referência W01, observa o atalho e a capacidade disponível, ensaia restaurar uma amostra e oferece amostragem de recursos para o teste pelo painel. A restauração no desktop e a geração do Qwen3.5‑4B aguardam a coleta local e a confirmação do perfil. [Preparar o piloto](windows/Piloto-PC.md)

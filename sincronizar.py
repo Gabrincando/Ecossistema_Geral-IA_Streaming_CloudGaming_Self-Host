@@ -29,7 +29,8 @@ RECONCILIACAO = {"windows/reconciliar_inventario.py", "windows/testar_reconcilia
 RECIBOS = "ensaios/ensaio_recibos.py"
 PERMITIDOS = OBRIGATORIOS | MATERIAIS_ENSAIO | {
     ".gitattributes", ".codex/config.toml", "windows/Inicio-PC.md",
-    "windows/Inventario-Olivia.ps1", RECIBOS,
+    "windows/Inventario-Olivia.ps1", "windows/Piloto-PC.md",
+    "windows/Piloto-PC.ps1", "windows/Testar-Piloto-PC.ps1", RECIBOS,
 } | RECONCILIACAO
 PADROES_PRIVADOS = {
     "chave privada": r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----",

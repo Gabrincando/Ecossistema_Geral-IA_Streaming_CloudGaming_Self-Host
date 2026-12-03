@@ -37,6 +37,8 @@ Quando já houver um W01 de outra coleta vinculado ao PC principal por um canal 
 
 A inspeção dos marcadores e contagens de processos prepara E23. Para completar a etapa, atribua o atalho, os arquivos e as versões aos componentes efetivamente usados pelo painel. Registre a confirmação no host antes de escolher a amostra de restauro e o primeiro ensaio de inferência.
 
+A coleta de 3 de dezembro já está registrada. Use o kit complementar com a prova de W01 para conferir o atalho e restaurar a amostra no mesmo Windows. [Preparação e roteiro do primeiro piloto](Piloto-PC.md)
+
 ## Como interpretar o recibo
 
 | Situação | Próxima ação |
