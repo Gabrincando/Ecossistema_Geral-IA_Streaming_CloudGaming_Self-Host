@@ -81,3 +81,10 @@ Na coleta manual de **3 de dezembro de 2026, às 03h39 em São Paulo**, os recib
 | Serviços e arquivos | Sunshine e Tailscale em execução. As duas raízes previstas e os três arquivos de referência foram localizados. Seis processos corresponderam aos nomes do motor. O estado desses modelos e seus consumidores ainda depende do exame E23. |
 
 O kit complementar confere a referência W01, observa o atalho e a capacidade disponível, ensaia restaurar uma amostra e oferece amostragem de recursos para o teste pelo painel. A restauração no desktop e a geração do Qwen3.5‑4B aguardam a coleta local e a confirmação do perfil. [Preparar o piloto](windows/Piloto-PC.md)
+
+## 03/12/2026 — Notas de atualização e revisão
+
+Criada a área `atualizacoes/` com índice, modelo e sínteses da organização das pastas e da revisão local de Aprendizagem/guias. As notas distinguem funções planejadas, resultados observados e revisão pendente. Acrescentado modelo de pull request. A lista de publicação inclui somente os cinco novos arquivos exatos; as verificações de conteúdo privado e links continuam vigentes. Notas futuras exigem inclusão explícita nessa lista.
+
+O Obsidian é o destino autorizado das notas do projeto; o registro local de publicação deve comprovar a gravação e informar o pull request real. Esta proposta não publica os novos mestres completos, não muda a configuração dos computadores e não comprova sincronização com outros aparelhos. [Consultar o índice](atualizacoes/README.md).
+

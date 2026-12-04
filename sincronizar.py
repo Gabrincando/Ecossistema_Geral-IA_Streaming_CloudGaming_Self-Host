@@ -44,6 +44,11 @@ PERMITIDOS = OBRIGATORIOS | MATERIAIS_ENSAIO | {
     ".gitattributes", ".codex/config.toml", "windows/Inicio-PC.md",
     "windows/Inventario-Olivia.ps1", "windows/Piloto-PC.md",
     "windows/Piloto-PC.ps1", "windows/Testar-Piloto-PC.ps1", RECIBOS,
+    # Notas futuras exigem inclusão explícita; não permitir a pasta inteira.
+    "atualizacoes/README.md", "atualizacoes/MODELO.md",
+    "atualizacoes/2026-12-03-organizacao.md",
+    "atualizacoes/2026-12-03-aprendizagem-guias.md",
+    ".github/pull_request_template.md",
 } | RECONCILIACAO
 PADROES_PRIVADOS = {
     "chave privada": r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----",
@@ -370,3 +375,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
