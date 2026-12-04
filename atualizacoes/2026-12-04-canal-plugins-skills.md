@@ -23,7 +23,7 @@ Comandos e confirmações técnicas vêm acompanhados, logo abaixo, da explicaç
 
 ## Comunicação e limites
 
-A ida ao executor local e sua resposta no próprio chat foram demonstradas. O retorno direto ao Work falhou por configuração do ambiente; a fila oficial local também recusou esse destino por ausência de histórico local. A alternativa registrada é o Work consultar a resposta do executor temático e o resultado compartilhado. A leitura efetiva pelo Work ainda não foi comprovada; não se declara comunicação automática nos dois sentidos ou disponibilidade contínua.
+O Work enviou diretamente ao executor temático, pela fila oficial, uma consulta sobre a distribuição das mudanças entre repositórios e confirmou ter lido tanto a primeira resposta quanto a resposta final dessa consulta. Estão comprovados o envio Work → executor temático e o retorno por leitura pelo Work durante a tarefa, sem push automático. As falhas anteriores no trajeto do executor geral para o Work ficam preservadas como histórico; elas não invalidam esse caminho de leitura. Isso não comprova um monitor ou disponibilidade contínua.
 
 ## Publicação e recuperação
 
