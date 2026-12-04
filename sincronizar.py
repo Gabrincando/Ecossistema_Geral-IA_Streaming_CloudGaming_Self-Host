@@ -15,6 +15,19 @@ from urllib.parse import unquote, urlsplit
 PROJETO = "Gabrincando/Ecossistema_Geral-IA_Streaming_CloudGaming_Self-Host"
 PLANOS_COM_REGISTRO = ("PC-PRINCIPAL.md", "DELL.md", "GUARDRAILS.md")
 ARQUIVOS_DA_EDICAO = (*PLANOS_COM_REGISTRO, "REGISTRO.md")
+SECOES_MENSAGEM = ("Etapa e objetivo", "Alterações e motivos", "Impacto no ambiente",
+                  "Verificação e evidências", "Pendências e próximo passo")
+# Os 11 commits das propostas #1–#3 já estavam no GitHub na adoção da regra.
+# Identidades exatas preservam as mensagens históricas mesmo em clones de uma só branch.
+# A inspeção dos arquivos de cada revisão continua a abranger essas edições.
+MENSAGENS_HISTORICAS_DAS_PROPOSTAS = {
+    "b1d06de6aa28fee18b1c5374a8bd6c089717952e", "b49742b415ada3be260645216cf922add84005f9",
+    "81b357e95e702ed67335f3797cc5ee61ed18ff4c", "155cfd523b53a5fb09768ba60169104ffee93da5",
+    "d294b97c6c791865fb06d250ba9680bf412812ee", "df33288b0a0ab8879d2d7436b92d93e7bdcf84ad",
+    "7913916d996d98198101063973d2f36f993cb3f5", "9bde6a21e46a3261b34e911fad3212d4f1325cea",
+    "6f1c4a592c75bde5dbee3e5493c66bd7b0ccf87f", "66515de0a8f4095afdc5e9b82c5641e3fe11d782",
+    "7d0a1a33555c866595fe29591447e98dfe95f357",
+}
 OBRIGATORIOS = {
     "README.md", "AGENTS.md", "PC-PRINCIPAL.md", "DELL.md", "GUARDRAILS.md",
     "REGISTRO.md", "sincronizar.py", "testar_guardrails.py", ".github/workflows/validar.yml",
@@ -46,9 +59,9 @@ class Falha(Exception):
     """Interrompe antes de sobrescrever ou publicar uma edição duvidosa."""
 
 
-def git(raiz, *args, aceitar=(0,)):
+def git(raiz, *args, aceitar=(0,), entrada=None):
     ambiente = dict(os.environ, GIT_TERMINAL_PROMPT="0")
-    resultado = subprocess.run(["git", *args], cwd=raiz, env=ambiente, capture_output=True)
+    resultado = subprocess.run(["git", *args], cwd=raiz, env=ambiente, input=entrada, capture_output=True)
     if resultado.returncode not in aceitar:
         # As mensagens do transporte podem conter URLs autenticadas e valores privados.
         raise Falha(f"Git falhou em {args[0]} (código {resultado.returncode}). "
@@ -132,6 +145,49 @@ def linhas_editoriais(texto):
             yield numero, linha
 
 
+def conferir_privacidade(texto, origem):
+    for risco, padrao in PADROES_PRIVADOS.items():
+        achado = re.search(padrao, texto)
+        if achado:
+            linha = texto.count("\n", 0, achado.start()) + 1
+            raise Falha(f"{origem}, linha {linha}: revisar {risco}. Valor omitido.")
+
+
+def conferir_mensagem(texto, origem):
+    conferir_privacidade(texto, origem)
+    linhas = texto.splitlines()
+    if "\0" in texto or len(linhas) < 3 or not linhas[0].strip() or linhas[1].strip():
+        raise Falha(f"{origem} requer título, linha em branco e corpo conforme o README.")
+    preenchidas = set()
+    secao = None
+    for linha in linhas[2:]:
+        conteudo = linha.strip()
+        if conteudo in SECOES_MENSAGEM:
+            secao = conteudo
+        elif secao and re.search(r"\w", conteudo):
+            preenchidas.add(secao)
+    faltantes = [secao for secao in SECOES_MENSAGEM if secao not in preenchidas]
+    if faltantes:
+        raise Falha(f"{origem} precisa de explicação em " + ", ".join(faltantes) + ". Consulte o README.")
+
+
+def revisoes_no_intervalo(raiz, base, topo):
+    intervalo = f"{base}..{topo}" if base else topo
+    saida = git(raiz, "rev-list", "--parents", intervalo, "--").stdout.decode()
+    return [linha.split() for linha in saida.splitlines()]
+
+
+def conferir_mensagem_do_commit(raiz, revisao):
+    mensagem = git(raiz, "show", "-s", "--no-notes", "--no-show-signature",
+                   "--encoding=UTF-8", "--format=%B", revisao).stdout.decode("utf-8")
+    origem = f"Commit {revisao[:12]}"
+    if revisao in MENSAGENS_HISTORICAS_DAS_PROPOSTAS:
+        conferir_privacidade(mensagem, origem)
+        return False
+    conferir_mensagem(mensagem, origem)
+    return True
+
+
 def conferir_textos(dados):
     validar_nomes(set(dados))
     textos = {}
@@ -146,11 +202,7 @@ def conferir_textos(dados):
             raise Falha(f"{nome} deve conter texto UTF-8.") from erro
         if not texto.strip() or "\0" in texto:
             raise Falha(f"Arquivo vazio ou binário: {nome}.")
-        for risco, padrao in PADROES_PRIVADOS.items():
-            achado = re.search(padrao, texto)
-            if achado:
-                linha = texto.count("\n", 0, achado.start()) + 1
-                raise Falha(f"{nome}, linha {linha}: revisar {risco}. Valor omitido.")
+        conferir_privacidade(texto, nome)
         if nome.endswith(".md"):
             textos[nome] = texto
 
@@ -247,7 +299,7 @@ def atualizar(raiz):
     return topo
 
 
-def publicar(raiz):
+def publicar(raiz, arquivo_mensagem=None):
     topo = atualizar(raiz)
     dados = ler_checkout(raiz)
     validar(dados)
@@ -256,19 +308,25 @@ def publicar(raiz):
     # Conferir antes do git add preserva até seleções parciais do índice em caso de falha.
     hashes = git(raiz, "hash-object", "--", *ARQUIVOS_DA_EDICAO).stdout.decode().splitlines()
     conferir_registro(anterior, dict(zip(ARQUIVOS_DA_EDICAO, hashes)))
-    caminhos = sorted(set(dados) | nomes_indexados(raiz))
-    git(raiz, "add", "-A", "--", *caminhos)
-    candidata = git(raiz, "write-tree").stdout.decode().strip()
-    if candidata != arvore:
-        conferir_registro(anterior, versoes_editoriais(raiz, candidata))
-        validar(ler_arvore(raiz, candidata))
-        git(raiz, "commit", "-m", "Atualiza a edição final dos planos da Oliv’IA")
+    alteracoes = git(raiz, "status", "--porcelain=v1", "-z", "--untracked-files=all",
+                     "--no-renames", "--", *sorted(PERMITIDOS)).stdout
+    if alteracoes:
+        if arquivo_mensagem is None:
+            raise Falha("Para criar um commit, informe --mensagem ARQUIVO com a explicação da edição.")
+        mensagem = arquivo_mensagem.read_text(encoding="utf-8-sig").rstrip("\n") + "\n"
+        conferir_mensagem(mensagem, "Mensagem da edição")
+        caminhos = sorted(set(dados) | nomes_indexados(raiz))
+        git(raiz, "add", "-A", "--", *caminhos)
+        candidata = git(raiz, "write-tree").stdout.decode().strip()
+        if candidata != arvore:
+            conferir_registro(anterior, versoes_editoriais(raiz, candidata))
+            validar(ler_arvore(raiz, candidata))
+            git(raiz, "commit", "--cleanup=verbatim", "-F", "-", entrada=mensagem.encode("utf-8"))
     local = oid(raiz, "HEAD")
     # Uma tentativa anterior pode ter criado um commit e perdido o recibo.
     # Conferir todas as árvores que seriam enviadas evita vazar um arquivo já retirado.
-    intervalo = f"{topo}..{local}" if topo else local
-    for linha in git(raiz, "rev-list", "--parents", intervalo).stdout.decode().splitlines():
-        revisao, *pais = linha.split()
+    for revisao, *pais in revisoes_no_intervalo(raiz, topo, local):
+        conferir_mensagem_do_commit(raiz, revisao)
         conferir_registro(versoes_editoriais(raiz, pais[0] if pais else None), versoes_editoriais(raiz, revisao))
         conferir_textos(ler_arvore(raiz, revisao))
     if topo != local:
@@ -284,7 +342,13 @@ def main():
     grupo.add_argument("--check", action="store_true", help="conferir a edição local sem rede")
     grupo.add_argument("--atualizar", action="store_true", help="receber main por avanço rápido")
     grupo.add_argument("--publicar", action="store_true", help="receber, conferir, versionar e enviar a edição final")
+    grupo.add_argument("--conferir-mensagens", nargs=2, metavar=("BASE", "TOPO"),
+                       help="conferir cada commit posterior à base e alcançável pelo topo")
+    opcoes.add_argument("--mensagem", type=Path, metavar="ARQUIVO",
+                        help="texto UTF-8 a gravar no novo commit, conforme o modelo do README")
     args = opcoes.parse_args()
+    if args.mensagem is not None and not args.publicar:
+        opcoes.error("--mensagem acompanha --publicar")
     raiz = Path(__file__).resolve().parent
     try:
         if args.check:
@@ -293,8 +357,13 @@ def main():
         elif args.atualizar:
             topo = atualizar(raiz)
             print(f"Revisão consultada em main: {topo or 'ainda sem referência'}.")
+        elif args.conferir_mensagens:
+            base, topo = args.conferir_mensagens
+            revisoes = revisoes_no_intervalo(raiz, None if base == "0" * 40 else base, topo)
+            quantidade = sum(conferir_mensagem_do_commit(raiz, revisao) for revisao, *_ in revisoes)
+            print(f"Mensagens conferidas: {quantidade}. Revisões históricas no intervalo: {len(revisoes) - quantidade}.")
         else:
-            print(f"Publicação verificada em origin/main: {publicar(raiz)}")
+            print(f"Publicação verificada em origin/main: {publicar(raiz, args.mensagem)}")
     except (Falha, OSError, subprocess.TimeoutExpired, ValueError) as erro:
         opcoes.exit(1, f"Sincronização interrompida. {erro}\n")
 

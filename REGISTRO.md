@@ -1,6 +1,6 @@
 # Registro de decisões e provas da Oliv’IA
 
-**Próximas ações nos aparelhos.** No Windows, W01 identifica o executor sob demanda e a promoção do backup exige os recibos do próprio host. No Dell, D01/JF01 inventaria a unidade antes do piloto de mídia da sala. [Mestre do PC principal](PC-PRINCIPAL.md) · [Mestre do outro computador](DELL.md)
+**Próximas ações nos aparelhos.** Com W01/W02 reconciliados, E23/E03 pede a identificação da instalação ativa e a prova de restauro no PC principal. A promoção do backup exige recibos do próprio Windows. No Dell, D01/JF01 inventaria a unidade antes do piloto de mídia da sala. [Preparar o piloto do PC](windows/Piloto-PC.md) · [Mestre do outro computador](DELL.md)
 
 ## Edição inicial do repositório · 2 de dezembro de 2026
 
@@ -15,6 +15,29 @@
 ## Como registrar uma nova edição
 
 Acrescente a data, a máquina, o ID da etapa, o que foi concluído ou retirado, a prova reproduzível, a pendência e o próximo teste. Vincule a mudança ao mestre no mesmo commit. Use `git log --oneline -- PC-PRINCIPAL.md DELL.md REGISTRO.md` para localizar a versão anterior. Para ler um documento antigo sem mudar o checkout, use `git show COMMIT:DELL.md`, substituindo `COMMIT` pelo identificador encontrado.
+
+## Documentação de cada publicação · 4 de dezembro de 2026
+
+**Entrega editorial.** As sete primeiras revisões usaram o mesmo título automático. Para que o responsável consiga entender cada envio diretamente no GitHub, o agente passa a escrever a explicação no próprio commit. O README ensina a localizar a mensagem e usa o piloto E23/E03 como exemplo. O cartão dos modelos remete ao mesmo procedimento. [Formato, conteúdo e exemplo](README.md#como-ler-e-escrever-um-commit-do-projeto)
+
+**Prova na nuvem.** Em repositórios Git temporários, a suíte comparou o corpo recebido com o texto original, inclusive acentos e quebras de linha de um arquivo escrito no formato do Windows. Também exercitou a recusa de mensagem ausente, incompleta ou com credencial fictícia, a identificação de um commit intermediário sem explicação e a repetição de um envio interrompido. O último caso exige que a nova tentativa entregue exatamente a revisão já criada. Para reproduzir, execute `python3 -B testar_sincronizacao.py`. O teste físico que dá continuidade ao PC está indicado no início desta página.
+
+**Transição das propostas abertas.** Na adoção, onze commits já publicados fora de `main` pertenciam às propostas de notas de atualização, continuidade entre conversas e canal de execução. Seus identificadores formam a lista histórica fechada do publicador. As verificações de privacidade continuam aplicáveis a essas mensagens. Cada commit posterior precisa documentar a própria entrega, inclusive quando amplia uma dessas propostas. [Notas de atualização](https://github.com/Gabrincando/Ecossistema_Geral-IA_Streaming_CloudGaming_Self-Host/pull/1) · [Continuidade](https://github.com/Gabrincando/Ecossistema_Geral-IA_Streaming_CloudGaming_Self-Host/pull/2) · [Canal de execução](https://github.com/Gabrincando/Ecossistema_Geral-IA_Streaming_CloudGaming_Self-Host/pull/3)
+
+<a id="historico-publicacoes"></a>
+## Histórico das sete primeiras publicações
+
+Cada entrada abaixo foi reconstruída a partir das diferenças nos arquivos e do registro que acompanhou a edição em `main`. O identificador abre a revisão original para conferir tanto o conteúdo quanto a sequência das decisões.
+
+| Entrega, em ordem de publicação | O que mudou e por quê | Evidência e limite da etapa |
+|---|---|---|
+| Primeira edição dos dois mestres | Publicou os planos do Windows e do Dell, as regras de acesso, o cartão dos modelos e os ensaios de contexto, busca e custo. O publicador restringiu os arquivos elegíveis para manter o acervo pessoal separado. | A edição estabeleceu uma base consultável e reproduzível. As medições dos dois computadores dependiam de inventários próprios. [07b7fd2](https://github.com/Gabrincando/Ecossistema_Geral-IA_Streaming_CloudGaming_Self-Host/commit/07b7fd20c0a856a020bd1c3a5cc5418c996450db) |
+| Cobertura do mestre do PC | Incorporou as fichas de orquestração, contexto e recuperação ao mestre. O publicador passou a exigir que uma alteração nos planos ou nos guardrails atualize o registro na mesma edição. | A suíte passou a exercitar a recusa de uma edição com registro ausente ou tardio. A revisão também documentou a confirmação da primeira publicação no espelho. [297b795](https://github.com/Gabrincando/Ecossistema_Geral-IA_Streaming_CloudGaming_Self-Host/commit/297b7958c0c9d56205d24aa31ea0113a996f353e) |
+| Planejamento de mídia JF01–JF08 | Ligou o Jellyfin no NAS ao JellyCon no Kodi. Os dois mestres passaram a descrever como usar a sala com o Windows desligado, como testar a retomada no iPhone e como recuperar o catálogo. | A entrega foi o roteiro de qualificação e de promoção do backup editorial. Reprodução por HDMI e restauro no equipamento requeriam recibos físicos. [e352868](https://github.com/Gabrincando/Ecossistema_Geral-IA_Streaming_CloudGaming_Self-Host/commit/e3528685c12ff209bcbff8ea6d4cd18f7707942f) |
+| Ensaio de mídia em Linux | Acrescentou ao registro o ensaio de um servidor Jellyfin isolado para verificar se uma conta comum conseguiria ler a amostra e guardar o progresso. | O servidor entregou 1.024 bytes solicitados e devolveu a posição de 22 segundos registrada pela API. A imagem e o som na TV continuavam por testar no Dell. [f3e7405](https://github.com/Gabrincando/Ecossistema_Geral-IA_Streaming_CloudGaming_Self-Host/commit/f3e74050fde4e788e2e6a11bea0b2595d5aa770e) |
+| Coletor W01/W02 | Entregou o programa PowerShell, o roteiro de execução e o teste no Windows hospedado. A primeira leitura identifica a instalação. A segunda recolhe o inventário vinculado a ela. | O ensaio verificou a correspondência dos pedidos e a recusa de um alvo divergente. Os recibos do desktop do responsável ainda precisavam chegar. [ea54dae](https://github.com/Gabrincando/Ecossistema_Geral-IA_Streaming_CloudGaming_Self-Host/commit/ea54daec620bd52989ddf123f06de0031eea30a7) |
+| Reconciliação de inventário e recibo perdido | Acrescentou o confronto entre os dois recibos e um ensaio W04 para verificar o que acontece quando uma escrita termina e a confirmação se perde. | No laboratório, pedidos repetidos convergiram para um rascunho e o conteúdo divergente foi preservado. O transporte até o desktop continuava pendente. [0297d11](https://github.com/Gabrincando/Ecossistema_Geral-IA_Streaming_CloudGaming_Self-Host/commit/0297d116668f2039bb4b007f1c217e9cce228e33) |
+| Inventário recebido e preparação de E23/E03 | Registrou o resultado da coleta manual do desktop e entregou o kit para localizar o atalho, observar os recursos disponíveis e provar a recuperação de uma amostra antes da primeira inferência. | W01/W02 passaram na reconciliação. O kit foi exercitado em Windows hospedado. O recibo E23/E03 e o resultado da geração do modelo de 4B pertencem ao PC principal. [0505bcc](https://github.com/Gabrincando/Ecossistema_Geral-IA_Streaming_CloudGaming_Self-Host/commit/0505bcc75cce930d335e28e0df712e178017ee3d) |
 
 ## Verificação da primeira publicação e revisão de cobertura · 2 de dezembro de 2026
 

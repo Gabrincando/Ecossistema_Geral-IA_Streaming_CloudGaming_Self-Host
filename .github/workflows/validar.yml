@@ -9,7 +9,18 @@ jobs:
       - name: Obter a revisão da proposta
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          fetch-depth: 0
           persist-credentials: false
+      - name: Conferir a explicação de cada commit da edição
+        if: github.event.deleted != true
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TOPO: ${{ github.event.pull_request.head.sha || github.event.after }}
+        run: |
+          if [[ "$BASE" == "0000000000000000000000000000000000000000" && "$GITHUB_REF" != refs/heads/main ]]; then
+            BASE=refs/remotes/origin/main
+          fi
+          python3 -B sincronizar.py --conferir-mensagens "$BASE" "$TOPO"
       - name: Conferir os mestres e os guardrails
         run: python3 -B sincronizar.py --check
       - name: Conferir o protocolo de sincronização com repositórios temporários
