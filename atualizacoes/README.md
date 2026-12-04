@@ -6,7 +6,7 @@ Esta área reúne notas de mudanças do ecossistema para que o usuário possa re
 
 | Data | Mudança | Resultado registrado | Revisão do usuário |
 |---|---|---|---|
-| 04/12/2026 | [Canal local de Plugins e Skills](2026-12-04-canal-plugins-skills.md) | Chat e primeiro recebimento conferidos; retorno por leitura disponível, ainda não confirmado pelo Work | Pendente |
+| 04/12/2026 | [Canal local de Plugins e Skills](2026-12-04-canal-plugins-skills.md) | Envio Work → executor temático e leitura pelo Work confirmados durante a tarefa; sem push automático | Pendente |
 | 04/12/2026 | [Work planeja e Codex executa](2026-12-04-transicao-chat.md) | Coordenação conferida por envio e consulta da resposta; retorno direto não comprovado | Pendente |
 | 03/12/2026 | [Aprendizagem e guias acompanhados](2026-12-03-aprendizagem-guias.md) | Planejamento local atualizado e conferido; funções novas ainda planejadas | Pendente |
 | 03/12/2026 | [Organização das pastas e migração do controlador](2026-12-03-organizacao.md) | Organização aplicada e validada no escopo descrito, com exceções documentadas | Pendente |
