@@ -6,10 +6,11 @@ Esta área reúne notas de mudanças do ecossistema para que o usuário possa re
 
 | Data | Mudança | Resultado registrado | Revisão do usuário |
 |---|---|---|---|
+| 04/12/2026 | [Transição para novo chat com contexto organizado](2026-12-04-transicao-chat.md) | Pacote preparado e conferido; seleção do modelo e passagem de contexto pendentes | Pendente |
 | 03/12/2026 | [Aprendizagem e guias acompanhados](2026-12-03-aprendizagem-guias.md) | Planejamento local atualizado e conferido; funções novas ainda planejadas | Pendente |
 | 03/12/2026 | [Organização das pastas e migração do controlador](2026-12-03-organizacao.md) | Organização aplicada e validada no escopo descrito, com exceções documentadas | Pendente |
 
-Estas duas notas iniciam o acervo de revisão. Elas não representam um levantamento completo de todas as mudanças anteriores. O [registro do projeto](../REGISTRO.md) continua sendo uma fonte histórica; entradas antigas serão vinculadas ou resumidas conforme sua evidência estiver disponível.
+As duas notas de 03/12 iniciaram o acervo de revisão; a continuidade de 04/12 acrescenta a nova entrega. Elas não representam um levantamento completo de todas as mudanças anteriores. O [registro do projeto](../REGISTRO.md) continua sendo uma fonte histórica; entradas antigas serão vinculadas ou resumidas conforme sua evidência estiver disponível.
 
 ## O que registrar daqui em diante
 
@@ -41,3 +42,4 @@ Criar ou atualizar uma nota para alterações de planejamento, comportamento, c�
 - [Registro histórico](../REGISTRO.md)
 
 Os vínculos acima apontam aos arquivos existentes do repositório. A edição local de Aprendizagem e dos novos guias ainda requer publicação própria; esta área não afirma que essa edição já está disponível nesses vínculos.
+

@@ -35,6 +35,7 @@ PERMITIDOS = OBRIGATORIOS | MATERIAIS_ENSAIO | {
     "atualizacoes/README.md", "atualizacoes/MODELO.md",
     "atualizacoes/2026-12-03-organizacao.md",
     "atualizacoes/2026-12-03-aprendizagem-guias.md",
+    "atualizacoes/2026-12-04-transicao-chat.md",
     ".github/pull_request_template.md",
 } | RECONCILIACAO
 PADROES_PRIVADOS = {
@@ -306,4 +307,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
