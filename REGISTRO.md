@@ -65,3 +65,15 @@ Criada a área `atualizacoes/` com índice, modelo e sínteses da organização 
 
 O Obsidian é o destino autorizado das notas do projeto; o registro local de publicação deve comprovar a gravação e informar o pull request real. Esta proposta não publica os novos mestres completos, não muda a configuração dos computadores e não comprova sincronização com outros aparelhos. [Consultar o índice](atualizacoes/README.md).
 
+
+## 04/12/2026 — Pacote de continuidade para novo chat
+
+Preparada a passagem para um novo chat organizado: contexto detalhado, cobertura de pedidos, fontes/lacunas, mensagem inicial e recuperação. A fonte de estado e os mestres continuam no projeto; o pacote é uma fotografia datada. A seleção solicitada é GPT-6.2 Astra, ausente do catálogo de criação consultado. O seletor gráfico não foi inspecionado: nenhum chat foi criado por outra rota e a transferência permanece pendente de seleção manual e recebimento conferido.
+
+Esta proposta depende da área de atualização do PR nº 1. Acrescenta [nota de transição](atualizacoes/2026-12-04-transicao-chat.md), índice e o caminho exato da nota à lista de publicação. Não publica o pacote privado completo nem os mestres locais e não incorpora mudanças em main automaticamente. O processo local mantém recibos distintos para documentação, Obsidian e GitHub.
+
+## 04/12/2026 — Coordenação Work/Codex
+
+A estratégia de transferência definitiva foi substituída pela divisão Work planeja/revisa e Codex executa/consolida. Chat criado pelo usuário e cadastro conferido, modelo informado por ele, contexto enviado pela ferramenta. Protocolo e mensagem autocontida foram preparados; validação local dos documentos sem erro. Recebimento, retorno, autorizações de execução e resultados têm provas distintas. Nenhum monitor permanente ou redirecionamento do botão de execução foi implantado. [Revisão da continuidade](atualizacoes/2026-12-04-transicao-chat.md).
+
+Recebimento conferido: o Work devolveu a proposta inicial E23, lida pelo Codex. A comunicação comprovada usa envio ao Work e consulta da resposta pelo executor; retorno direto permanece não comprovado. Nenhuma inspeção funcional E23 foi executada nesta entrega documental.
