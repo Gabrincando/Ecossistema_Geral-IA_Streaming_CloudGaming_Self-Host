@@ -1,6 +1,24 @@
-# Transição para novo chat com contexto organizado
+# Coordenação de planejamento Work e execução Codex
 
-Data: 04/12/2026. Estado desta proposta: pacote documental preparado e conferido; escolha do modelo e transferência pendentes. Revisão do usuário: pendente.
+Data: 04/12/2026. Estado atual: documentação revisada, chat identificado e contexto enviado; conferência da troca em andamento. Revisão do usuário: pendente.
+
+## Revisão atual — Work planeja e Codex executa
+
+O usuário corrigiu a estratégia: o Work fará planejamento e revisão; o Codex continuará como executor e único responsável pelos documentos oficiais. A transferência definitiva descrita na preparação inicial está substituída.
+
+O usuário criou o chat Work no projeto correspondente e informou a seleção de Astra 6.2. O cadastro foi conferido; os identificadores das modalidades local e ChatGPT são distintos e foram registrados no acervo privado. As ferramentas consultadas não retornaram metadado independente do modelo. O contexto foi enviado pela ferramenta oficial; recebimento e retorno têm provas próprias.
+
+O pacote passou a ter sete arquivos e 81 requisitos relacionados, com mensagem autocontida e protocolo de propostas, conferências, resultados e revisões. Cada entrega tem ID, revisão, base documental, escopo, testes, recuperação e resposta esperada. Uma entrega ativa por vez; repetição de mensagem não repete efeitos. O Codex verifica o estado real e as autorizações antes de executar. A coordenação não é a orquestração local da Oliv’IA já implantada.
+
+A validação documental desta revisão conferiu 18 documentos, 16 cópias anteriores, 81 IDs de cobertura, 226 destinos locais e dez destinos wiki, sem erro. Foram preservados 27 campos históricos do checkpoint; a simulação de recuperação não escreveu nos alvos e rejeitou uma divergência hipotética. Esses checks não testam inferência, serviço, rede ou disponibilidade do modelo.
+
+Comunicação durante tarefas ativas, sem monitor permanente. Não foi implementado redirecionamento do botão de execução do Work. Um plano pode ser encaminhado por mensagem ao executor após autorização humana; se o Work não puder enviar, o Codex consulta a resposta. A conclusão do teste de troca será registrada separadamente.
+
+A nota correspondente foi gravada no Obsidian. Sincronização Drive/iPhone não verificada. A próxima etapa funcional continua E23/E03, e D01 no Dell. A proposta evolui o mesmo assunto do PR nº 2, conserva sua base e não efetua merge.
+
+## Histórico da preparação anterior
+
+As seções seguintes preservam o resultado inicial; suas pendências de criação e transferência foram substituídas pela revisão acima.
 
 ## O que muda e por quê
 

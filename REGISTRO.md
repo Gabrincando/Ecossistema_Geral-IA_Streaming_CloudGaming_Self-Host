@@ -72,3 +72,6 @@ Preparada a passagem para um novo chat organizado: contexto detalhado, cobertura
 
 Esta proposta depende da área de atualização do PR nº 1. Acrescenta [nota de transição](atualizacoes/2026-12-04-transicao-chat.md), índice e o caminho exato da nota à lista de publicação. Não publica o pacote privado completo nem os mestres locais e não incorpora mudanças em main automaticamente. O processo local mantém recibos distintos para documentação, Obsidian e GitHub.
 
+## 04/12/2026 — Coordenação Work/Codex
+
+A estratégia de transferência definitiva foi substituída pela divisão Work planeja/revisa e Codex executa/consolida. Chat criado pelo usuário e cadastro conferido, modelo informado por ele, contexto enviado pela ferramenta. Protocolo e mensagem autocontida foram preparados; validação local dos documentos sem erro. Recebimento, retorno, autorizações de execução e resultados têm provas distintas. Nenhum monitor permanente ou redirecionamento do botão de execução foi implantado. [Revisão da continuidade](atualizacoes/2026-12-04-transicao-chat.md).

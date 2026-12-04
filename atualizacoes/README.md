@@ -6,7 +6,7 @@ Esta área reúne notas de mudanças do ecossistema para que o usuário possa re
 
 | Data | Mudança | Resultado registrado | Revisão do usuário |
 |---|---|---|---|
-| 04/12/2026 | [Transição para novo chat com contexto organizado](2026-12-04-transicao-chat.md) | Pacote preparado e conferido; seleção do modelo e passagem de contexto pendentes | Pendente |
+| 04/12/2026 | [Work planeja e Codex executa](2026-12-04-transicao-chat.md) | Documentação revisada, chat identificado e contexto enviado; conferência em andamento | Pendente |
 | 03/12/2026 | [Aprendizagem e guias acompanhados](2026-12-03-aprendizagem-guias.md) | Planejamento local atualizado e conferido; funções novas ainda planejadas | Pendente |
 | 03/12/2026 | [Organização das pastas e migração do controlador](2026-12-03-organizacao.md) | Organização aplicada e validada no escopo descrito, com exceções documentadas | Pendente |
 
