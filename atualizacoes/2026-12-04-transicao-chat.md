@@ -67,3 +67,9 @@ Se a criação do destino falhar ou ficar sem recibo, consultar o estado antes d
 - Decisão: pendente.
 - Comentários: a preencher pelo usuário.
 - Próxima ação: selecionar o modelo solicitado no aplicativo, enviar a mensagem preparada e validar o recebimento do contexto antes da retomada funcional.
+
+## Conferência de recebimento — resultado
+
+O Work confirmou os papéis e os limites, distinguiu fontes recebidas de leituras diretas e entregou a primeira proposta E23 somente de leitura. O Codex conferiu a proposta sem executá-la nesta entrega. Foram demonstrados o envio Codex → Work e a consulta da resposta do Work pelo Codex. O retorno direto iniciado pelo Work não foi comprovado: ele relatou erro ao consultar a origem. O modo funcional registrado é consulta pelo executor, sem monitor permanente. A confirmação posterior do executor foi enviada; sua leitura no destino ainda não foi demonstrada.
+
+A seleção Astra 6.2 continua confirmada pelo usuário, sem metadado independente. O botão de execução do Work não foi redirecionado. O usuário pode finalizar o plano no Work e retomar o Codex pelo identificador da proposta, sem copiar todo o conteúdo. Revisão do usuário pendente; E23 não executada nesta entrega.

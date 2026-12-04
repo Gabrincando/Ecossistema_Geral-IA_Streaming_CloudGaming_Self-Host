@@ -75,3 +75,5 @@ Esta proposta depende da área de atualização do PR nº 1. Acrescenta [nota de
 ## 04/12/2026 — Coordenação Work/Codex
 
 A estratégia de transferência definitiva foi substituída pela divisão Work planeja/revisa e Codex executa/consolida. Chat criado pelo usuário e cadastro conferido, modelo informado por ele, contexto enviado pela ferramenta. Protocolo e mensagem autocontida foram preparados; validação local dos documentos sem erro. Recebimento, retorno, autorizações de execução e resultados têm provas distintas. Nenhum monitor permanente ou redirecionamento do botão de execução foi implantado. [Revisão da continuidade](atualizacoes/2026-12-04-transicao-chat.md).
+
+Recebimento conferido: o Work devolveu a proposta inicial E23, lida pelo Codex. A comunicação comprovada usa envio ao Work e consulta da resposta pelo executor; retorno direto permanece não comprovado. Nenhuma inspeção funcional E23 foi executada nesta entrega documental.
