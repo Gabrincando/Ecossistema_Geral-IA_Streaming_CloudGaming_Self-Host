@@ -1,0 +1,360 @@
+{
+  "ambiente": "Chrome Dev em loopback · pasta de entrega · respostas por leitura estrutural da interface",
+  "oficiais": {
+    "O01": [
+      [
+        "Modo Roteiro",
+        true
+      ],
+      [
+        "Modo",
+        true
+      ],
+      [
+        "Modo",
+        true
+      ],
+      [
+        "Modo",
+        true
+      ],
+      [
+        "Modo",
+        true
+      ],
+      [
+        "Modo",
+        true
+      ],
+      [
+        "Modo",
+        true
+      ],
+      [
+        "Conferir unidades e dia",
+        true
+      ],
+      [
+        "Relógios, ramos e retomada",
+        true
+      ],
+      [
+        "Criar alternativa",
+        true
+      ],
+      [
+        "Solicitar uma vez",
+        true
+      ],
+      [
+        "Alternar ramo",
+        true
+      ],
+      [
+        "Adotar alternativa",
+        true
+      ],
+      [
+        "Guardar nesta aba",
+        true
+      ],
+      [
+        "Novo ensaio",
+        true
+      ],
+      [
+        "Reabrir ponto",
+        true
+      ],
+      [
+        "Autorizar consulta",
+        true
+      ],
+      [
+        "Reler uma reserva",
+        true
+      ],
+      [
+        "Conferir o Pix",
+        true
+      ],
+      [
+        "Liberar preparo",
+        true
+      ],
+      [
+        "Confirmar entrega",
+        true
+      ]
+    ],
+    "O02": [
+      [
+        "Construir do zero",
+        true
+      ],
+      [
+        "Seguinte",
+        true
+      ],
+      [
+        "Recuperar e melhorar",
+        true
+      ],
+      [
+        "Voltar ao mapa sem reiniciar",
+        true
+      ],
+      [
+        "Trabalhar agora",
+        true
+      ],
+      [
+        "Conferir unidades e dia",
+        true
+      ],
+      [
+        "Solicitar uma vez",
+        true
+      ],
+      [
+        "Localizar prova",
+        true
+      ],
+      [
+        "Termo",
+        true
+      ]
+    ]
+  },
+  "experimentos": [
+    [
+      "X01",
+      [
+        [
+          "Perguntar a cor",
+          true
+        ],
+        [
+          "Conferir apenas o Pix",
+          true
+        ],
+        [
+          "Reservar pela contagem",
+          true
+        ]
+      ]
+    ],
+    [
+      "X02",
+      [
+        [
+          "Dia 12",
+          true
+        ],
+        [
+          "Dia 19",
+          true
+        ],
+        [
+          "Mudar após um envio",
+          true
+        ]
+      ]
+    ],
+    [
+      "X05",
+      [
+        [
+          "Nenhum resultado",
+          true
+        ],
+        [
+          "Um compatível",
+          true
+        ],
+        [
+          "Dois registros",
+          true
+        ]
+      ]
+    ],
+    [
+      "X03",
+      [
+        [
+          "Executor libera tudo",
+          true
+        ],
+        [
+          "Origem confere",
+          true
+        ],
+        [
+          "Dois escritores",
+          true
+        ]
+      ]
+    ],
+    [
+      "X04",
+      [
+        [
+          "Imagem",
+          true
+        ],
+        [
+          "Revisão 6",
+          true
+        ],
+        [
+          "Revisão 7",
+          true
+        ]
+      ]
+    ],
+    [
+      "X06",
+      [
+        [
+          "Pedido inteiro",
+          true
+        ],
+        [
+          "Quatro campos",
+          true
+        ],
+        [
+          "Pasta observada",
+          true
+        ]
+      ]
+    ],
+    [
+      "X10",
+      [
+        [
+          "Título e revisão",
+          true
+        ],
+        [
+          "Cor sem vigência",
+          true
+        ],
+        [
+          "Projeto revogado",
+          true
+        ]
+      ]
+    ],
+    [
+      "X07",
+      [
+        [
+          "Presumir branca",
+          true
+        ],
+        [
+          "Bloquear tudo",
+          true
+        ],
+        [
+          "Exigir evidência",
+          true
+        ]
+      ]
+    ],
+    [
+      "X08",
+      [
+        [
+          "Antigo retorna",
+          true
+        ],
+        [
+          "Substituto repete",
+          true
+        ],
+        [
+          "Substituto consulta",
+          true
+        ]
+      ]
+    ],
+    [
+      "X09",
+      [
+        [
+          "Ler o guia",
+          true
+        ],
+        [
+          "Reabrir por cópia antiga",
+          true
+        ],
+        [
+          "Reenviar a cobrança",
+          true
+        ]
+      ]
+    ]
+  ],
+  "limite": "Confere o início da resposta para cada escolha. Toque, leitor de tela e compreensão humana não foram medidos.",
+  "revisoes": {
+    "principal": "O01 e O02 em 1.3.1 e experimentos em 1.0.1. As interações foram conferidas em rotas temporárias locais.",
+    "adicional": "Ambos os oficiais em 1.3.2. Seis interações por arquivo. A opção de outro pedido reteve o avanço. Uma reserva compatível foi reconhecida. Os dez experimentos 1.0.2 passaram pelo laboratório de reprodução e não por uma segunda rodada de Chrome."
+  },
+  "transferencia": {
+    "O01": [
+      [
+        "Conferir unidades e dia",
+        true
+      ],
+      [
+        "Solicitar uma vez",
+        true
+      ],
+      [
+        "Autorizar consulta",
+        true
+      ],
+      [
+        "Simular uma falha ou mudar uma condição",
+        true
+      ],
+      [
+        "Mesmo item, outro pedido",
+        true
+      ],
+      [
+        "Uma compatível",
+        true
+      ]
+    ],
+    "O02": [
+      [
+        "Conferir unidades e dia",
+        true
+      ],
+      [
+        "Solicitar uma vez",
+        true
+      ],
+      [
+        "Autorizar consulta",
+        true
+      ],
+      [
+        "Simular uma falha ou mudar uma condição",
+        true
+      ],
+      [
+        "Mesmo item, outro pedido",
+        true
+      ],
+      [
+        "Uma compatível",
+        true
+      ]
+    ]
+  }
+}

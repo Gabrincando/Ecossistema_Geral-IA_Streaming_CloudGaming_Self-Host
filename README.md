@@ -2,6 +2,14 @@
 
 O PC principal fornece inferência de IA e transmite a área de trabalho e os jogos. O projeto do Dell usa o notebook como servidor doméstico, NAS, emissor de Wake-on-LAN e cliente de segunda tela. Os dois planos abaixo são os pontos de entrada permanentes para pessoas e modelos.
 
+## Explore a Oliv’IA
+
+[Comece em dois minutos](olivia/README.md) · [12 diagramas independentes](olivia/diagramas/README.md) · [Arquitetura](olivia/docs/architecture.md) · [Ensaios e limites](olivia/verificacao/cobertura.md) · [Recuperação offline](olivia/docs/recovery.md)
+
+Uma reserva foi enviada e a resposta se perdeu. A [demonstração](olivia/diagramas/oficiais/apresentacao/o01.md) permite decidir como continuar. Na [edição técnica](olivia/diagramas/oficiais/tecnico/o02.md), acompanhe as responsabilidades, o que pode circular e a última prova disponível. Para interagir, salve o HTML localmente. A simulação usa somente dados fictícios.
+
+## Planos dos computadores
+
 | Qual é a tarefa? | Mestre | Primeira medição no aparelho |
 |---|---|---|
 | IA, modelos especialistas, executor Windows, contexto, GPU ou transmissão do desktop | **[PC principal](PC-PRINCIPAL.md)** | W01, confirmar pelo transporte a identidade e a versão do executor. Depois, W02 para inventário. |
@@ -101,3 +109,10 @@ python3 ensaios/economia_codex.py resumir ensaios/registro-codex.csv
 ~~~
 
 Para consultar qual modelo deve escrever uma ficha, use `python3 ensaios/economia_codex.py rota ficha`. O projeto confiável no Codex pode carregar a preferência Luna High Standard da [configuração](.codex/config.toml).
+
+
+### Conferir uma distribuição dos diagramas
+
+A [edição 1.3.2](olivia/CHANGELOG.md) tem inventário fechado. A conferência local inclui o manifesto, seus hashes e a lista de arquivos. Ao preparar uma nova edição, revise as saídas, a privacidade, a lista de caminhos, o hash do manifesto em `sincronizar.py` e o registro. Preserve arquivos manuais e use uma área nova para reconstruir. [Guia de reprodução](olivia/laboratorio/reproducao.md)
+
+Um sincronizador anterior pode recusar os caminhos novos por não conhecê-los. Nesse caso, preserve a cópia e suas mudanças. Confira a revisão remota em uma cópia de trabalho nova e reconcilie antes de prosseguir. Não desative as verificações.

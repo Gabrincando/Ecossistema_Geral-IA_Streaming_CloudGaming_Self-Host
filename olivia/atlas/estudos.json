@@ -1,0 +1,282 @@
+[
+  [
+    "route",
+    "Caminho com desvios",
+    "Onde estou e o que me faz parar?",
+    "Exibe o percurso inteiro, o ponto de pausa e a alternativa na mesma vista.",
+    "Simplifica dependências que acontecem em paralelo. Abra as raias para investigar a equipe.",
+    [
+      5,
+      5,
+      4,
+      5,
+      4
+    ]
+  ],
+  [
+    "split",
+    "Duas escolhas, dois desfechos",
+    "O que mudaria se eu interferisse?",
+    "Conserva a situação de referência e mostra exatamente onde a decisão altera o resultado.",
+    "Duas versões ocupam mais espaço. Sem uma alteração clara, a comparação só repete a história.",
+    [
+      5,
+      5,
+      4,
+      4,
+      3
+    ]
+  ],
+  [
+    "lane",
+    "Raias de responsabilidade",
+    "Quem decide, quem executa e quem confere?",
+    "Mostra a passagem de responsabilidade entre pessoa, IA e ferramenta, inclusive na pausa.",
+    "Com muitas equipes, as setas ficam longas. Limite a vista aos participantes da tarefa.",
+    [
+      4,
+      5,
+      4,
+      5,
+      4
+    ]
+  ],
+  [
+    "tree",
+    "Árvore de decisões",
+    "Qual condição libera cada saída?",
+    "Permite escolher, recuar e comparar consequências sem reler a arquitetura.",
+    "O número de ramos cresce depressa. Agrupe condições iguais antes de abrir outra árvore.",
+    [
+      5,
+      5,
+      3,
+      4,
+      3
+    ]
+  ],
+  [
+    "proof",
+    "Cadeia de evidências",
+    "O que sustenta a conclusão?",
+    "Liga a condição pedida à fonte, à evidência ausente e ao resultado aceito.",
+    "É excelente para conferir uma afirmação, mas comprime o percurso anterior à busca.",
+    [
+      4,
+      4,
+      5,
+      4,
+      4
+    ]
+  ],
+  [
+    "time",
+    "Linha do tempo",
+    "O que chegou antes da interrupção?",
+    "Ordena pedido, tentativa, observação e retorno. Destaca a diferença entre atraso e ausência.",
+    "Explica bem um incidente. A estrutura permanente do sistema fica em segundo plano.",
+    [
+      4,
+      4,
+      4,
+      5,
+      4
+    ]
+  ],
+  [
+    "state",
+    "Estados da operação",
+    "Qual é o último estado confirmado?",
+    "Distingue ação em andamento, espera e confirmação. Ajuda a reconhecer uma retomada segura.",
+    "Sem um exemplo concreto, a mudança de estado exige mais familiaridade técnica.",
+    [
+      3,
+      4,
+      5,
+      5,
+      4
+    ]
+  ],
+  [
+    "border",
+    "Fronteiras de dados",
+    "O que pode sair deste projeto?",
+    "Separa o que permanece local do que pode seguir para um destino autorizado.",
+    "O mapa de permissões precisa de outra vista para explicar toda a tarefa.",
+    [
+      4,
+      4,
+      5,
+      3,
+      3
+    ]
+  ],
+  [
+    "ledger",
+    "Previsto e observado",
+    "O teste prova o que foi prometido?",
+    "Põe lado a lado a regra esperada, a resposta simulada e a prova que ainda falta.",
+    "Uma grade de verificação é menos envolvente para quem ainda não conhece o problema.",
+    [
+      3,
+      4,
+      5,
+      4,
+      4
+    ]
+  ],
+  [
+    "origin",
+    "Origem de uma conclusão",
+    "De que versão veio cada afirmação?",
+    "Mantém o vínculo entre registro, recorte, revisão e resposta, inclusive quando há conflito.",
+    "A leitura exige atenção. Mostrar todos os vínculos de uma vez pode esconder a fonte decisiva.",
+    [
+      3,
+      4,
+      5,
+      4,
+      3
+    ]
+  ],
+  [
+    "fallback",
+    "Rotas alternativas",
+    "Qual serviço assume quando algo falha?",
+    "Expõe o motivo da troca entre regra, processamento local, serviço autorizado e pessoa.",
+    "A ordem de preferência muda conforme o pedido. Uma lista fixa pode induzir a escolha errada.",
+    [
+      4,
+      4,
+      3,
+      4,
+      3
+    ]
+  ],
+  [
+    "queue",
+    "Fila de trabalho",
+    "O que continua quando uma frente para?",
+    "Mostra tarefas independentes e o que ficou aguardando autorização ou evidência.",
+    "A posição na fila não demonstra que o resultado está correto.",
+    [
+      4,
+      3,
+      3,
+      5,
+      4
+    ]
+  ],
+  [
+    "learn",
+    "Ciclo de correção",
+    "Como corrigir sem piorar o restante?",
+    "Explica como uma falha vira exemplo, teste, revisão e decisão de manter ou reverter.",
+    "Um círculo pode sugerir repetição infinita. É preciso mostrar o critério de parada.",
+    [
+      4,
+      3,
+      4,
+      3,
+      3
+    ]
+  ],
+  [
+    "search",
+    "Busca por caminhos",
+    "Por que procurar de mais de uma forma?",
+    "Mostra onde identificadores, texto e significado se encontram e onde a resposta pode ser recusada.",
+    "É uma lupa para recuperação de informação. Diz pouco sobre a operação depois da busca.",
+    [
+      3,
+      4,
+      4,
+      3,
+      3
+    ]
+  ],
+  [
+    "branch",
+    "Frentes temporárias",
+    "Quando uma tarefa merece um espaço próprio?",
+    "Explica como abrir uma investigação curta, limitar seu acesso e devolver só a conclusão.",
+    "A junção visual pode esconder um conflito. Um responsável precisa validar a integração.",
+    [
+      3,
+      4,
+      3,
+      4,
+      3
+    ]
+  ],
+  [
+    "funnel",
+    "Seleção de contexto",
+    "O que o agente precisa receber?",
+    "Expõe cortes por escopo, vigência e relevância. Ajuda a discutir custo e privacidade.",
+    "Um funil não mostra sozinho o que se perdeu. As exceções precisam de inspeção.",
+    [
+      4,
+      3,
+      3,
+      3,
+      3
+    ]
+  ],
+  [
+    "shelf",
+    "Acervo por várias entradas",
+    "Como encontrar a mesma obra sem duplicar?",
+    "Uma ficha de edição aparece por assunto, gênero e tarefa. A procedência continua visível.",
+    "Resolve bem a navegação do acervo. Como mapa do sistema inteiro, omite a ordem das ações.",
+    [
+      4,
+      2,
+      3,
+      3,
+      4
+    ]
+  ],
+  [
+    "layers",
+    "Camadas substituíveis",
+    "O que muda quando troca o fornecedor?",
+    "Separa regra, operação e infraestrutura. Deixa visível a parte que se pode trocar.",
+    "É difícil acompanhar uma interrupção só por camadas. Funciona melhor junto de uma sequência.",
+    [
+      3,
+      2,
+      4,
+      3,
+      4
+    ]
+  ],
+  [
+    "network",
+    "Infraestrutura e conexões",
+    "Qual dependência está indisponível?",
+    "Localiza estação, servidor, serviços externos e cópias. Ajuda a investigar uma queda.",
+    "Pede vocabulário técnico e pode expor detalhes internos se for levado para uma demonstração.",
+    [
+      3,
+      2,
+      4,
+      3,
+      2
+    ]
+  ],
+  [
+    "orbit",
+    "Panorama radial",
+    "Quais áreas se ligam ao pedido?",
+    "Oferece orientação inicial e uma entrada visual marcante para cada área.",
+    "A distância até o centro não indica tempo, permissão ou prova. É a opção mais fraca para acompanhar uma falha.",
+    [
+      3,
+      2,
+      2,
+      2,
+      3
+    ]
+  ]
+]

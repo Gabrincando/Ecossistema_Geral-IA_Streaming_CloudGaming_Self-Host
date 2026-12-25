@@ -1,0 +1,65 @@
+{
+  "versao": 1,
+  "area": "L01",
+  "missao": {
+    "area": "L01",
+    "id": "A17",
+    "revisao": 7,
+    "decisao": "D07",
+    "controle": "suspensa",
+    "prazo_utc": "2030-03-04T16:00:00Z",
+    "acao": "aguardar autorização",
+    "dependencias": [
+      "D07"
+    ]
+  },
+  "decisoes": [
+    {
+      "area": "L01",
+      "id": "D06",
+      "revisao": 6,
+      "substitui": null,
+      "regra": "cadastro",
+      "prova": "P06"
+    },
+    {
+      "area": "L01",
+      "id": "D07",
+      "revisao": 7,
+      "substitui": "D06",
+      "regra": "prova por unidade",
+      "prova": "P07"
+    }
+  ],
+  "provas": [
+    {
+      "area": "L01",
+      "id": "P06",
+      "fonte": "F17",
+      "revisao": 6,
+      "localizador": "B01"
+    },
+    {
+      "area": "L01",
+      "id": "P07",
+      "fonte": "F17",
+      "revisao": 7,
+      "localizador": "B03"
+    }
+  ],
+  "operacao": {
+    "area": "L01",
+    "id": "E17",
+    "intencao": "I17",
+    "missao": "A17",
+    "quantidade": 2,
+    "dia": "SABADO-12",
+    "escritor": 8,
+    "estado": "incerto",
+    "tentativas": 1,
+    "consulta": false,
+    "gravacao": false,
+    "recibo": null
+  },
+  "exportacao": "laboratório"
+}

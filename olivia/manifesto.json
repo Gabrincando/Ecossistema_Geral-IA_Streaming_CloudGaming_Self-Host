@@ -1,0 +1,546 @@
+{
+  "programa": "Oliv’IA",
+  "edicao": "1.3.2",
+  "experimentos": "1.0.2",
+  "plano": "r6",
+  "base": "1.2.1",
+  "data": "2026-12-25",
+  "categoria": "documentação privada e simulações locais",
+  "algoritmo": "SHA-256",
+  "total": 133,
+  "bytes_sem_manifesto": 3357308,
+  "arquivos": {
+    "atlas/Catalogo-113.csv": {
+      "bytes": 22519,
+      "sha256": "a090f32dab84dbf43676a4474a64f8a52aee686d8330b8cb3830b72d093214dc"
+    },
+    "atlas/Cenarios-256.csv": {
+      "bytes": 32051,
+      "sha256": "866c4ff260d3613b373185b9634faa5ccb12a41f9099d95e8c66995107b3f92e"
+    },
+    "atlas/estudos.json": {
+      "bytes": 6859,
+      "sha256": "d9b7c30dfbbbe81703473aba4babd65725ff7f5eca1d14de3902a1d93d19f943"
+    },
+    "atlas/Ranking-20.csv": {
+      "bytes": 4844,
+      "sha256": "025b252340dbcd4ba0eafd692652f9f79b4bffc995e950eb67d66df08ae2396f"
+    },
+    "atlas/README.md": {
+      "bytes": 8272,
+      "sha256": "1ba978cba1e409f9588d6c9eec24ec7d593f56100a8a5e2227460365336f4b20"
+    },
+    "atlas/resultados.md": {
+      "bytes": 6681,
+      "sha256": "012c5cb4dae9cf6517faa88c37885ea9d6bdde23058f08daab320a98725fd1e3"
+    },
+    "CHANGELOG.md": {
+      "bytes": 2361,
+      "sha256": "230765732dbd2457686884f5057d377ffe1eb105676d8d3a26bcfdec1977a452"
+    },
+    "diagramas/experimentos/lote-01/x01/x01.html": {
+      "bytes": 62919,
+      "sha256": "6ffa6dcc280301453f63f666b453d9e79f49cca920bd8d7e9c6f177c1b5a006a"
+    },
+    "diagramas/experimentos/lote-01/x01/x01.md": {
+      "bytes": 6018,
+      "sha256": "105ebd6578635d4cbf03a74c927a143e6f1f82837b86f19df1d939dab2ab6db6"
+    },
+    "diagramas/experimentos/lote-01/x01/x01.pdf": {
+      "bytes": 87870,
+      "sha256": "c28abc7c8fcda5f1210a4d78ab68b7f9a8a51319111c593f92e1df24df18f4ac"
+    },
+    "diagramas/experimentos/lote-01/x01/x01.svg": {
+      "bytes": 10101,
+      "sha256": "51da5177a9ee65d99d4b5616d314f8f9123fa52bbfc7d8a37f7ec1467f45c799"
+    },
+    "diagramas/experimentos/lote-01/x02/x02.html": {
+      "bytes": 59599,
+      "sha256": "45276d84e4deb8f321fbd95e1869dee61921d9cd63bcfd7c22d91a1749ccab6e"
+    },
+    "diagramas/experimentos/lote-01/x02/x02.md": {
+      "bytes": 5644,
+      "sha256": "6d5c037ec44b61d65052acb6d4df68a3bacb56d5c5a180064456b7936ce88d29"
+    },
+    "diagramas/experimentos/lote-01/x02/x02.pdf": {
+      "bytes": 86951,
+      "sha256": "cf2fb570e8fe4ba4f4b355ad1ef2ee4e2fce27ecbd70cc6a9170792db290d1b4"
+    },
+    "diagramas/experimentos/lote-01/x02/x02.svg": {
+      "bytes": 8180,
+      "sha256": "91949d1fd3c0fcc298e94665597455a9d6f06d596403d1e815beb0d1a95a43b1"
+    },
+    "diagramas/experimentos/lote-01/x05/x05.html": {
+      "bytes": 65593,
+      "sha256": "313d6e73c94eb2dc1f11e5f9b3a1ce2394e868f40d32b96333bd8649f1a6ece9"
+    },
+    "diagramas/experimentos/lote-01/x05/x05.md": {
+      "bytes": 6103,
+      "sha256": "c3202192a9f40d5dbd32f9b3a006d79dd2061591220f3f00b824510967d10040"
+    },
+    "diagramas/experimentos/lote-01/x05/x05.pdf": {
+      "bytes": 88722,
+      "sha256": "38f82c96072346cf3dd3898d96caba1d3aca8d6e2aee49225997e88fc47d648d"
+    },
+    "diagramas/experimentos/lote-01/x05/x05.svg": {
+      "bytes": 11834,
+      "sha256": "4ebe2e1c8e257be90ff784249b44f9270856c067588cc57c529b86b8411c5f6a"
+    },
+    "diagramas/experimentos/lote-02/x03/x03.html": {
+      "bytes": 63674,
+      "sha256": "76f3c6d99b356963200af6af43da073dc460417772cb537593388df4ee13909f"
+    },
+    "diagramas/experimentos/lote-02/x03/x03.md": {
+      "bytes": 5967,
+      "sha256": "13d0b47eab5cbbdc57d074cae642ef52a1a75e21e4f5d998cc8d915ffbe748d1"
+    },
+    "diagramas/experimentos/lote-02/x03/x03.pdf": {
+      "bytes": 87908,
+      "sha256": "8b923d9ec8f128a6c01cb3d0334b21e975a696e5ce946e77b62b959a2c2ba6e3"
+    },
+    "diagramas/experimentos/lote-02/x03/x03.svg": {
+      "bytes": 9869,
+      "sha256": "e769959921f20c7a5b22bc495cf0c5d74448c0beb60ba7309180b027293cbc5c"
+    },
+    "diagramas/experimentos/lote-02/x04/x04.html": {
+      "bytes": 66271,
+      "sha256": "d4b3b17a124dfa1a8220cf312240491c512fe42c7738cabbaa4828fa56616b52"
+    },
+    "diagramas/experimentos/lote-02/x04/x04.md": {
+      "bytes": 6556,
+      "sha256": "7ca6e59089fd5630c3135c062a82427686048927f0497d3cb6d76f642047e01b"
+    },
+    "diagramas/experimentos/lote-02/x04/x04.pdf": {
+      "bytes": 88512,
+      "sha256": "f599835c1d0887a367cde6221215934ab105911fa3798fe35f20097db124dae9"
+    },
+    "diagramas/experimentos/lote-02/x04/x04.svg": {
+      "bytes": 11068,
+      "sha256": "c7bec2b57970d9b8b0e35c6ed6b760ea1af72c8e74eb840e794fa8793d8a3a71"
+    },
+    "diagramas/experimentos/lote-02/x06/x06.html": {
+      "bytes": 63303,
+      "sha256": "465deac5f22e5600e3e042784690e9cdf6a831c1aaa3e054e60b92be08294e8a"
+    },
+    "diagramas/experimentos/lote-02/x06/x06.md": {
+      "bytes": 6024,
+      "sha256": "c239363968db42cb84536d799322729b99ccd56099592ab15cba496e64bbc571"
+    },
+    "diagramas/experimentos/lote-02/x06/x06.pdf": {
+      "bytes": 87747,
+      "sha256": "95f0f859363c5426572625642217550106a5ac2f7dde829c80b10c73cbdc4e81"
+    },
+    "diagramas/experimentos/lote-02/x06/x06.svg": {
+      "bytes": 9449,
+      "sha256": "c7c4459d991763c41813f1a7379c76236acdd20a2ce79bdeecba5b2d6d0125bb"
+    },
+    "diagramas/experimentos/lote-02/x10/x10.html": {
+      "bytes": 63778,
+      "sha256": "4c3cc2fb153910bc4d5a5808fb20c0dbbf9c312095f33bebf7adfe63a60a5ae9"
+    },
+    "diagramas/experimentos/lote-02/x10/x10.md": {
+      "bytes": 6135,
+      "sha256": "1cb7213996fce5ca612825dd007184aa44e0c41d899977798dbc6ab9e83ce097"
+    },
+    "diagramas/experimentos/lote-02/x10/x10.pdf": {
+      "bytes": 88299,
+      "sha256": "4e7771d8ce807eafee396a3b988464cbec5e777ed2fe2d75f9155b6b754c1bce"
+    },
+    "diagramas/experimentos/lote-02/x10/x10.svg": {
+      "bytes": 9635,
+      "sha256": "8e33b71867ce4e4b9744f68550929d08f820fa76ec795ae778ad58383ca416e6"
+    },
+    "diagramas/experimentos/lote-03/x07/x07.html": {
+      "bytes": 69192,
+      "sha256": "bfff37747832fb7a061147f6a42494f29095a51ce57ed11dbc465b271aaf887d"
+    },
+    "diagramas/experimentos/lote-03/x07/x07.md": {
+      "bytes": 7177,
+      "sha256": "ba4edfef6fcf1d09a90ae96d4f6388ed1092116ee1b7fa510ef46bfed2a1dfdc"
+    },
+    "diagramas/experimentos/lote-03/x07/x07.pdf": {
+      "bytes": 89317,
+      "sha256": "a1f8067056929d9216af72e33c6d8e94cb0af9eae92c1ef7c1ea8c0dc286b1b3"
+    },
+    "diagramas/experimentos/lote-03/x07/x07.svg": {
+      "bytes": 12857,
+      "sha256": "5ae8291cce8f2de00bb86a32ae7358ffac7726b3aa44decdf21e4e4925a75f17"
+    },
+    "diagramas/experimentos/lote-03/x08/x08.html": {
+      "bytes": 64288,
+      "sha256": "e4a81c9b257efd8bae82b30553ef0974cc6a52d027af9c7b5435ac549e5d0e46"
+    },
+    "diagramas/experimentos/lote-03/x08/x08.md": {
+      "bytes": 6244,
+      "sha256": "543a5e72bfa3c6c95202207aa868b05ac17062163121bf132e170a6418d41810"
+    },
+    "diagramas/experimentos/lote-03/x08/x08.pdf": {
+      "bytes": 88926,
+      "sha256": "fee254e9d606204785a9f43028690fd82153b6c26d50271516fa5b7c83d28c27"
+    },
+    "diagramas/experimentos/lote-03/x08/x08.svg": {
+      "bytes": 10689,
+      "sha256": "1b3f1e267efbdda317f57fdd6374f1c70313bb7b07852e592fad9d857973a801"
+    },
+    "diagramas/experimentos/lote-03/x09/x09.html": {
+      "bytes": 65845,
+      "sha256": "e5ee78e01d18a07c5fe5c33485b1d78165b6c1b8787cd3d4eef2f1a621c9d408"
+    },
+    "diagramas/experimentos/lote-03/x09/x09.md": {
+      "bytes": 6835,
+      "sha256": "32c0ed35826e1cf0fcf7dab8dfe535b28a1c8b32c0b38bd4f9a2a9274ca6ce0b"
+    },
+    "diagramas/experimentos/lote-03/x09/x09.pdf": {
+      "bytes": 89307,
+      "sha256": "8b36677d7b7ccd2e22e1ad75291fce8e6397f927954ebc97be10e9a78898abd8"
+    },
+    "diagramas/experimentos/lote-03/x09/x09.svg": {
+      "bytes": 10840,
+      "sha256": "f3754be2c49918ada28e56bc58b6844c858270c058246dd00c52abfd0f27ce24"
+    },
+    "diagramas/oficiais/apresentacao/o01.html": {
+      "bytes": 74751,
+      "sha256": "178a5e0ad222e5164e1296c02e81bdbeff8f4af7d3b9d8fa8cf3eaa0e32520ff"
+    },
+    "diagramas/oficiais/apresentacao/o01.md": {
+      "bytes": 7958,
+      "sha256": "c781346e8fa213f1b897a4adfa63bcc25b75a3b02b5bbeff3b3c354ede1c2105"
+    },
+    "diagramas/oficiais/apresentacao/o01.pdf": {
+      "bytes": 94005,
+      "sha256": "590d013333540dd93e92a66c6eb6a574bb936465a0fcf31d0e721907faaf793f"
+    },
+    "diagramas/oficiais/apresentacao/o01.svg": {
+      "bytes": 13207,
+      "sha256": "db3763bd6c09ef557f7ae47a81c0206b2aa1bf47eec0ee74ca1be80d3ccf1430"
+    },
+    "diagramas/oficiais/tecnico/o02.html": {
+      "bytes": 371517,
+      "sha256": "e16d4930e50fb5a4dae5c5ea0f3f23bc2e0481a7ec7d68db2eff744d7c61c312"
+    },
+    "diagramas/oficiais/tecnico/o02.md": {
+      "bytes": 57153,
+      "sha256": "763ef45af0402a372518d3e3a7cd0f3d56bdc11fa5b8c5b7f31ce8149f3ccce9"
+    },
+    "diagramas/oficiais/tecnico/o02.pdf": {
+      "bytes": 392391,
+      "sha256": "89fad54afb4cd6cce2df6ef8808e7c83ec34ac539e097597035217fbe37a84f1"
+    },
+    "diagramas/oficiais/tecnico/o02.svg": {
+      "bytes": 16822,
+      "sha256": "815a829cc0471a7516d6343b6d65db9b57d87e6863436ffcdc38fb19d6860a4d"
+    },
+    "diagramas/README.md": {
+      "bytes": 3727,
+      "sha256": "71b4d1686c8a267a4f11132ac28b072a4dd7352392198f330a60fdd2c47fb0ff"
+    },
+    "docs/architecture.md": {
+      "bytes": 6205,
+      "sha256": "0a491300a46a29d1fc4ba0ce52ce11fa2f67c36a32673e6b424e91ee27fe6dbe"
+    },
+    "docs/cadernos/a1.md": {
+      "bytes": 14609,
+      "sha256": "4cb6ff1768374a17ef2e0e1dc140dd8b65189804f1a3dfaefe732faab37416e5"
+    },
+    "docs/cadernos/a2.md": {
+      "bytes": 11242,
+      "sha256": "150696bcf19d9a519e46935e8ac25e79dc87a5d2910b6f4d5174f8fbf21d4522"
+    },
+    "docs/cadernos/a3.md": {
+      "bytes": 11758,
+      "sha256": "810970435b093607cb7d32c6ca5ca051a59542776204bb9f2ef4e26925f0feea"
+    },
+    "docs/cadernos/a4.md": {
+      "bytes": 16528,
+      "sha256": "88a32ae54ec968531c9452d31253edc6fd8316b997a0c352ecd01c29989c845c"
+    },
+    "docs/cadernos/a5.md": {
+      "bytes": 15169,
+      "sha256": "c2947a566c25613c8e492b6e1c43b5325238e31c8cd19d74b5f35fce6ec0cf87"
+    },
+    "docs/cadernos/a6.md": {
+      "bytes": 27358,
+      "sha256": "9f664a90748e940c885e6fa622603b49339e2804431a89bccdb92d49b8af1495"
+    },
+    "docs/cadernos/h2.md": {
+      "bytes": 23580,
+      "sha256": "ca8daa263a89d09363875746980e64a1beca51cb0d9b3e5e95ecad9a9f08948f"
+    },
+    "docs/cadernos/h3.md": {
+      "bytes": 34074,
+      "sha256": "c02b5dbf7c90de02dadbc5cf787cd2cf854755c7ba5c2f38741022c624637731"
+    },
+    "docs/cadernos/h4.md": {
+      "bytes": 10940,
+      "sha256": "1ed9a14e44b8a24161a715531e72c47bad2a12173340373ff6bcf4442c84c47d"
+    },
+    "docs/coordination.md": {
+      "bytes": 4655,
+      "sha256": "8e950f934f21efc29bd0e4c2691524317aeae5523688e719deb0ba5d69dbd634"
+    },
+    "docs/criterios.md": {
+      "bytes": 3910,
+      "sha256": "029498f3426c7396e4169a690b8939a9958ccce760629b3d0b6c5979998e0817"
+    },
+    "docs/decisions.md": {
+      "bytes": 4069,
+      "sha256": "d71d7accf9c94e4182f8832fef9e6a5041538ba5cd94c3a2b6d157b2c7e565f1"
+    },
+    "docs/feature-map.md": {
+      "bytes": 5435,
+      "sha256": "d87fd472eef0f81d312ff7e8c66b8a26b3a8a0e6a91348e30d980f5762bfc48d"
+    },
+    "docs/getting-started.md": {
+      "bytes": 2455,
+      "sha256": "74457c7b0b18cfbdc2d354166701538d88f047e218a322e7c290d52652771847"
+    },
+    "docs/glossary.md": {
+      "bytes": 2368,
+      "sha256": "8c3b484230f9ad568526c7e7d3620b50a41409422f96d73b439fa6e30f741df1"
+    },
+    "docs/limitations.md": {
+      "bytes": 2474,
+      "sha256": "e1dae3df4e01b3c9bd22e087b518cbee56c523943ea9eb038ec078b5effa62f0"
+    },
+    "docs/navigation.md": {
+      "bytes": 3065,
+      "sha256": "37249162fdfc6dda94fe4c0b9a48b4b03f0009bb7398073fc835fbac64630d78"
+    },
+    "docs/privacy.md": {
+      "bytes": 2663,
+      "sha256": "eec8b8a67ee10f0620ecc959e532cc1ac7777d9d85b230c14385b9602a11a963"
+    },
+    "docs/recovery.md": {
+      "bytes": 6759,
+      "sha256": "7e9a26131d8ec506b324c2c50e5756893657cb78261c22e03a7cf7d750be156b"
+    },
+    "docs/references.md": {
+      "bytes": 12542,
+      "sha256": "a9a581fc2d152a5c9a517fd7911b1f64b769bb1cc712b8ff8d367b075ab8b442"
+    },
+    "fontes/apresentacao.py": {
+      "bytes": 4904,
+      "sha256": "e0208227256f24a64680eb83d45d1cf79f7ae638cc0c992bbaaa3cd444bc6aa6"
+    },
+    "fontes/arquitetura.py": {
+      "bytes": 19638,
+      "sha256": "4ad06546d09b727c839cdf903fff6eeb809bb3afd73ef7e1bb8c5c31f138c5c8"
+    },
+    "fontes/contratos.json": {
+      "bytes": 17606,
+      "sha256": "9fcf77111665ab25f0031fec555bdf39a99897c2adc489bb6510a5c05ca4f625"
+    },
+    "fontes/edicoes.py": {
+      "bytes": 13190,
+      "sha256": "9fa6fdafbc2cbfb1c3d2627e067435c75ff20bfc8838fca80ed8b36ffc13a988"
+    },
+    "fontes/engenharia.js": {
+      "bytes": 9277,
+      "sha256": "c3c29e790d942246bd3907cdc0492f6503207fe1af8bd9bb6ed9e7c3bd239c20"
+    },
+    "fontes/esquema.json": {
+      "bytes": 5544,
+      "sha256": "df36c0ab7423006da019458b12fb469638c7658c939a305965be4aa4d230ee63"
+    },
+    "fontes/experimentos.py": {
+      "bytes": 1257,
+      "sha256": "b5dd4b6ce618d2143ba6788f24c286761fb2cd0c8494213f1dfe7725dcba5c03"
+    },
+    "fontes/gerar.py": {
+      "bytes": 3098,
+      "sha256": "535b4b01ee6a2006cff2fba86e05a0e0f0b7f605c161549ce552e954cee50fb0"
+    },
+    "fontes/grafico.py": {
+      "bytes": 10406,
+      "sha256": "5ec15f351cc7f306e772ea5796f19907f826b3f58ff5beb345a7d73f2013c9a3"
+    },
+    "fontes/grupo1.py": {
+      "bytes": 8145,
+      "sha256": "3a346f7ccd494324a5e83443fce7c19d09ca78f4da579e9c65c8523597826a79"
+    },
+    "fontes/grupo2.py": {
+      "bytes": 11260,
+      "sha256": "575438c438f77df3cf95a40056a7ff04291746bd2efa4cad9f0098560bd2c1c9"
+    },
+    "fontes/grupo3.py": {
+      "bytes": 9834,
+      "sha256": "df7f4f8415e578e8a0c035a02501373c033d6a2181d6e25f191a2abac1108d74"
+    },
+    "fontes/lote1.inc": {
+      "bytes": 671,
+      "sha256": "2f4b4e151bfe5cb5f603f3948a3eb39d69b3fac8d1956a2b3dceaa1fd38de56c"
+    },
+    "fontes/lote1.js": {
+      "bytes": 858,
+      "sha256": "d51f99d68f7461d2be276ba79572254a1a133e8f0cbd394de680b100a79b67a6"
+    },
+    "fontes/lote1.txt": {
+      "bytes": 206,
+      "sha256": "b5e939e6e2b94a37e84fe55dd35b58df7d60b6e33ceceb8ebdbe6701d67845c6"
+    },
+    "fontes/lote2.inc": {
+      "bytes": 947,
+      "sha256": "233d492914dd6d66f863e1acde23f5aa4c9c8d278afabfd6e94dae85c2905f3c"
+    },
+    "fontes/lote2.js": {
+      "bytes": 1901,
+      "sha256": "4e4becc21aa185026406023ace5c106ca730193761586b1961f949eb6d4370cb"
+    },
+    "fontes/lote2.txt": {
+      "bytes": 270,
+      "sha256": "fe46b3a9aa1febd961a2dd3859b123429f2401ba85e0e3d964b5449b2bc39270"
+    },
+    "fontes/lote3.inc": {
+      "bytes": 949,
+      "sha256": "75b66d76df38bad50b7b80305c084ed100b4a68cc277ad413fe5fedecdab14d1"
+    },
+    "fontes/lote3.js": {
+      "bytes": 949,
+      "sha256": "2382b41cec7601b025d85cfe60e3741261bb75fe2c228b4ed7e7d100f413c7ef"
+    },
+    "fontes/lote3.txt": {
+      "bytes": 271,
+      "sha256": "618991a13ac2fbd34ddc0ee7d2de7d4e6290a1d0ffaec83b35d312fc51feec35"
+    },
+    "fontes/mascaras.js": {
+      "bytes": 833,
+      "sha256": "2fac21c25e08b74d86743902193b8f7ee44b282b3dda3c2082271cfa7b221338"
+    },
+    "fontes/motor.js": {
+      "bytes": 8241,
+      "sha256": "072383c7d84ee5b0c5a52dcc8273ed36666586551314409c8bff7b2dc48a5916"
+    },
+    "fontes/pagina.py": {
+      "bytes": 11464,
+      "sha256": "75ae9157bbf173ba9451b258d6221578a0ba1e06d6c56d209d9e2fb25e1a7422"
+    },
+    "fontes/painel.js": {
+      "bytes": 11951,
+      "sha256": "80fbe8ee93bb66b0abfc3f696e394c0711314d72206917d6d0da5c31262bf709"
+    },
+    "fontes/README.md": {
+      "bytes": 3195,
+      "sha256": "fc36de9e211d101617d8d2f8c68d081c63d16b93f47c316d065a06a88d3856f3"
+    },
+    "fontes/reserva.cjs": {
+      "bytes": 532,
+      "sha256": "da9cb568581fd0fe532baa489e160d16a30aef481a1f2bb6c6bac62f41f90025"
+    },
+    "fontes/tecnico.inc": {
+      "bytes": 4133,
+      "sha256": "7a30eec9d5a3eb994c5efb9d35e00573eac3208cb7afbdacc1da2d45d36624b1"
+    },
+    "fontes/tema.css": {
+      "bytes": 10864,
+      "sha256": "7fea09f71bd3f447ffbe0c757d4f9c65df721018099513a6c5fd807d1354d6e4"
+    },
+    "laboratorio/atlas.py": {
+      "bytes": 5177,
+      "sha256": "3989b18dbdc3a7d0fddaa827490aeee5febed0462cf4b95504738eb75d1376ca"
+    },
+    "laboratorio/congelado.json": {
+      "bytes": 178,
+      "sha256": "23b2bd77b7199f9b087a87e03ab45048fb3c385454428d5c7a2c245cdcad7a5d"
+    },
+    "laboratorio/contraprovas.json": {
+      "bytes": 25265,
+      "sha256": "9ded06c7bcd64b9d456a48f32a5f3026b81ed56da6f34e9c552a557e745b30a7"
+    },
+    "laboratorio/contratos.cjs": {
+      "bytes": 2782,
+      "sha256": "6fd541dd1f657a0f8faba2b86c1992623b00cfa9940fd445a99b93caa52f2652"
+    },
+    "laboratorio/correcao.py": {
+      "bytes": 2400,
+      "sha256": "7d036d15f4a31aacb664a94e20475d3a0a5ef9bd56d317abebc941f9b365c275"
+    },
+    "laboratorio/estado.py": {
+      "bytes": 7908,
+      "sha256": "1a150c0bc83a3656d0dc349ea9991f412e411256c806815ad6b47a98fd12e606"
+    },
+    "laboratorio/intercambio.py": {
+      "bytes": 5924,
+      "sha256": "89b9f04e33ee3f4b481e8397562d146f3d5bc0a2459b6f72fec01f0099c2d9f4"
+    },
+    "laboratorio/julgar.cjs": {
+      "bytes": 1447,
+      "sha256": "e9011e2437d04d7b869cbb0b89ad9e19108b275c5932795e5fa62d6907b0e865"
+    },
+    "laboratorio/lote1.cjs": {
+      "bytes": 902,
+      "sha256": "f30ec6bf76d03468833e2565a2bf95869d985d63648e80594d945cf032370f35"
+    },
+    "laboratorio/lote2.cjs": {
+      "bytes": 992,
+      "sha256": "4b41724d9096a2951df6e9dce540ff85c5b43572650ad9ea14b99ac8cead0f69"
+    },
+    "laboratorio/lote3.cjs": {
+      "bytes": 714,
+      "sha256": "68dec89275a218eb0884dbe2fb5526da1d42af026da492e469810d7177a11357"
+    },
+    "laboratorio/politicas.py": {
+      "bytes": 9211,
+      "sha256": "21e078fe4db413c5ba0817cb2550aa4eb6c1b579019cd4ea09604fa516e3d07d"
+    },
+    "laboratorio/README.md": {
+      "bytes": 4505,
+      "sha256": "5d59272c6a393d030f9eec862f81cfbe614887aab35dfc6df79e8406f0af4a3a"
+    },
+    "laboratorio/reconstruir.py": {
+      "bytes": 6222,
+      "sha256": "a21123195b6dda076ee069bd16ffe4b0e703356f79c182b48ba48236e95fd47c"
+    },
+    "laboratorio/reler.cjs": {
+      "bytes": 740,
+      "sha256": "7978e4a481a79b449f9ec81db378667c8c758de173a310a8ea27ec800d331799"
+    },
+    "laboratorio/reproducao.md": {
+      "bytes": 4871,
+      "sha256": "8ec925d579f80f2ca63518f9c5bc6ae59d47282b2f4425136ae6cba991cd3643"
+    },
+    "laboratorio/retomada.json": {
+      "bytes": 1169,
+      "sha256": "e0a2dbabc6681eaf1dbce5914d42d46a120b138819f2f1641c9bb82c8b93bd1c"
+    },
+    "laboratorio/rodar.py": {
+      "bytes": 2855,
+      "sha256": "271df5f3e4f4e6c204b31cca34a89df281d6fd13d44fde73b03efba24ae8a65d"
+    },
+    "laboratorio/roteiro.cjs": {
+      "bytes": 3000,
+      "sha256": "daf809ca5d54541b0a1c588f742b95183c56810f51fa0d4a6ec9fbd99fbac06c"
+    },
+    "README.md": {
+      "bytes": 3216,
+      "sha256": "bd5c4e67deb407b3ca6692b13b99d95db3e04b8c1e0ed2e909f32976c70a5c20"
+    },
+    "templates/README.md": {
+      "bytes": 4731,
+      "sha256": "d92e952ff4dcb5ee92eeb5a5a9ca7fcc7765d7cfc2a2ec8be21805b7b29dd699"
+    },
+    "verificacao/cobertura.md": {
+      "bytes": 10427,
+      "sha256": "885f2d78e669832a2e0282a3b7754bdbb92e8d0e1e340bea1dd552ba552bb34e"
+    },
+    "verificacao/etapas.json": {
+      "bytes": 20945,
+      "sha256": "5f7933ae4ddfdada7b7cef08619da114b0f71cbe5391f199c61fac7ad18f1fc2"
+    },
+    "verificacao/navegador.json": {
+      "bytes": 5629,
+      "sha256": "3ea84cbf41f739dcc5465ebbfc8c93c55429148bcd7a058eb69736548d0f6f74"
+    },
+    "verificacao/paridade.md": {
+      "bytes": 5933,
+      "sha256": "84dcf8a29c53cae866f3e5eb8e8e957d8cca13640139a64338e794115f1ea89a"
+    },
+    "verificacao/resultados.json": {
+      "bytes": 13845,
+      "sha256": "dbb49974fc87ea9d83c300e13cefdcab74ae36a24c20a9a059504c348b555cd5"
+    },
+    "verificar.py": {
+      "bytes": 1704,
+      "sha256": "54d4ff395f7c6c0b0cc43a673efb4e07fa2a72ec4781a047d2bfc3a1335cc7ac"
+    }
+  }
+}

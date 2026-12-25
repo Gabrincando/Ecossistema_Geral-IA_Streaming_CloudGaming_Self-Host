@@ -1,0 +1,1 @@
+Veja qual prova falta primeiro e compare a mesma tentativa antes e depois da consulta. Uma data nova invalida o saldo anterior. Uma reserva enviada continua em conciliação mesmo quando a resposta demora.

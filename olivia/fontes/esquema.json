@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Oliv’IA · Intercâmbio de tarefa e decisão de demonstração",
+  "description": "Exemplo sintético de leitura. Não concede acesso nem autoriza repetir ações.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versao",
+    "area",
+    "missao",
+    "decisoes",
+    "provas",
+    "operacao",
+    "exportacao"
+  ],
+  "properties": {
+    "versao": {
+      "const": 1
+    },
+    "area": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+    },
+    "missao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "area",
+        "id",
+        "revisao",
+        "decisao",
+        "controle",
+        "prazo_utc",
+        "acao",
+        "dependencias"
+      ],
+      "properties": {
+        "area": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+        },
+        "revisao": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "decisao": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+        },
+        "controle": {
+          "enum": [
+            "suspensa",
+            "revogada",
+            "em revisão"
+          ]
+        },
+        "prazo_utc": {
+          "type": "string",
+          "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]T[0-2][0-9]:[0-5][0-9]:[0-5][0-9]Z$"
+        },
+        "acao": {
+          "enum": [
+            "aguardar autorização",
+            "conferir recibo"
+          ]
+        },
+        "dependencias": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "decisoes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "area",
+          "id",
+          "revisao",
+          "substitui",
+          "regra",
+          "prova"
+        ],
+        "properties": {
+          "area": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+          },
+          "revisao": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "substitui": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "regra": {
+            "enum": [
+              "cadastro",
+              "prova por unidade"
+            ]
+          },
+          "prova": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "provas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "area",
+          "id",
+          "fonte",
+          "revisao",
+          "localizador"
+        ],
+        "properties": {
+          "area": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+          },
+          "fonte": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+          },
+          "revisao": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "localizador": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "operacao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "area",
+        "id",
+        "intencao",
+        "missao",
+        "quantidade",
+        "dia",
+        "escritor",
+        "estado",
+        "tentativas",
+        "consulta",
+        "gravacao",
+        "recibo"
+      ],
+      "properties": {
+        "area": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+        },
+        "intencao": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+        },
+        "missao": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+        },
+        "quantidade": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dia": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+        },
+        "escritor": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "estado": {
+          "enum": [
+            "incerto",
+            "reconhecido"
+          ]
+        },
+        "tentativas": {
+          "const": 1
+        },
+        "consulta": {
+          "type": "boolean"
+        },
+        "gravacao": {
+          "const": false
+        },
+        "recibo": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9-]{1,39}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "exportacao": {
+      "enum": [
+        "laboratório"
+      ]
+    }
+  }
+}

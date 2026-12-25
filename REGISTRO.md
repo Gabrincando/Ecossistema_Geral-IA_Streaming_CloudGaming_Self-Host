@@ -81,3 +81,16 @@ Na coleta manual de **3 de dezembro de 2026, às 03h39 em São Paulo**, os recib
 | Serviços e arquivos | Sunshine e Tailscale em execução. As duas raízes previstas e os três arquivos de referência foram localizados. Seis processos corresponderam aos nomes do motor. O estado desses modelos e seus consumidores ainda depende do exame E23. |
 
 O kit complementar confere a referência W01, observa o atalho e a capacidade disponível, ensaia restaurar uma amostra e oferece amostragem de recursos para o teste pelo painel. A restauração no desktop e a geração do Qwen3.5‑4B aguardam a coleta local e a confirmação do perfil. [Preparar o piloto](windows/Piloto-PC.md)
+
+
+## Oliv’IA · Diagramas e laboratório · 25 de dezembro de 2026
+
+A [edição privada 1.3.2](olivia/README.md) corresponde ao plano r6 e à base técnica 1.2.1. Os mestres de operação mantêm a autoridade sobre as máquinas. A documentação é uma entrega de arquitetura e de simulação.
+
+| Entrega | Evidência disponível | Próxima verificação |
+|---|---|---|
+| [Dois oficiais](olivia/diagramas/README.md) | Apresentação independente e engenharia com sete vistas. A identidade da intenção é exigida na conferência do recibo. | Avaliar retorno por leitor independente após interrupção. |
+| [Dez experiências em três lotes](olivia/atlas/resultados.md) | Origem nos vinte estudos e incorporação de comparações, autoridade e sucessão. | Medir compreensão com tarefa inédita. |
+| [Laboratório e recuperação](olivia/verificacao/cobertura.md) | Mesma máquina, diretório novo, 48 saídas reproduzidas e 141 casos na correção. | Repetir offline em outro equipamento autorizado. |
+
+A publicação preserva os PDFs como binários. O validador confere o conjunto completo e o hash do manifesto desta edição. As cópias de recuperação e os registros particulares permanecem fora do repositório.

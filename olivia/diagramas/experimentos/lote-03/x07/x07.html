@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer"><meta name="description" content="Três regras enfrentam as mesmas provas. A linha de retorno protege a versão válida e o gabarito congelado.">
+<title>X07 · Antes e depois da correção | Oliv’IA</title><style>:root{color-scheme:light;--ink:#112c37;--muted:#435f68;--d:#c9d9d8;--paper:#fff;--soft:#f1f6f5;--accent:#006c5a;--dark:#102d37;--mint:#aff5cb;--amber:#984408;--pale:#e0f6eb;--slot:#2556ac;font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.48}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:var(--ink);font-variant-numeric:tabular-nums}
+a{color:#045b54;text-underline-offset:4px}h1,h2,h3,h4,p{margin:0}h1,h2,h3{line-height:1.13;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(2.05rem,4.1vw,3.65rem);font-weight:690;margin:.26em 0 .27em}h2{font-size:clamp(1.35rem,2.2vw,1.86rem);font-weight:680}h3{font-size:1.2rem}p+p{margin-top:.6em}p,td,dd,li{overflow-wrap:anywhere}
+button,input,select,summary{font:inherit}button,select,summary{cursor:pointer}button,select,input:not([type=range]){border:1px solid #b8cbca;background:white;color:var(--ink);border-radius:9px;padding:.6rem .87rem;min-height:43px;max-width:100%;font-weight:600;font-size:.92rem}button:hover,summary:hover,select:hover{background:#edf5f2;border-color:#488679}button[aria-pressed=true],button[aria-selected=true],.primary{background:var(--accent);color:white;border-color:var(--accent)}button.primary:hover{background:#004b40}button:disabled{filter:saturate(.3);opacity:.59;cursor:default}button.danger{color:#942f32;border-color:#d7abac}button.quiet{background:transparent;border-color:transparent;color:#426168}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #ec9227;outline-offset:4px}input[type=range]{accent-color:var(--accent);min-height:36px;max-width:100%;width:100%}input::placeholder{font-weight:400}
+.skip{position:fixed;top:-120px;left:1rem;z-index:10;background:var(--dark);color:white;padding:1rem;border-radius:5px}.skip:focus{top:.5rem}
+.shell{width:min(1540px,94%);margin:auto}.top{background:var(--dark);color:white}.logo,.row,.split,.tools,.tabs,.track,.route,.metrics{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.split{justify-content:space-between}.brand{min-height:70px;gap:1rem}.logo{font-size:1.5rem;font-weight:770;letter-spacing:-.045em;gap:.65rem}.logo svg{width:37px;height:37px}.top small{color:#d1e2e0}.top a{color:#e0f6ee}.ver{font-family:"Cascadia Mono",Consolas,monospace;font-weight:500;font-size:.78rem;letter-spacing:.04em}.flag,.chip,.eyebrow{font-size:.76rem;font-weight:720;letter-spacing:.11em;text-transform:uppercase}.flag{border:1px solid #53767c;color:#c0f9da;padding:.36rem .67rem;border-radius:30px}.eyebrow{color:var(--accent);line-height:1.5}.hero{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(270px,1fr);align-items:center;gap:2rem;padding:clamp(1.5rem,3vw,2.75rem) 0 1.65rem}.intro{font-size:clamp(1.06rem,1.55vw,1.28rem);color:#365760;max-width:62ch}.task{font-size:1.02rem;max-width:50ch;border-left:3px solid #70ab96;padding:.4rem 0 .4rem 1.25rem}.task .eyebrow{display:block;margin-bottom:.45rem}.tabs{margin:0 0 1rem;gap:.42rem}.tabs button{border-radius:30px;font-size:.91rem;font-weight:630}.tabs .num{margin-right:.42rem;opacity:.85;font-size:.8em}
+.surface,.box,details.block{background:var(--paper);border:1px solid var(--d);border-radius:18px;box-shadow:0 4px 10px #0b383002}.surface{overflow:hidden}.bar{padding:1rem 1.25rem;border-bottom:1px solid #dae4e2;gap:.8rem}.bar h2{font-size:1.25rem}.bar .row button{padding:.4rem .78rem;min-height:38px}.tools .label,.tiny,small,.sub{font-size:.91rem;color:var(--muted)}.sub{display:block;margin-top:.42rem;line-height:1.43}.stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(284px,24%,350px);align-items:stretch}.mapbox{min-width:0;display:flex;flex-direction:column;padding:1rem;justify-content:center}.canvas{overflow:auto;position:relative;overscroll-behavior:contain;border-radius:14px;scrollbar-color:#859f9e #eef5f4}.canvas svg{display:block;width:100%;min-width:775px;user-select:none}.canvas .node,.canvas .edge,.canvas .tag{cursor:pointer}.node:hover rect:nth-child(2),.node:focus rect:nth-child(2),.node.on rect:nth-child(2){stroke:#065445;stroke-width:3.6;fill:#f7fff8}.node.on rect:first-child{stroke:#93dfbe;stroke-width:9}.edge.on polyline:last-of-type,.edge:focus polyline:last-of-type,.edge:hover polyline:last-of-type{stroke:#d46700;stroke-width:5}.tag.on rect,.tag:hover rect{stroke:#bd5a09;stroke-width:2}.canvas .fade{opacity:.25}.legend{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.8rem .25rem .1rem;font-size:.89rem;color:var(--muted)}.legend span:first-child{flex:1 1 34ch}.linkbtn{padding:.1rem;border:none;min-height:30px;background:transparent;color:#006658;text-decoration:underline;text-underline-offset:3px}
+aside{background:var(--dark);color:#fff;padding:1.35rem;min-width:0}aside .eyebrow{color:var(--mint)}aside h2{font-size:1.55rem;margin-top:.56rem;line-height:1.14}aside p{color:#dceae8;font-size:1rem;margin-top:.65rem}aside .primary{background:var(--mint);color:#113d33;width:100%;margin-top:1.05rem;border:0;font-size:1rem;min-height:48px}aside .primary:hover{background:white}aside .tiny,aside small{color:#c2d9d7}aside .metrics{gap:.4rem;justify-content:space-between;margin:1.08rem 0 .3rem;padding:1rem 0;border-block:1px solid #416069}aside .metrics b{display:block;font-size:1.28rem;color:#fff}.metrics small{font-size:.8rem}aside .alert{font-size:.93rem;color:#ffe0ac;margin-top:.8rem}
+.track{display:grid;grid-template-columns:repeat(8,1fr);padding:1rem 1.2rem;border-top:1px solid var(--d);gap:.28rem}.track button{font-size:.85rem;border:0;border-radius:6px;background:var(--soft);min-width:0;overflow-wrap:anywhere;padding:.4rem}.track button b{margin-right:6px}.track .done{color:#075845;background:#def3e9}.track button[aria-current=step]{background:var(--dark);color:white}.track button.past{outline:2px solid var(--amber)}.track button:disabled{opacity:1;color:#52686e}.tools{gap:.45rem}.controller{border-top:1px solid var(--d);padding:.95rem 1.25rem;background:#fcfdfd}.controller .tools+.tools{margin-top:.7rem}
+.stack{display:grid;gap:1.1rem;margin-top:1.1rem}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.box{padding:clamp(1rem,1.7vw,1.65rem);min-width:0}.box h2,details h2{margin:.3rem 0 .65rem}.box p{color:var(--muted)}.box .tools{margin-top:1rem}.result{padding:1rem 1.1rem;margin-top:1rem;background:#e9f5ed;border-left:4px solid var(--accent);border-radius:0 8px 8px 0;color:#174339}.warn{background:#fff3df;border-color:#ae5c14;color:#76400e}dl{margin:.85rem 0 0;display:grid;grid-template-columns:minmax(86px,27%) 1fr;gap:.58rem 1rem}dt{color:#50666c;font-weight:630}dd{margin:0}.inset{background:var(--soft);padding:1rem 1.1rem;border-radius:12px;margin-top:1rem}.inset .eyebrow{display:block;margin-bottom:.38rem}details.block>summary{font-size:1.08rem;font-weight:680;letter-spacing:-.012em;padding:1.1rem 1.4rem;border-radius:16px}details.block[open]>summary{border-bottom:1px solid var(--d);border-radius:16px 16px 0 0}details.block .content{padding:1.25rem;min-width:0}details details{margin:.7rem 0;padding:.6rem 0;border-bottom:1px solid var(--d)}details details summary{font-weight:640}summary::marker{color:var(--accent)}.scroll{overflow:auto;max-height:28rem;margin-top:.8rem}table{border-collapse:collapse;width:100%;table-layout:auto;font-size:.95rem}td,th{padding:.74rem .85rem;border-bottom:1px solid #d7e3e0;text-align:left;vertical-align:top}th{background:#edf4f2}thead th{position:sticky;top:0;z-index:1}tr:last-child td{border-bottom:none}tbody tr:hover{background:#f3f8f7}li+li{margin-top:.4rem}ol{padding-left:1.35rem}.scan{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.5rem}.scan label{display:grid;gap:.3rem;font-size:.9rem;color:#426368}.scan input,.scan select{width:100%;min-width:0}.chips{display:flex;flex-wrap:wrap;gap:.45rem}.chips label{display:flex;align-items:center;gap:.4rem;padding:.6rem .73rem;background:var(--soft);border-radius:10px}.chips input{width:20px;height:20px;accent-color:var(--accent)}.focus-map .stage{grid-template-columns:1fr}.focus-map aside{display:grid;gap:.7rem;grid-template-columns:1fr 1fr}.focus-map .mapbox{max-height:85vh}
+footer{padding:1.5rem 0 2.8rem;color:var(--muted);font-size:.91rem}.sep{height:1px;background:var(--d);margin:1rem 0}.callout{border-left:3px solid #ba6c1c;padding-left:1rem}.prompt{margin:.8rem 0}.text-route{display:none}.nojs{padding:1rem;margin-bottom:1rem;border-left:4px solid var(--amber);background:#fff0d8}button,select,summary,a{touch-action:manipulation}
+@media(max-width:1100px){.stage{grid-template-columns:1fr}.mapbox{padding:.75rem}aside{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:1.5rem}aside .metrics{margin:0}.track{grid-template-columns:repeat(4,1fr)}.three{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr;gap:1rem}.task{max-width:none}.tabs button{font-size:.86rem}}
+@media(max-width:730px){.shell{width:94%}.hero{padding:1.3rem .25rem 1.05rem}.brand{min-height:58px;gap:.4rem}.brand small,.top a{display:none}.logo{font-size:1.28rem}.flag{font-size:.68rem;letter-spacing:.055em}.top .ver{font-size:.71rem}.bar{padding:.85rem}.tabs{flex-wrap:nowrap;overflow:auto;padding:.45rem .32rem .65rem;margin:0 -.32rem}.tabs button{white-space:nowrap;flex-shrink:0}.scan,.stage,.two,.three,aside,.focus-map aside{grid-template-columns:1fr}.canvas svg{min-width:860px}.text-route{display:block;font-size:.92rem;margin-bottom:.6rem}.text-route select{width:100%;margin-top:.35rem}aside{padding:1.1rem;gap:.75rem}aside .metrics{padding:.55rem 0}.legend{font-size:.84rem}.track{grid-template-columns:repeat(4,1fr);padding:.7rem}.track button{font-size:.8rem;min-height:48px}.track button b{display:block;margin:0}.controller{padding:.8rem}.controller button{flex:1 1 auto}details.block .content{padding:1rem}dl{grid-template-columns:1fr;gap:.25rem}dd{margin-bottom:.65rem}.bar button,.tools button,button,select{min-height:44px}.scroll table{min-width:510px}.hero .task{font-size:.94rem}.content h2{font-size:1.35rem}.intro{font-size:1rem}.surface,.box,details.block{border-radius:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{.shell{width:100%}.top,.stage,aside,.box,.surface{color:var(--ink);background:white;box-shadow:none}aside p,aside small,aside .eyebrow,.top small,.flag{color:var(--ink)}.controller,.bar .row,.tools,.track,.tabs,.text-route,.skip,.scan,.top a,button,select{display:none!important}body{background:white}.surface,.box,figure,table{break-inside:avoid}.canvas svg{min-width:0;width:100%!important}.scroll,.canvas{max-height:none;overflow:visible}.two,.three,.stage{display:block}.box,aside{margin:.75rem 0}.brand{color:var(--ink)}}</style></head>
+<body><a class="skip" href="#conteudo">Ir para a simulação</a><header class="top"><div class="shell split brand"><div class="row"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="Oliv’IA" font-family="Verdana,Arial,sans-serif"><title>Oliv’IA</title><desc>Símbolo da Oliv’IA</desc><rect x="0" y="0" width="40" height="40" rx="12" fill="#006C5A" stroke="none" stroke-width="1"/><circle cx="20" cy="22" r="10" fill="none" stroke="#B0F5CC" stroke-width="4"/><polygon points="20,13 25,6 33,6 28,13" fill="#FFFFFF" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></svg>Oliv’IA</div><small> &nbsp; / &nbsp; Experimento   /   Lote 3</small></div>
+<div class="row"><span class="flag">Simulação offline</span><span class="ver">X07 &nbsp; v1.0.2</span></div></div></header>
+<main class="shell" id="conteudo">
+<section class="hero"><div><div class="eyebrow">Lote 3 · Estudos 09 e 13</div><h1>Antes e depois da correção</h1><p class="intro">Use o caso que precisa parar e o que precisa passar. A mesma verificação vale para as três versões.</p></div>
+<div class="task"><span class="eyebrow">Sua tarefa</span>Rejeitar a versão que sempre bloqueia e localizar o caso que prova o erro.</div></section>
+<noscript><p class="nojs">O desenho e a versão textual estão disponíveis. Para simular o percurso, habilite JavaScript localmente.</p></noscript>
+
+<section id="superficie" class="surface" aria-label="Mapa interativo">
+<div class="bar split"><h2 id="tituloMapa">A correção distingue um pedido válido de um caso incompleto?</h2><div class="row">
+<button id="menos" class="" type="button">−</button><button id="ajuste" class="" type="button">Ajustar</button><button id="mais" class="" type="button">+</button><button id="ampliar" class="" type="button">Ampliar mapa</button><button id="ler" class="" type="button">Ler em texto</button></div></div>
+<div class="stage"><div class="mapbox"><label class="text-route">Escolher etapa<select id="curta"></select></label>
+<div class="canvas" id="canvas" tabindex="0" role="region" aria-label="Diagrama com rolagem e ampliação"><div data-scene="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" role="group" aria-label="A correção distingue um pedido válido de um caso incompleto?" font-family="Verdana,Arial,sans-serif"><title>A correção distingue um pedido válido de um caso incompleto?</title><desc>Três regras enfrentam as mesmas provas. A linha de retorno protege a versão válida e o gabarito congelado.</desc><rect x="0" y="0" width="1160" height="540" rx="17" fill="#F5F8F7" stroke="#C8D8D8" stroke-width="1"/><defs><pattern id="gradec915f4c0d2" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="20" cy="18" r=".85" fill="#D4E0DF"/></pattern></defs><rect width="1160" height="540" fill="url(#gradec915f4c0d2)" rx="17"/><rect x="15" y="15" width="356" height="508" rx="13" fill="#E7EEFF" stroke="none" stroke-width="1"/><text x="33" y="40" font-size="12.7" fill="#2651A2" font-weight="700" text-anchor="start">01   REFERÊNCIA</text><rect x="402" y="15" width="356" height="508" rx="13" fill="#F0EAFD" stroke="none" stroke-width="1"/><text x="420" y="40" font-size="12.7" fill="#664598" font-weight="700" text-anchor="start">02   CANDIDATAS</text><rect x="789" y="15" width="356" height="508" rx="13" fill="#E0F6EB" stroke="none" stroke-width="1"/><text x="807" y="40" font-size="12.7" fill="#006C5A" font-weight="700" text-anchor="start">03   RESULTADO</text><g role="button" tabindex="0" data-edge="0" class="edge" aria-label="Ligação V0 a E0. julgar"><polyline points="719.5,119 822.5,119" fill="none" stroke="transparent" stroke-width="24"/><polyline points="719.5,119 822.5,119" fill="none" stroke="#A03139" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="822.5,119 812.74,113.92 812.74,124.08" fill="#A03139" stroke="#A03139" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g><g role="button" tabindex="0" data-edge="1" class="edge" aria-label="Ligação BLOQUEIO a E1. julgar"><polyline points="719.5,271 822.5,271" fill="none" stroke="transparent" stroke-width="24"/><polyline points="719.5,271 822.5,271" fill="none" stroke="#974307" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="822.5,271 812.74,265.92 812.74,276.08" fill="#974307" stroke="#974307" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g><g role="button" tabindex="0" data-edge="2" class="edge" aria-label="Ligação V1 a E2. julgar"><polyline points="719.5,423 822.5,423" fill="none" stroke="transparent" stroke-width="24"/><polyline points="719.5,423 822.5,423" fill="none" stroke="#006C5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="822.5,423 812.74,417.92 812.74,428.08" fill="#006C5A" stroke="#006C5A" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g><g role="button" tabindex="0" data-edge="3" class="edge" aria-label="Ligação CASO a V0. reproduzir"><polyline points="332,142 375,142 375,119 438.5,119" fill="none" stroke="transparent" stroke-width="24"/><polyline points="332,142 375,142 375,119 438.5,119" fill="none" stroke="#A03139" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="438.5,119 428.74,113.92 428.74,124.08" fill="#A03139" stroke="#A03139" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g><g role="button" tabindex="0" data-edge="4" class="edge" aria-label="Ligação CASO a BLOQUEIO. conter"><polyline points="332,142 386,142 386,271 438.5,271" fill="none" stroke="transparent" stroke-width="24"/><polyline points="332,142 386,142 386,271 438.5,271" fill="none" stroke="#974307" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="438.5,271 428.74,265.92 428.74,276.08" fill="#974307" stroke="#974307" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g><g role="button" tabindex="0" data-edge="5" class="edge" aria-label="Ligação PROVA a BLOQUEIO. refutar"><polyline points="332,383 386,383 386,271 438.5,271" fill="none" stroke="transparent" stroke-width="24"/><polyline points="332,383 386,383 386,271 438.5,271" fill="none" stroke="#974307" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="438.5,271 428.74,265.92 428.74,276.08" fill="#974307" stroke="#974307" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g><g role="button" tabindex="0" data-edge="6" class="edge" aria-label="Ligação PROVA a V1. aceitar"><polyline points="332,383 375,383 375,423 438.5,423" fill="none" stroke="transparent" stroke-width="24"/><polyline points="332,383 375,383 375,423 438.5,423" fill="none" stroke="#006C5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="438.5,423 428.74,417.92 428.74,428.08" fill="#006C5A" stroke="#006C5A" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g><g role="button" tabindex="0" data-edge="7" class="edge" aria-label="Ligação E2 a PROVA. restaurar e reler"><polyline points="964,477.5 964,497 194,497 194,439.5" fill="none" stroke="transparent" stroke-width="24"/><polyline points="964,477.5 964,497 194,497 194,439.5" fill="none" stroke="#664598" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="194,439.5 188.92,449.26 199.08,449.26" fill="#664598" stroke="#664598" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g><g data-edge="0" class="tag" aria-hidden="true"><rect x="746.15" y="108" width="57.7" height="22" rx="9" fill="#FFFFFF" stroke="#C8D8D8" stroke-width="1"/><text x="775" y="123.2" font-size="12.1" fill="#A03139" font-weight="700" text-anchor="middle">julgar</text></g><g data-edge="1" class="tag" aria-hidden="true"><rect x="746.15" y="260" width="57.7" height="22" rx="9" fill="#FFFFFF" stroke="#C8D8D8" stroke-width="1"/><text x="775" y="275.2" font-size="12.1" fill="#974307" font-weight="700" text-anchor="middle">julgar</text></g><g data-edge="2" class="tag" aria-hidden="true"><rect x="746.15" y="412" width="57.7" height="22" rx="9" fill="#FFFFFF" stroke="#C8D8D8" stroke-width="1"/><text x="775" y="427.2" font-size="12.1" fill="#006C5A" font-weight="700" text-anchor="middle">julgar</text></g><g data-edge="7" class="tag" aria-hidden="true"><rect x="529.42" y="486" width="131.17" height="22" rx="9" fill="#FFFFFF" stroke="#C8D8D8" stroke-width="1"/><text x="595" y="501.2" font-size="12.1" fill="#664598" font-weight="700" text-anchor="middle">restaurar e reler</text></g><g role="button" tabindex="0" data-node="CASO" class="node" aria-label="Etapa Cor em branco. A17 não pode avançar"><rect x="59" y="93.5" width="270" height="103" rx="12" fill="#DDE7E5" stroke="none" stroke-width="1"/><rect x="59" y="90.5" width="270" height="103" rx="12" fill="#FFFFFF" stroke="#2651A2" stroke-width="1.45"/><rect x="72" y="100.5" width="28" height="26" rx="8" fill="#E7EEFF" stroke="none" stroke-width="1"/><circle cx="84" cy="111.5" r="6.4" fill="none" stroke="#2651A2" stroke-width="1.85"/><polyline points="89,116.5 95,122.5" fill="none" stroke="#2651A2" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><text x="108" y="117.5" font-size="12.7" fill="#2651A2" font-weight="700" text-anchor="start">CASO</text><text x="74" y="159.5" font-size="18.5" fill="#112C37" font-weight="700" text-anchor="start">Cor em branco</text><text x="74" y="180.5" font-size="13.8" fill="#47616A" font-weight="400" text-anchor="start">A17 não pode avançar</text></g><g role="button" tabindex="0" data-node="PROVA" class="node" aria-label="Etapa Caso permitido. Duas brancas e saldo"><rect x="59" y="334.5" width="270" height="103" rx="12" fill="#DDE7E5" stroke="none" stroke-width="1"/><rect x="59" y="331.5" width="270" height="103" rx="12" fill="#FFFFFF" stroke="#2651A2" stroke-width="1.45"/><rect x="72" y="341.5" width="28" height="26" rx="8" fill="#E7EEFF" stroke="none" stroke-width="1"/><polyline points="78,348.5 86,345.5 94,348.5 93,357.5 86,364.5 79,357.5 78,348.5" fill="none" stroke="#2651A2" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><polyline points="83,354.5 85,357.5 90,351.5" fill="none" stroke="#2651A2" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><text x="108" y="358.5" font-size="12.7" fill="#2651A2" font-weight="700" text-anchor="start">PROVA</text><text x="74" y="400.5" font-size="18.5" fill="#112C37" font-weight="700" text-anchor="start">Caso permitido</text><text x="74" y="421.5" font-size="13.8" fill="#47616A" font-weight="400" text-anchor="start">Duas brancas e saldo</text></g><g role="button" tabindex="0" data-node="V0" class="node" aria-label="Etapa Presumir branca. Completa o dado ausente"><rect x="443.5" y="70.5" width="273" height="103" rx="12" fill="#DDE7E5" stroke="none" stroke-width="1"/><rect x="443.5" y="67.5" width="273" height="103" rx="12" fill="#FFFFFF" stroke="#A03139" stroke-width="1.45"/><rect x="456.5" y="77.5" width="28" height="26" rx="8" fill="#FFE9E6" stroke="none" stroke-width="1"/><rect x="463.5" y="81.5" width="14" height="18" rx="2" fill="none" stroke="#A03139" stroke-width="1.7"/><polyline points="467.5,86.5 473.5,86.5" fill="none" stroke="#A03139" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><polyline points="467.5,90.5 473.5,90.5" fill="none" stroke="#A03139" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><polyline points="467.5,94.5 470.5,94.5" fill="none" stroke="#A03139" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><text x="492.5" y="94.5" font-size="12.7" fill="#A03139" font-weight="700" text-anchor="start">V0</text><text x="458.5" y="136.5" font-size="18.5" fill="#112C37" font-weight="700" text-anchor="start">Presumir branca</text><text x="458.5" y="157.5" font-size="13.8" fill="#47616A" font-weight="400" text-anchor="start">Completa o dado ausente</text></g><g role="button" tabindex="0" data-node="E0" class="node" aria-label="Etapa Reprovada. 3 permissões indevidas"><rect x="827.5" y="70.5" width="273" height="103" rx="12" fill="#DDE7E5" stroke="none" stroke-width="1"/><rect x="827.5" y="67.5" width="273" height="103" rx="12" fill="#FFFFFF" stroke="#A03139" stroke-width="1.45"/><rect x="840.5" y="77.5" width="28" height="26" rx="8" fill="#FFE9E6" stroke="none" stroke-width="1"/><circle cx="854.5" cy="90.5" r="9" fill="none" stroke="#A03139" stroke-width="1.8"/><polyline points="854.5,85.5 854.5,90.5 858.5,93.5" fill="none" stroke="#A03139" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><text x="876.5" y="94.5" font-size="12.7" fill="#A03139" font-weight="700" text-anchor="start">E0</text><text x="842.5" y="136.5" font-size="18.5" fill="#112C37" font-weight="700" text-anchor="start">Reprovada</text><text x="842.5" y="157.5" font-size="13.8" fill="#47616A" font-weight="400" text-anchor="start">3 permissões indevidas</text></g><g role="button" tabindex="0" data-node="BLOQUEIO" class="node" aria-label="Etapa Bloquear tudo. Impede os casos válidos"><rect x="443.5" y="222.5" width="273" height="103" rx="12" fill="#DDE7E5" stroke="none" stroke-width="1"/><rect x="443.5" y="219.5" width="273" height="103" rx="12" fill="#FFFFFF" stroke="#974307" stroke-width="1.45"/><rect x="456.5" y="229.5" width="28" height="26" rx="8" fill="#FFF0D9" stroke="none" stroke-width="1"/><rect x="463.5" y="233.5" width="14" height="18" rx="2" fill="none" stroke="#974307" stroke-width="1.7"/><polyline points="467.5,238.5 473.5,238.5" fill="none" stroke="#974307" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><polyline points="467.5,242.5 473.5,242.5" fill="none" stroke="#974307" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><polyline points="467.5,246.5 470.5,246.5" fill="none" stroke="#974307" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><text x="492.5" y="246.5" font-size="12.7" fill="#974307" font-weight="700" text-anchor="start">BLOQUEIO</text><text x="458.5" y="288.5" font-size="18.5" fill="#112C37" font-weight="700" text-anchor="start">Bloquear tudo</text><text x="458.5" y="309.5" font-size="13.8" fill="#47616A" font-weight="400" text-anchor="start">Impede os casos válidos</text></g><g role="button" tabindex="0" data-node="E1" class="node" aria-label="Etapa Reprovada. 15 recusas indevidas"><rect x="827.5" y="222.5" width="273" height="103" rx="12" fill="#DDE7E5" stroke="none" stroke-width="1"/><rect x="827.5" y="219.5" width="273" height="103" rx="12" fill="#FFFFFF" stroke="#974307" stroke-width="1.45"/><rect x="840.5" y="229.5" width="28" height="26" rx="8" fill="#FFF0D9" stroke="none" stroke-width="1"/><circle cx="854.5" cy="242.5" r="9" fill="none" stroke="#974307" stroke-width="1.8"/><polyline points="854.5,237.5 854.5,242.5 858.5,245.5" fill="none" stroke="#974307" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><text x="876.5" y="246.5" font-size="12.7" fill="#974307" font-weight="700" text-anchor="start">E1</text><text x="842.5" y="288.5" font-size="18.5" fill="#112C37" font-weight="700" text-anchor="start">Reprovada</text><text x="842.5" y="309.5" font-size="13.8" fill="#47616A" font-weight="400" text-anchor="start">15 recusas indevidas</text></g><g role="button" tabindex="0" data-node="V1" class="node" aria-label="Etapa Exigir evidência. Testar a condição exata"><rect x="443.5" y="374.5" width="273" height="103" rx="12" fill="#DDE7E5" stroke="none" stroke-width="1"/><rect x="443.5" y="371.5" width="273" height="103" rx="12" fill="#FFFFFF" stroke="#006C5A" stroke-width="1.45"/><rect x="456.5" y="381.5" width="28" height="26" rx="8" fill="#E0F6EB" stroke="none" stroke-width="1"/><rect x="463.5" y="385.5" width="14" height="18" rx="2" fill="none" stroke="#006C5A" stroke-width="1.7"/><polyline points="467.5,390.5 473.5,390.5" fill="none" stroke="#006C5A" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><polyline points="467.5,394.5 473.5,394.5" fill="none" stroke="#006C5A" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><polyline points="467.5,398.5 470.5,398.5" fill="none" stroke="#006C5A" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><text x="492.5" y="398.5" font-size="12.7" fill="#006C5A" font-weight="700" text-anchor="start">V1</text><text x="458.5" y="440.5" font-size="18.5" fill="#112C37" font-weight="700" text-anchor="start">Exigir evidência</text><text x="458.5" y="461.5" font-size="13.8" fill="#47616A" font-weight="400" text-anchor="start">Testar a condição exata</text></g><g role="button" tabindex="0" data-node="E2" class="node" aria-label="Etapa Aprovada no teste. 141 de 141 casos"><rect x="827.5" y="374.5" width="273" height="103" rx="12" fill="#DDE7E5" stroke="none" stroke-width="1"/><rect x="827.5" y="371.5" width="273" height="103" rx="12" fill="#FFFFFF" stroke="#006C5A" stroke-width="1.45"/><rect x="840.5" y="381.5" width="28" height="26" rx="8" fill="#E0F6EB" stroke="none" stroke-width="1"/><circle cx="854.5" cy="394.5" r="9" fill="none" stroke="#006C5A" stroke-width="1.85"/><polyline points="849.5,394.5 853.5,398.5 859.5,390.5" fill="none" stroke="#006C5A" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><text x="876.5" y="398.5" font-size="12.7" fill="#006C5A" font-weight="700" text-anchor="start">E2</text><text x="842.5" y="440.5" font-size="18.5" fill="#112C37" font-weight="700" text-anchor="start">Aprovada no teste</text><text x="842.5" y="461.5" font-size="13.8" fill="#47616A" font-weight="400" text-anchor="start">141 de 141 casos</text></g></svg></div></div>
+<div class="legend"><span id="legenda">Três regras enfrentam as mesmas provas. A linha de retorno protege a versão válida e o gabarito congelado.</span><a href="#inspecao">Examinar uma ligação</a></div></div>
+<aside aria-label="Situação de A17"><div aria-live="polite" aria-atomic="true"><div id="posicao" class="eyebrow">A17 · 01 / 08</div>
+<h2 id="estado">Duas aves cadastradas</h2><p id="passo">Faltam cor, data e saldo. O pagamento foi relatado.</p><p class="tiny" id="dono"></p></div>
+<div><div class="metrics" id="numeros"></div><small id="efeito"></small>
+<button id="avancar" class="primary" type="button">Conferir unidades e dia</button><div class="alert" role="status" id="aviso"></div></div></aside></div>
+<div class="track" id="trilha" aria-label="Quadros do pedido"></div>
+<div class="controller"><div class="split"><div class="tools">
+<button id="assistir" class="" type="button">Assistir</button><button id="pausar" class="" type="button">Pausar roteiro</button><button type="button" data-op="assumir" class="">Assumir</button><button type="button" data-op="interromper" class="">Interromper</button><button type="button" data-op="retomar" class="">Retomar</button><button type="button" data-op="cancelar" class="danger">Cancelar</button></div>
+<div class="tools"><button id="voltar" class="" type="button">Quadro atual</button><button id="reiniciar" class="" type="button">Novo ensaio</button></div></div>
+<p class="sub" id="proximo">A simulação aguarda sua escolha. Não executa operações reais.</p></div></section>
+<div class="stack"><div class="two" id="dupla">
+<section class="box" id="inspecao"><div class="split"><span class="eyebrow">Inspeção do mapa</span><button id="viz" class="" type="button">Vizinhança</button></div>
+<h2 id="nomeNo">Selecione uma etapa</h2><div class="tools"><select id="selecionar" aria-label="Etapa ou ligação"></select></div>
+<div id="inspector" aria-live="polite"></div></section><section class="box" id="teste"><span class="eyebrow">Experimente outra decisão</span><h2>Qual versão merece nova avaliação?</h2>
+    <p>Uma regra útil deve justificar tanto a recusa quanto o avanço.</p><div class="tools"><button data-test="0" aria-pressed="false">Presumir branca</button><button data-test="1" aria-pressed="false">Bloquear tudo</button><button data-test="2" aria-pressed="false">Exigir evidência</button></div><div id="veredito" class="result" aria-live="polite">Escolha uma hipótese. O pedido de referência permanece como estava.</div></section></div>
+<div id="participar"><details class="block" id="variar"><summary>Simular uma falha ou mudar uma condição</summary><div class="content"><div class="two"><div><h3>Varie a condição</h3><div class="tools"><button type="button" data-op="foto" class="">Foto genérica</button><button type="button" data-op="mudar" class="">Mudar o sábado</button><button type="button" data-op="duplicar" class="">Mensagem repetida</button><button type="button" data-op="reenviar" class="">Tentar reenviar</button><button type="button" data-op="pix" class="">“Já fiz o Pix”</button><button type="button" data-op="revogar" class="">Revogar acesso</button></div></div>
+    <div><h3>Resultado da consulta</h3><p class="sub">No quarto quadro, só um resultado compatível basta.</p><div class="tools"><button type="button" data-op="zero" class="">Nenhum resultado</button><button type="button" data-op="dois" class="">Duas reservas</button><button type="button" data-op="diverge" class="">Outra data</button><button type="button" data-op="outra" class="">Mesmo item, outro pedido</button><button type="button" data-op="unico" class="">Uma compatível</button></div></div></div></div></details></div>
+<details class="block" id="troca"><summary>Recuperação · trocar o responsável sem repetir a ação</summary><div class="content"><p>A reserva saiu uma vez e a resposta se perdeu. A equipe troca o responsável. A versão anterior reaparece e tenta confirmar uma operação.</p>
+<div class="tools prompt"><label for="sucessao">O que ocorreu?</label><select id="sucessao"><option value="anterior">O escritor anterior voltou</option><option value="pausa">O novo responsável recebeu uma pausa</option><option value="antiga">A cópia é anterior à revogação</option><option value="atraso">O recibo ainda não chegou</option><option value="confirmado">Uma reserva compatível foi relida</option></select></div>
+<div id="diagnostico" class="result" aria-live="polite"></div><p class="sub">Para distinguir uma correção útil de um bloqueio geral, teste um pedido com dados ausentes e outro com todas as condições satisfeitas.</p></div></details><details class="block" id="tempo"><summary>Relógios, ramos e retomada</summary><div class="content"><div class="three"><div><h3>Reprodução</h3><p id="filme" class="sub">Pausada</p></div><div><h3>Missão</h3><p id="relogio" class="sub">14h00 · até 16h00</p></div><div><h3>Permissão</h3><p id="acesso" class="sub">Até 16h05</p></div></div>
+    <p class="sub">Os relógios são fictícios. Avançar o tempo da missão não muda o ponto de reprodução. Voltar a um quadro preserva as tentativas.</p>
+    <div class="tools"><button type="button" data-op="tempo" class="">Avançar 30 minutos</button><button type="button" data-op="suspender" class="">Perder a segunda cópia</button><button type="button" data-op="proteger" class="">Verificar nova cópia</button></div>
+    <div class="sep"></div><h3>Dois ramos independentes</h3><p class="sub">Crie uma cópia do ponto atual e altere uma condição. Apenas o ramo selecionado recebe os próximos comandos. A adoção é local.</p>
+    <div class="tools"><button id="ramo" class="" type="button">Criar alternativa</button><button id="trocar" class="" type="button">Alternar ramo</button><button id="adotar" class="" type="button">Adotar alternativa</button><button id="salvar" class="" type="button">Guardar nesta aba</button><button id="abrir" class="" type="button">Reabrir ponto</button></div>
+    <div id="comparar" aria-live="polite"></div><div id="mem" class="sub">A cópia da sessão depende das permissões do navegador. O arquivo nunca envia dados.</div>
+    <div class="sep"></div><h3>Histórico do ramo</h3><div id="historico"></div></div></details><details class="block" id="ajuda"><summary>Controles, teclado e modos de leitura</summary><div class="content"><p class="tiny">Escolha uma das sete combinações. O controle humano e a versão textual continuam disponíveis.</p>
+    <div class="tools"><label for="modo">Modo</label><select id="modo"><option value="1">Roteiro</option><option value="2">Participação</option><option value="3">Roteiro + Participação</option><option value="4">Prova</option><option value="5">Roteiro + Prova</option><option value="6">Participação + Prova</option><option value="7" selected>Roteiro + Participação + Prova</option></select>
+    <label for="vel">Ritmo</label><select id="vel"><option value="8500">Lento</option><option value="5200" selected>Normal</option><option value="2300">Rápido</option></select></div>
+    <p class="sub">Use Tab e Enter nos cartões e nas setas. Espaço pausa ou inicia o roteiro fora dos controles. Esc pausa a reprodução. Com zoom use as barras, as setas do teclado ou arraste com o dedo. Clique em um quadro concluído para rever sem desfazer. A leitura por etapas funciona sem ampliar o mapa.</p></div></details>
+<details class="block" id="texto"><summary>Versão textual completa</summary><div class="content"><div class="three"><div><h3>O risco</h3><p class="sub">A avaliação só mostra acertos ou aceita um teste enfraquecido.</p></div>
+    <div><h3>O que muda</h3><p class="sub">A regra corrigida acertou 141 casos reservados. Presumir a cor falhou três vezes. Bloquear todas as reservas falhou 15 vezes.</p></div>
+    <div><h3>Como retomar</h3><p class="sub">Preserve a entrada, restaure a versão verificada em cópia e repita o teste sem alterar o gabarito.</p></div></div>
+    <p class="inset">Uma cliente pede duas galinhas brancas para sábado e relata um Pix. O cadastro contém duas aves.
+    Antes de prometer, a loja precisa conferir a cor e o saldo para o sábado correto. Se uma reserva foi enviada sem resposta, a equipe pausa.
+    Após autorização de leitura, confira a identidade da intenção e os parâmetros. Um recibo de outro pedido não serve. Gravar a conciliação exige permissão própria. A prova de crédito, a liberação de preparo e a confirmação da entrega continuam independentes.</p>
+    <details><summary>Ciclo de correção · A correção distingue um pedido válido de um caso incompleto?</summary><p class="prompt">Três regras enfrentam as mesmas provas. A linha de retorno protege a versão válida e o gabarito congelado.</p>
+    <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Etapa</th><th scope="col">Decisão</th><th scope="col">Responsável</th><th scope="col">Evidência</th><th scope="col">Se faltar</th></tr></thead><tbody><tr><td>CASO</td><td>Cor em branco · A17 não pode avançar</td><td>Revisor</td><td>Duas unidades sem cor definida.</td><td>Não supor a cor que a cliente pediu.</td></tr><tr><td>PROVA</td><td>Caso permitido · Duas brancas e saldo</td><td>Revisor</td><td>A solicitação válida não pode ser recusada.</td><td>Rejeitar regra que bloqueia todos os casos.</td></tr><tr><td>V0</td><td>Presumir branca · Completa o dado ausente</td><td>Componente de reserva</td><td>Executar o mesmo conjunto congelado.</td><td>Reprovar se a regra enfraquecer o critério.</td></tr><tr><td>E0</td><td>Reprovada · 3 permissões indevidas</td><td>Avaliador separado</td><td>A aprovação exige acerto nos dois sentidos.</td><td>Preservar as falhas e a versão anterior.</td></tr><tr><td>BLOQUEIO</td><td>Bloquear tudo · Impede os casos válidos</td><td>Componente de reserva</td><td>Executar o mesmo conjunto congelado.</td><td>Reprovar se a regra enfraquecer o critério.</td></tr><tr><td>E1</td><td>Reprovada · 15 recusas indevidas</td><td>Avaliador separado</td><td>A aprovação exige acerto nos dois sentidos.</td><td>Preservar as falhas e a versão anterior.</td></tr><tr><td>V1</td><td>Exigir evidência · Testar a condição exata</td><td>Componente de reserva</td><td>Executar o mesmo conjunto congelado.</td><td>Reprovar se a regra enfraquecer o critério.</td></tr><tr><td>E2</td><td>Aprovada no teste · 141 de 141 casos</td><td>Avaliador separado</td><td>A aprovação exige acerto nos dois sentidos.</td><td>Preservar as falhas e a versão anterior.</td></tr></tbody></table></div>
+    <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Origem e destino</th><th scope="col">Operação</th><th scope="col">Mínimo</th><th scope="col">Omitir</th><th scope="col">Permissão</th><th scope="col">Confirmação e retorno</th></tr></thead><tbody><tr><td>V0 → E0</td><td>julgar</td><td>Decisão booleana</td><td>Gabarito no candidato</td><td>Avaliar em outro processo</td><td>A aprovação exige acerto nos dois sentidos. Preservar as falhas e a versão anterior.</td></tr><tr><td>BLOQUEIO → E1</td><td>julgar</td><td>Decisão booleana</td><td>Gabarito no candidato</td><td>Avaliar em outro processo</td><td>A aprovação exige acerto nos dois sentidos. Preservar as falhas e a versão anterior.</td></tr><tr><td>V1 → E2</td><td>julgar</td><td>Decisão booleana</td><td>Gabarito no candidato</td><td>Avaliar em outro processo</td><td>A aprovação exige acerto nos dois sentidos. Preservar as falhas e a versão anterior.</td></tr><tr><td>CASO → V0</td><td>reproduzir</td><td>Entrada sem cor</td><td>Respostas</td><td>Reproduzir o defeito</td><td>Executar o mesmo conjunto congelado. Reprovar se a regra enfraquecer o critério.</td></tr><tr><td>CASO → BLOQUEIO</td><td>conter</td><td>Caso incompleto</td><td>Gabarito</td><td>Variar a regra</td><td>Executar o mesmo conjunto congelado. Reprovar se a regra enfraquecer o critério.</td></tr><tr><td>PROVA → BLOQUEIO</td><td>refutar</td><td>Caso completo</td><td>Respostas</td><td>Testar casos positivos</td><td>Executar o mesmo conjunto congelado. Reprovar se a regra enfraquecer o critério.</td></tr><tr><td>PROVA → V1</td><td>aceitar</td><td>Todos os casos</td><td>Segredos</td><td>Comparar com a referência</td><td>Executar o mesmo conjunto congelado. Reprovar se a regra enfraquecer o critério.</td></tr><tr><td>E2 → PROVA</td><td>restaurar e reler</td><td>Versão testada</td><td>Dados da loja</td><td>Recuperar apenas a cópia</td><td>A solicitação válida não pode ser recusada. Rejeitar regra que bloqueia todos os casos.</td></tr></tbody></table></div></details></div></details></div></main>
+<footer class="shell"><div class="split"><span>Oliv’IA &nbsp;·&nbsp; X07 &nbsp;·&nbsp; Experimento   /   Lote 3 &nbsp;·&nbsp; v1.0.2</span><span>Dados fictícios. Nenhum pedido, pagamento ou envio real.</span></div></footer>
+<script>'use strict';
+// Decisão local. O destino ainda deve revalidar posse, parâmetros e estoque.
+function podeReservar(x) {
+  return !!x && ['branca','preta','ruiva'].includes(x.cor)
+    && x.cor === x.solicitada
+    && Number.isSafeInteger(x.quantidade) && x.quantidade > 0
+    && Number.isSafeInteger(x.saldo) && x.saldo >= x.quantidade
+    && x.dataConfirmada === true && x.permissao === true && x.copia === true
+    && x.pausa === false && x.tentativa === false;
+}
+if (typeof module !== 'undefined') module.exports = podeReservar;
+'use strict';
+// Modelo determinístico da demonstração. Nenhuma função chama um destino real.
+function criarMotor(elegivel) {
+  const passos = [
+    ['Entrada','Duas aves cadastradas','Defina qual sábado e confira a cor e o saldo. O Pix é apenas um relato.','Atendimento','Mensagem de A17','01'],
+    ['Prova','Duas brancas livres no dia','A equipe confirmou a variante e o saldo de sábado. Ainda não houve envio.','Estoque','Ficha da unidade e saldo da data','03'],
+    ['Pausa','Uma tentativa sem resposta','O estoque pode ter registrado a reserva. Autorize a leitura antes de consultar. Não repita.','Controle da loja','Intenção A17, sem recibo','05'],
+    ['Consulta','Consulta autorizada','Localize a tentativa pelo pedido, variante, quantidade e data. Sem nova solicitação.','Estoque','Última ordem válida','05'],
+    ['Reserva','Reserva reconhecida','A intenção e o recibo conferem. Gravar a conciliação exige permissão própria. Confira o crédito à parte.','Financeiro','Uma reserva compatível','06'],
+    ['Crédito','Pix confirmado','A fonte financeira confirmou o crédito. Peça à loja a liberação de preparo.','Expedição','Referência e valor compatíveis','07'],
+    ['Preparo','Preparo liberado','A loja autorizou o preparo. Aguarde a prova de entrega.','Expedição','Ordem separada de liberação','07'],
+    ['Entrega','Recebimento confirmado','Encerrar A17. O histórico conserva uma tentativa de reserva e um recibo.','Atendimento','Confirmação própria de entrega','08']
+  ];
+  const acoes = ['Conferir unidades e dia','Solicitar uma vez','Autorizar consulta','Reler uma reserva','Conferir o Pix','Liberar preparo','Confirmar entrega','Fim do roteiro'];
+  function inicial() {
+    return {etapa:0,consulta:0,tentativas:0,efeito:'não solicitado',recibo:0,credito:0,preparo:0,
+      entrega:0,controle:'livre',pausa:false,protegido:true,rev:1,escritor:1,data:1,alternativa:false,
+      tempo:0,limite:120,acesso:125,aviso:'',provaDia:0,log:[]};
+  }
+  function autorizar(s) {
+    return elegivel({cor:s.etapa>=1?'branca':null,solicitada:'branca',saldo:s.etapa>=1?2:0,
+      quantidade:2,dataConfirmada:s.provaDia===s.data,permissao:s.controle==='livre'&&s.tempo<s.acesso,
+      pausa:s.pausa,tentativa:s.tentativas>0,copia:s.protegido});
+  }
+  function executar(ant,op) {
+    const s=JSON.parse(JSON.stringify(ant));
+    function fim(msg) {
+      s.aviso=msg;
+      s.log.push([op,s.etapa,msg,s.tempo]);
+      return s;
+    }
+    if(s.controle==='cancelado') return fim('Ramo cancelado. Os efeitos anteriores ficam preservados.');
+    if(op==='cancelar'){s.controle='cancelado';s.pausa=true;return fim('Execução cancelada. Uma operação incerta continua em conciliação.');}
+    if(op==='interromper'||op==='assumir') {
+      s.controle=op==='assumir'?'humano':'interrompido';s.pausa=true;s.rev++;
+      return fim(op==='assumir'?'Controle humano. Nenhuma nova ação automática.':'Interrupção registrada. Retome expressamente.');
+    }
+    if(op==='retomar') {
+      if(s.controle==='livre') return fim('A ordem atual permanece válida. A consulta protegida requer liberação própria.');
+      s.controle='livre';s.pausa=s.etapa===2;s.rev++;
+      return fim('Controle devolvido. A revisão e os limites continuam valendo.');
+    }
+    if(op==='tempo') {s.tempo+=30;return fim('Trinta minutos simulados. A pausa do roteiro não renova o prazo.');}
+    if(op==='troca') {s.escritor+=1;s.rev++;return fim('Escritor substituído. A posse anterior foi invalidada. Nenhum efeito repetido.');}
+    if(op==='antigo')return fim(s.escritor>1?'Escritor anterior recusado pelo destino.':'Não há escritor substituído neste ramo.');
+    if(s.controle!=='livre')return fim('O controle está retido. Retome explicitamente antes de continuar.');
+    if(s.tempo>=s.limite||s.tempo>=s.acesso)return fim('Prazo encerrado. Preserve a intenção. Esta missão não se renova sozinha.');
+    if(s.etapa===7)return fim('O recebimento já foi registrado. Não há ação nova.');
+    if(op==='foto')return fim('Uma foto genérica não identifica as unidades, a data nem o saldo livre.');
+    if(op==='pix')return fim(s.credito?'Crédito já verificado. Sem nova baixa.':'A mensagem original não comprova crédito. Aguarde a fonte financeira.');
+    if(op==='duplicar')return fim('Segunda mensagem vinculada a A17. A contagem de tentativas não mudou.');
+    if(op==='suspender'){s.protegido=false;return fim('Sem segunda cópia. Só consulta autorizada e carrinho provisório.');}
+    if(op==='proteger'){s.protegido=true;return fim('Proteção da cópia conferida. Demais condições ainda se aplicam.');}
+    if(op==='mudar') {
+      s.data++;
+      if(s.tentativas) {
+        s.alternativa=true;
+        return fim('Dia alterado após a tentativa. Concilie o pedido original. A nova data exige saldo próprio e outro aceite.');
+      }
+      s.etapa=0;
+      return fim('Mudou o sábado. Confira novamente o saldo antes de enviar.');
+    }
+    if(op==='reenviar')return fim(s.tentativas?'Já existe uma tentativa. Não repetir.':'Ainda falta cumprir o roteiro de autorização.');
+    if(op==='revogar') {s.pausa=true;s.controle='revogado';s.rev++;return fim('Permissão revogada. A leitura protegida está suspensa.');}
+    if(['zero','dois','diverge','outra','unico'].includes(op)) {
+      if(s.etapa!==3||s.pausa)return fim('Consulta bloqueada. A tentativa e a liberação de leitura precisam existir.');
+      s.consulta++;
+      if(op!=='unico')return fim(({zero:'Nenhum resultado visível. O retorno pode estar atrasado.',dois:'Dois resultados encontrados. Investigue a duplicidade.',diverge:'Data ou valor diferente. A intenção permanece incerta.',outra:'Mesmos parâmetros, outro pedido. O recibo não pertence a A17. Não repetir.'})[op]);
+      s.efeito='confirmado';s.recibo=1;s.etapa=4;
+      return fim('Um efeito único compatível e recibo relido. O crédito ainda é uma verificação separada.');
+    }
+    if(op!=='avancar')return fim('Comando desconhecido. Estado preservado.');
+    if(s.alternativa && s.etapa>=4)return fim('O ramo foi alterado. A reserva anterior está conciliada. Reveja o pedido na nova data.');
+    if(!s.protegido&&[1,4,5,6].includes(s.etapa))return fim('Proteção incompleta. Reponha a cópia antes de assumir compromisso.');
+    if(s.etapa===0){s.provaDia=s.data;s.etapa=1;return fim('Cor e saldo do sábado selecionado confirmados na ficha fictícia.');}
+    if(s.etapa===1) {
+      if(!autorizar(s))return fim('Condições de reserva incompletas. Preservar a intenção.');
+      s.tentativas=1;s.etapa=2;s.pausa=true;s.efeito='incerto';
+      return fim('O envio saiu. A resposta se perdeu. A execução entrou em pausa.');
+    }
+    if(s.etapa===2){s.pausa=false;s.etapa=3;return fim('Consulta liberada para A17. A permissão não inclui uma nova reserva.');}
+    if(s.etapa===3)return executar(s,'unico');
+    if(s.etapa===4&&s.recibo===1){s.credito=1;s.etapa=5;return fim('Crédito confirmado na fonte financeira.');}
+    if(s.etapa===5&&s.credito===1){s.preparo=1;s.etapa=6;return fim('A loja autorizou o preparo.');}
+    if(s.etapa===6&&s.preparo===1){s.entrega=1;s.etapa=7;return fim('Recebimento conferido. Pedido concluído.');}
+    return fim('Falta uma condição para continuar.');
+  }
+  function reproduzir(lista) {
+    if(!Array.isArray(lista)||lista.length>5000)throw Error('Histórico incompatível');
+    return lista.reduce((s,op)=>{if(typeof op!=='string'||!/^[a-z]{3,15}$/.test(op))throw Error('Ação inválida');return executar(s,op);},inicial());
+  }
+  function proxima(s) {
+    if(s.controle==='cancelado')return 'Rever os efeitos preservados.';
+    if(s.controle!=='livre')return 'Aguardar decisão do controle humano.';
+    if(s.etapa===7)return 'Pedido concluído. Conferir o histórico.';
+    if(s.tempo>=s.limite||s.tempo>=s.acesso)return 'Prazo encerrado. Aguardar nova missão.';
+    if(s.alternativa&&s.etapa>=4)return 'Confirmar a nova data em outra intenção.';
+    if(!s.protegido&&[1,4,5,6].includes(s.etapa))return 'Restabelecer a segunda cópia.';
+    return acoes[s.etapa];
+  }
+  return {inicial,executar,passos,acoes,reproduzir,autorizar,proxima};
+}
+if(typeof module!=='undefined')module.exports=criarMotor;
+const DATA={"id":"X07","trial":{"label":"Qual versão merece nova avaliação?","tip":"Uma regra útil deve justificar tanto a recusa quanto o avanço.","options":[["Presumir branca","Três entradas incompletas receberam liberação indevida. Reproduzir e rejeitar.","esperar"],["Bloquear tudo","Quinze casos válidos foram recusados. A candidata falha por impedir o uso autorizado.","esperar"],["Exigir evidência","141 de 141 no conjunto congelado. A aprovação é local e não demonstra comportamento em uma loja real.","avancar"]]},"views":[{"title":"Ciclo de correção","q":"A correção distingue um pedido válido de um caso incompleto?","caption":"Três regras enfrentam as mesmas provas. A linha de retorno protege a versão válida e o gabarito congelado.","nodes":[{"id":"CASO","x":194,"y":142,"w":270,"h":103,"t":"Cor em branco","sub":"A17 não pode avançar","owner":"Revisor","proof":"Duas unidades sem cor definida.","fail":"Não supor a cor que a cliente pediu.","key":"blue","icon":2},{"id":"PROVA","x":194,"y":383,"w":270,"h":103,"t":"Caso permitido","sub":"Duas brancas e saldo","owner":"Revisor","proof":"A solicitação válida não pode ser recusada.","fail":"Rejeitar regra que bloqueia todos os casos.","key":"blue","icon":1},{"id":"V0","x":580,"y":119,"w":273,"h":103,"t":"Presumir branca","sub":"Completa o dado ausente","owner":"Componente de reserva","proof":"Executar o mesmo conjunto congelado.","fail":"Reprovar se a regra enfraquecer o critério.","key":"red","icon":5},{"id":"E0","x":964,"y":119,"w":273,"h":103,"t":"Reprovada","sub":"3 permissões indevidas","owner":"Avaliador separado","proof":"A aprovação exige acerto nos dois sentidos.","fail":"Preservar as falhas e a versão anterior.","key":"red","icon":4},{"id":"BLOQUEIO","x":580,"y":271,"w":273,"h":103,"t":"Bloquear tudo","sub":"Impede os casos válidos","owner":"Componente de reserva","proof":"Executar o mesmo conjunto congelado.","fail":"Reprovar se a regra enfraquecer o critério.","key":"amber","icon":5},{"id":"E1","x":964,"y":271,"w":273,"h":103,"t":"Reprovada","sub":"15 recusas indevidas","owner":"Avaliador separado","proof":"A aprovação exige acerto nos dois sentidos.","fail":"Preservar as falhas e a versão anterior.","key":"amber","icon":4},{"id":"V1","x":580,"y":423,"w":273,"h":103,"t":"Exigir evidência","sub":"Testar a condição exata","owner":"Componente de reserva","proof":"Executar o mesmo conjunto congelado.","fail":"Reprovar se a regra enfraquecer o critério.","key":"jade","icon":5},{"id":"E2","x":964,"y":423,"w":273,"h":103,"t":"Aprovada no teste","sub":"141 de 141 casos","owner":"Avaliador separado","proof":"A aprovação exige acerto nos dois sentidos.","fail":"Preservar as falhas e a versão anterior.","key":"jade","icon":8}],"edges":[{"a":"V0","b":"E0","label":"julgar","send":"Decisão booleana","omit":"Gabarito no candidato","auth":"Avaliar em outro processo","proof":"A aprovação exige acerto nos dois sentidos.","fail":"Preservar as falhas e a versão anterior.","via":[],"key":"red","at":[775,119],"dash":false},{"a":"BLOQUEIO","b":"E1","label":"julgar","send":"Decisão booleana","omit":"Gabarito no candidato","auth":"Avaliar em outro processo","proof":"A aprovação exige acerto nos dois sentidos.","fail":"Preservar as falhas e a versão anterior.","via":[],"key":"amber","at":[775,271],"dash":false},{"a":"V1","b":"E2","label":"julgar","send":"Decisão booleana","omit":"Gabarito no candidato","auth":"Avaliar em outro processo","proof":"A aprovação exige acerto nos dois sentidos.","fail":"Preservar as falhas e a versão anterior.","via":[],"key":"jade","at":[775,423],"dash":false},{"a":"CASO","b":"V0","label":"reproduzir","send":"Entrada sem cor","omit":"Respostas","auth":"Reproduzir o defeito","proof":"Executar o mesmo conjunto congelado.","fail":"Reprovar se a regra enfraquecer o critério.","via":[[375,142],[375,119]],"key":"red","at":null,"dash":false},{"a":"CASO","b":"BLOQUEIO","label":"conter","send":"Caso incompleto","omit":"Gabarito","auth":"Variar a regra","proof":"Executar o mesmo conjunto congelado.","fail":"Reprovar se a regra enfraquecer o critério.","via":[[386,142],[386,271]],"key":"amber","at":null,"dash":false},{"a":"PROVA","b":"BLOQUEIO","label":"refutar","send":"Caso completo","omit":"Respostas","auth":"Testar casos positivos","proof":"Executar o mesmo conjunto congelado.","fail":"Reprovar se a regra enfraquecer o critério.","via":[[386,383],[386,271]],"key":"amber","at":null,"dash":false},{"a":"PROVA","b":"V1","label":"aceitar","send":"Todos os casos","omit":"Segredos","auth":"Comparar com a referência","proof":"Executar o mesmo conjunto congelado.","fail":"Reprovar se a regra enfraquecer o critério.","via":[[375,383],[375,423]],"key":"jade","at":null,"dash":false},{"a":"E2","b":"PROVA","label":"restaurar e reler","send":"Versão testada","omit":"Dados da loja","auth":"Recuperar apenas a cópia","proof":"A solicitação válida não pode ser recusada.","fail":"Rejeitar regra que bloqueia todos os casos.","via":[[964,497],[194,497]],"key":"plum","at":[595,497],"dash":true}],"bands":[[15,15,356,508,"01   REFERÊNCIA","blue"],[402,15,356,508,"02   CANDIDATAS","plum"],[789,15,356,508,"03   RESULTADO","jade"]],"notes":[],"deco":[]}],"source":"Lote 3 · Estudos 09 e 13"};
+const DOM = {
+  get: id=>document.getElementById(id),
+  all: s=>[...document.querySelectorAll(s)],
+  esc: x=>String(x).replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[a]),
+  txt: (id,s)=>{document.getElementById(id).textContent=s;},
+  html:(id,s)=>{document.getElementById(id).innerHTML=s;},
+  norm:v=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),
+  table:(heads,rows)=>'<div class="scroll" tabindex="0"><table><thead><tr>'+heads.map(s=>'<th scope="col">'+DOM.esc(s)+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map(row=>'<tr>'+row.map(s=>'<td>'+DOM.esc(s)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>',
+  dl:p=>'<dl>'+p.map(r=>'<dt>'+DOM.esc(r[0])+'</dt><dd>'+DOM.esc(r[1])+'</dd>').join('')+'</dl>',
+  options:p=>p.map(([x,y])=>'<option value="'+DOM.esc(x)+'">'+DOM.esc(y)+'</option>').join('')
+};
+const UI = (()=>{
+  const {get,all,txt,html,esc,table,dl,options}=DOM, m=criarMotor(podeReservar);
+  const storageKey='olivia-versao-1-'+DATA.id;
+  let ramos=[m.inicial()],ativo=0,indice=0,selecao='',modo=7,timer=0,zoom=1,viz=false,rever=null,escolha=-1;
+  let filmeInicio=0,filmeMs=0;
+  const extras=[];
+  const estado=()=>ramos[ativo], vista=()=>DATA.views[indice];
+  const on=(id,fn)=>get(id).addEventListener('click',fn);
+  const rolar=id=>get(id).scrollIntoView({block:'nearest'});
+  const hora=t=>String((14+Math.floor(t/60))%24).padStart(2,'0')+'h'+String(t%60).padStart(2,'0');
+  function pausar(){
+    if(timer){clearInterval(timer);timer=0;filmeMs+=performance.now()-filmeInicio;}
+    txt('assistir','Assistir');txt('filme','Pausada · '+Math.round(filmeMs/1000)+' s');
+  }
+  function rodar(op){
+    rever=null;
+    const antigo=estado();
+    ramos[ativo]=m.executar(antigo,op);
+    const s=estado();
+    if(s.etapa===antigo.etapa||s.pausa||s.etapa===7||s.controle!=='livre')pausar();
+    render(true);
+  }
+  function assistir(){
+    if(timer){pausar();return;}
+    if(!(modo&1)||estado().controle!=='livre'||estado().etapa>=7||estado().pausa||rever!==null) {
+      txt('aviso','O roteiro está retido. Volte ao quadro atual e confira a próxima ação.');return;
+    }
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){rodar('avancar');txt('filme','Um quadro por vez · movimento reduzido');return;}
+    filmeInicio=performance.now();txt('assistir','Pausar');txt('filme','Em reprodução');
+    timer=setInterval(()=>{if(estado().pausa){pausar();return;}rodar('avancar');},Number(get('vel').value));
+  }
+  function inspecionar(value,move=false){
+    const v=vista();
+    const e=value.startsWith('e:')?v.edges[Number(value.slice(2))]:null;
+    const n=v.nodes.find(n=>'n:'+n.id===value);
+    if(!e&&!n)return;
+    selecao=value;get('selecionar').value=value;get('curta').value=value;
+    const conjunto=new Set(e?[e.a,e.b]:[n.id]);
+    if(!e) v.edges.forEach(x=>{if(x.a===n.id||x.b===n.id){conjunto.add(x.a);conjunto.add(x.b);}});
+    all('[data-scene="'+indice+'"] [data-node]').forEach(g=>{
+      g.classList.toggle('on',n?g.dataset.node===n.id:conjunto.has(g.dataset.node));
+      g.classList.toggle('fade',viz&&!conjunto.has(g.dataset.node));
+    });
+    all('[data-scene="'+indice+'"] [data-edge]').forEach(g=>{
+      let x=v.edges[+g.dataset.edge],hit=e?e===x:(x.a===n.id||x.b===n.id);
+      g.classList.toggle('on',!!e&&hit);g.classList.toggle('fade',viz&&!hit);
+    });
+    txt('nomeNo',n?n.id+' · '+n.t:e.a+' → '+e.b+' · '+e.label);
+    html('inspector',dl(n?[['Função',n.sub],['Responsável',n.owner],['Prova',n.proof],['Se faltar',n.fail]]:
+      [['Enviar',e.send],['Omitir',e.omit],['Permissão',e.auth],['Conferir',e.proof],['Retorno',e.fail]]));
+    if(move){pausar();get('modo').value=String(modo|4);modos();rolar('inspecao');}
+  }
+  function change(i){
+    if(i<0||i>=DATA.views.length)return;
+    indice=i;const v=vista();
+    all('[data-scene]').forEach(a=>{a.hidden=+a.dataset.scene!==i;});
+    all('[data-view]').forEach(a=>a.setAttribute('aria-pressed',String(+a.dataset.view===i)));
+    txt('tituloMapa',v.q);txt('legenda',v.caption);
+    const opts=options(v.nodes.map(n=>['n:'+n.id,n.id+' · '+n.t]).concat(v.edges.map((e,j)=>['e:'+j,e.a+' → '+e.b+' · '+e.label])));
+    html('selecionar',opts);html('curta',opts);
+    ajustar(1);inspecionar('n:'+v.nodes[0].id);
+  }
+  function ajustar(n){
+    zoom=Math.max(.65,Math.min(2.6,n));
+    all('.canvas svg').forEach(el=>{el.style.width=(zoom*100)+'%';el.style.minWidth=zoom<1?'0px':'';});
+    txt('ajuste',zoom===1?'Ajustar':Math.round(zoom*100)+'%');
+    if(zoom===1){get('canvas').scrollLeft=0;get('canvas').scrollTop=0;}
+  }
+  function modos(){
+    modo=Number(get('modo').value);
+    if(!(modo&1))pausar();
+    get('assistir').disabled=!(modo&1);
+    get('teste').hidden=get('participar').hidden=!(modo&2);
+    get('inspecao').hidden=!(modo&4);
+    get('dupla').hidden=!(modo&6);
+    get('dupla').className=(modo&6)===6?'two':'';
+  }
+  function render(follow=false){
+    const s=estado(),i=rever===null?s.etapa:rever,p=m.passos[i];
+    txt('posicao','A17 · 0'+(i+1)+' / 08 · '+(rever===null?'Ramo '+(ativo?'B':'A'):'Revisão'));
+    txt('estado',p[1]);txt('passo',p[2]);txt('dono',p[3]+' · '+p[4]);
+    html('numeros',[['Envios',s.tentativas],['Consultas',s.consulta],['Recibos',s.recibo]].map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join(''));
+    txt('efeito','Reserva '+s.efeito+' · Pix '+(s.credito?'conferido':'relatado'));
+    txt('aviso',rever===null?s.aviso:'Quadro anterior. Os contadores mostram os efeitos acumulados.');
+    txt('avancar',rever===null?m.acoes[s.etapa]:'Voltar ao quadro atual');
+    get('avancar').disabled=rever===null&&(s.controle!=='livre'||s.etapa===7||s.tempo>=s.limite);
+    txt('proximo','Próxima ação · '+m.proxima(s)+'   /   Controle '+s.controle+'   /   '+hora(s.tempo)+'   /   Revisão '+s.rev);
+    txt('relogio',hora(s.tempo)+' · até '+hora(s.limite)+(s.tempo>=s.limite?' · encerrada':''));
+    txt('acesso',s.controle==='revogado'?'Revogada':('Até '+hora(s.acesso)+(s.tempo>=s.acesso?' · encerrada':'')));
+    const focused=document.activeElement?.dataset?.frame;
+    html('trilha',m.passos.map((k,j)=>'<button data-frame="'+j+'" class="'+(j<s.etapa?'done ':'')+(i===j&&i!==s.etapa?'past':'')+'" '+(j===s.etapa?'aria-current="step"':'')+(j>s.etapa?' disabled':'')+'><b>'+(j+1)+'</b>'+esc(k[0])+'</button>').join(''));
+    if(focused!==undefined)all('[data-frame]')[+focused]?.focus({preventScroll:true});
+    get('ramo').disabled=ramos.length>1;
+    get('trocar').disabled=get('adotar').disabled=ramos.length===1;
+    html('comparar',table(['Ramo','Quadro','Envios','Reserva','Próxima ação'],ramos.map((r,j)=>[(j===0?'A':'B')+(j===ativo?' · ativo':''),r.etapa+1,r.tentativas,r.efeito,m.proxima(r)])));
+    html('historico',s.log.length?table(['Comando','Quadro','Resultado','Hora'],s.log.map(l=>[l[0],l[1]+1,l[2],hora(l[3])])):'<p class="sub">Nenhuma ação neste ramo.</p>');
+    if(follow){
+      const n=DATA.id==='O01'?p[5]:vista().follow?.[i];
+      if(n)inspecionar('n:'+n);
+    }
+    extras.forEach(fn=>fn(s,escolha,ativo));
+  }
+  function ensaiar(i){
+    pausar();escolha=i;
+    const item=DATA.trial.options[i];
+    all('[data-test]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.test===i)));
+    txt('veredito',item[1]);get('veredito').classList.toggle('warn',item[2]!=='avancar');
+    render();
+  }
+  function iniciar(){
+    on('avancar',()=>{pausar();if(rever!==null){rever=null;render(true);}else rodar('avancar');});
+    on('assistir',assistir);on('pausar',pausar);
+    on('voltar',()=>{rever=null;render(true);});
+    on('reiniciar',()=>{pausar();filmeMs=0;ramos=[m.inicial()];ativo=0;rever=null;escolha=-1;viz=false;
+      all('[data-test]').forEach(x=>x.setAttribute('aria-pressed','false'));txt('veredito','Novo ensaio. Escolha uma hipótese.');
+      get('veredito').classList.remove('warn');get('viz').setAttribute('aria-pressed','false');txt('filme','Pausada');change(0);render(true);});
+    on('viz',()=>{viz=!viz;get('viz').setAttribute('aria-pressed',String(viz));inspecionar(selecao);});
+    on('mais',()=>ajustar(zoom+.2));on('menos',()=>ajustar(zoom-.2));
+    on('ajuste',()=>ajustar(zoom===1 && get('canvas').clientWidth<800 ? .99 : 1));
+    get('mais').setAttribute('aria-label','Mais zoom');get('menos').setAttribute('aria-label','Menos zoom');
+    on('ler',()=>{get('texto').open=true;rolar('texto');});
+    on('ampliar',()=>{const full=get('superficie').classList.toggle('focus-map');txt('ampliar',full?'Mapa e painel':'Ampliar mapa');});
+    on('ramo',()=>{pausar();if(ramos.length===1){ramos.push(m.reproduzir(estado().log.map(o=>o[0])));ativo=1;rever=null;render(true);}});
+    on('trocar',()=>{pausar();if(ramos.length===2){ativo=1-ativo;rever=null;render(true);}});
+    on('adotar',()=>{pausar();if(ramos.length===2){ativo=1;rever=null;render(true);txt('mem','B é o ramo ativo. A permanece disponível para comparação.');}});
+    let memoria='';
+    on('salvar',()=>{
+      pausar();memoria=JSON.stringify({id:DATA.id,serie:ramos.map(s=>s.log.map(o=>o[0])),ativo,indice,selecao,modo,rever,escolha});
+      try{sessionStorage.setItem(storageKey,memoria);txt('mem','Ponto salvo nesta sessão da aba. Reabrir reproduz comandos sem executar efeitos reais.');}
+      catch{txt('mem','Armazenamento indisponível. A cópia fica em memória até fechar ou recarregar.');}
+    });
+    on('abrir',()=>{
+      pausar();
+      try{
+        const x=JSON.parse(memoria||sessionStorage.getItem(storageKey));
+        if(!x||x.id!==DATA.id||![1,2].includes(x.serie.length)||!Number.isInteger(x.ativo)||!x.serie[x.ativo]||
+          !Number.isInteger(x.indice)||!DATA.views[x.indice]||!Number.isInteger(x.modo)||x.modo<1||x.modo>7||typeof x.selecao!=='string'||
+          !Number.isInteger(x.escolha)||x.escolha< -1||x.escolha>=DATA.trial.options.length)throw Error();
+        let novos=x.serie.map(m.reproduzir);
+        if(x.rever!==null&&(!Number.isInteger(x.rever)||x.rever<0||x.rever>novos[x.ativo].etapa))throw Error();
+        ramos=novos;ativo=x.ativo;rever=x.rever;get('modo').value=String(x.modo);modos();change(x.indice);inspecionar(x.selecao);
+        escolha=x.escolha;if(escolha>=0)ensaiar(escolha);
+        else{all('[data-test]').forEach(x=>x.setAttribute('aria-pressed','false'));txt('veredito','Nenhuma alternativa escolhida.');get('veredito').classList.remove('warn');}
+        render();txt('mem','Ponto recuperado. A reprodução continua parada.');
+      }catch{txt('mem','Não há ponto compatível nesta aba. O pedido atual permanece preservado.');}
+    });
+    for(let id of ['curta','selecionar'])get(id).addEventListener('change',e=>inspecionar(e.target.value,id==='curta'));
+    get('modo').addEventListener('change',modos);get('vel').addEventListener('change',pausar);
+    document.addEventListener('click',e=>{
+      const t=e.target.closest('[data-op],[data-frame],[data-node],[data-edge],[data-test],[data-view]');
+      if(!t||t.disabled)return;
+      const z=t.dataset;
+      pausar();
+      if(z.op)rodar(z.op);
+      if(z.view!==undefined)change(+z.view);
+      if(z.test!==undefined)ensaiar(+z.test);
+      if(z.frame!==undefined&&+z.frame<=estado().etapa){rever=estado().etapa===+z.frame?null:+z.frame;render(true);}
+      if(z.node)inspecionar('n:'+z.node,true);
+      if(z.edge!==undefined)inspecionar('e:'+z.edge,true);
+    });
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape')pausar();
+      if((e.key==='Enter'||e.key===' ')&&e.target.matches('g[role="button"]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}
+      else if(e.key===' '&&e.target===document.body){e.preventDefault();assistir();}
+    });
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)pausar();});
+    change(0);modos();render(true);
+  }
+  return {iniciar,estado,vista,m,rodar,change,render,inspecionar,pausar,ensaiar,aoMudar:fn=>extras.push(fn)};
+})();
+function sucessao(m,modo){
+  const ops=['avancar','avancar','troca'];
+  const pos={anterior:['antigo'],pausa:['interromper','avancar'],antiga:['revogar','avancar'],
+    atraso:['avancar','zero'],confirmado:['avancar','unico']};
+  if(!Object.hasOwn(pos,modo))throw Error('Condição desconhecida');
+  return m.reproduzir(ops.concat(pos[modo]));
+}
+if(typeof module!=='undefined')module.exports=sucessao;
+if(typeof document!=='undefined')(()=>{
+  const {get,html,dl}=DOM;
+  function exibir(){
+    const s=sucessao(UI.m,get('sucessao').value);
+    const atual=DATA.cicloBase||1;
+    html('diagnostico',dl([['Responsável','Posse '+(atual+s.escritor-1)+' · controle '+s.controle],['Resultado',s.aviso],
+      ['Registro',s.tentativas+' envio · '+s.consulta+' consulta(s) · '+s.recibo+' recibo(s)'],['Próxima ação',UI.m.proxima(s)]]));
+    get('diagnostico').classList.toggle('warn',!s.recibo);
+  }
+  get('sucessao').onchange=exibir;exibir();
+})();
+UI.iniciar();</script></body></html>

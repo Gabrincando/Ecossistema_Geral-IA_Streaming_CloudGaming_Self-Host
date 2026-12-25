@@ -1,0 +1,3 @@
+<details class="block" id="comparacao"><summary>Antes e depois · compare uma única mudança</summary><div class="content"><p>Dois ramos começam no mesmo ponto. O ensaio altera uma condição do ramo B e mantém A para conferência.</p>
+<div class="tools prompt"><label for="variavel">Condição</label><select id="variavel"><option value="cor">Cor da unidade</option><option value="data">Data do pedido</option><option value="zero">Nada visível após enviar</option><option value="unico">Recibo compatível</option><option value="dois">Duplicidade</option></select></div>
+<div id="antes" aria-live="polite"></div><p id="conclusao" class="result"></p></div></details>

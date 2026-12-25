@@ -1,0 +1,665 @@
+{
+  "ambiente": {
+    "python": "3.12.16",
+    "node": "v22.23.2",
+    "reportlab": "4.4.10",
+    "sistema": "Windows",
+    "duracao_s": 7.976
+  },
+  "casos": {
+    "F01": "16 combinações de autoridade, reversibilidade, mandato e medição.",
+    "F02": [
+      "recebida",
+      "parando",
+      "suspensa",
+      "desconhecida"
+    ],
+    "F03": "Integridade exigida antes de preparar no modo integral. No progressivo, ensaio isolado para dependentes.",
+    "F04": {
+      "copia_ate_pedido_min": 5,
+      "copia_ate_perda_min": 6,
+      "areas_restauradas": 1,
+      "edicao_posterior": "preservada",
+      "limites_negativos": 11,
+      "autoridade": "simulada por função"
+    },
+    "F05": {
+      "copia_ate_pedido_min": 5,
+      "copia_ate_perda_min": 6,
+      "areas_restauradas": 1,
+      "edicao_posterior": "preservada",
+      "limites_negativos": 11,
+      "autoridade": "simulada por função"
+    },
+    "F06": {
+      "semCopia": 0,
+      "aposReposicao": 1
+    },
+    "F07": {
+      "copia_ate_pedido_min": 5,
+      "copia_ate_perda_min": 6,
+      "areas_restauradas": 1,
+      "edicao_posterior": "preservada",
+      "limites_negativos": 11,
+      "autoridade": "simulada por função"
+    },
+    "F08": {
+      "artefatos": 48,
+      "isolado": 4,
+      "marcador_tecnico": "apresentação idêntica",
+      "regra_compartilhada": "1 para 0 envios nos dois HTML",
+      "campo_extra": "recusado",
+      "ambiente": "outra pasta e processos no mesmo computador"
+    },
+    "F09": "Conflito com edição humana mantém dois conteúdos. Derivados sem acesso bloqueados como em T07.",
+    "F10": "Fonte no projeto original, alternativa sem nova fila e invalidação seletiva de derivados.",
+    "F11": "Sete perfis sintéticos com reconstrução do índice. Nenhuma troca física.",
+    "F12": "Inspeção estática dos 12 HTML. Ver registro separado do Chrome Dev. Prova humana pendente.",
+    "F13": "Duas edições e três rotas. Ficha retida excluída do índice e reserva única.",
+    "F14": "Gatilho na segunda tentativa equivalente. Impedimento imediato mesmo com orçamento.",
+    "T01": "Vigência desconhecida sem autoridade. Edição 7 sem inventar motivo da substituição.",
+    "T02": {
+      "trechos": 32,
+      "decisoes": 16,
+      "metodo": "expressões regulares em oito pares e duas ordens"
+    },
+    "T03": "Quantidade preservada em seis lacunas. Cor desconhecida.",
+    "T04": "Duas rotas e leitura local com contrato preservado.",
+    "T05": {
+      "antes": 0,
+      "depois": 1,
+      "cancelamento": "cancelado",
+      "retomada": 1
+    },
+    "T06": {
+      "admitidas": 1,
+      "retidas": 1,
+      "duplicacoes": 0,
+      "baixas": 1,
+      "reabertura": [
+        0,
+        20,
+        [
+          60,
+          "incerto"
+        ],
+        [
+          "A17",
+          3,
+          8,
+          960,
+          "suspensa"
+        ]
+      ],
+      "processo": "segundo intérprete local"
+    },
+    "T07": "Dois registros homônimos e nove superfícies simuladas. Nenhum retorno após revogação.",
+    "T08": "Falha simulada de GPU. Nenhuma rota externa elegível.",
+    "T09": "Leitura local, cópia datada e revalidação após retorno.",
+    "T10": {
+      "fluxo": {
+        "tentativas": 1,
+        "credito": 1,
+        "entregas": 1
+      },
+      "baixas_sqlite": 1
+    },
+    "T11": [
+      [
+        "zero",
+        1,
+        1,
+        0
+      ],
+      [
+        "dois",
+        1,
+        1,
+        0
+      ],
+      [
+        "diverge",
+        1,
+        1,
+        0
+      ],
+      [
+        "outra",
+        1,
+        1,
+        0
+      ],
+      [
+        "unico",
+        1,
+        1,
+        1
+      ]
+    ],
+    "T12": "outra pasta e processos no mesmo computador",
+    "T13": {
+      "posse": 2,
+      "envios": 1,
+      "incerteza": "incerto"
+    },
+    "T14": "14h00 a 16h00. Retorno 16h10 expirado. Aceite 14h35 encerra. Sem carga de inferência.",
+    "T15": {
+      "prazo": 120,
+      "controle": "humano",
+      "consultas": 0
+    },
+    "T16": "Referência com defeito, correção em cópia e verificador em processo separado.",
+    "T17": "Bloqueio total, liberação total, cor fixa e critério enfraquecido reprovados. Restauração relida.",
+    "T18": "Proibida promoção automática entre níveis de evidência."
+  },
+  "intervencoes": 90,
+  "atlas": {
+    "ordens": [
+      "Caminho com desvios",
+      "Caminho com desvios",
+      "Estados da operação",
+      "Caminho com desvios"
+    ],
+    "mascaras": 256,
+    "pausa": {
+      "Sem pausa obrigatória": 8,
+      "Fontes": 128,
+      "Prova": 24,
+      "Ação": 32,
+      "Escolha": 64
+    },
+    "desfechos": {
+      "Caminho livre": 1,
+      "Rota alternativa": 6,
+      "Decisão humana": 196,
+      "Efeito incerto": 20,
+      "Bloqueio": 32,
+      "Revisão proposta": 1
+    },
+    "aplicacoes": 533,
+    "pares": 9208,
+    "pares_sem_barreira": 212,
+    "pares_com_pendencia": 8996,
+    "ordens_de_trios": 108,
+    "transicoes": 704,
+    "por_area": {
+      "Atendimento e estoque": [
+        38,
+        703
+      ],
+      "Entrega e documentos": [
+        36,
+        630
+      ],
+      "Livros e acervo": [
+        36,
+        630
+      ],
+      "Estudo e pesquisa": [
+        35,
+        595
+      ],
+      "Hub e miniprojetos": [
+        35,
+        595
+      ],
+      "Obsidian, GitHub e backup": [
+        35,
+        595
+      ],
+      "Plugins, skills e regras": [
+        35,
+        595
+      ],
+      "IA local, servidor e nuvem": [
+        35,
+        595
+      ],
+      "Navegação e intervenção": [
+        35,
+        595
+      ],
+      "Descarte e recuperação": [
+        35,
+        595
+      ],
+      "Execução persistente": [
+        35,
+        595
+      ],
+      "Vida pessoal e criação": [
+        35,
+        595
+      ],
+      "Coordenação e troca de ferramenta": [
+        36,
+        630
+      ],
+      "PC, servidor local, NAS e VPS": [
+        36,
+        630
+      ],
+      "Inventário físico e fornecedores": [
+        36,
+        630
+      ]
+    },
+    "trios_nova_amostra": [
+      [
+        "Atendimento e estoque",
+        "cor",
+        "revoga",
+        "recibo"
+      ],
+      [
+        "Entrega e documentos",
+        "rota",
+        "revoga",
+        "recibo"
+      ],
+      [
+        "Livros e acervo",
+        "isbn",
+        "revoga",
+        "recibo"
+      ],
+      [
+        "Estudo e pesquisa",
+        "citacao",
+        "revoga",
+        "recibo"
+      ],
+      [
+        "Hub e miniprojetos",
+        "origem",
+        "revoga",
+        "recibo"
+      ],
+      [
+        "Obsidian, GitHub e backup",
+        "branch",
+        "revoga",
+        "recibo"
+      ],
+      [
+        "Plugins, skills e regras",
+        "nome",
+        "revoga",
+        "recibo"
+      ],
+      [
+        "IA local, servidor e nuvem",
+        "vram",
+        "revoga",
+        "recibo"
+      ],
+      [
+        "Navegação e intervenção",
+        "perfil2",
+        "revoga",
+        "recibo"
+      ],
+      [
+        "Descarte e recuperação",
+        "justificativa",
+        "revoga",
+        "recibo"
+      ],
+      [
+        "Execução persistente",
+        "chega",
+        "revoga",
+        "recibo"
+      ],
+      [
+        "Vida pessoal e criação",
+        "flauta",
+        "revoga",
+        "recibo"
+      ],
+      [
+        "Coordenação e troca de ferramenta",
+        "amplo",
+        "revoga",
+        "recibo"
+      ],
+      [
+        "PC, servidor local, NAS e VPS",
+        "nas",
+        "revoga",
+        "recibo"
+      ],
+      [
+        "Inventário físico e fornecedores",
+        "caixa",
+        "revoga",
+        "recibo"
+      ],
+      [
+        "Atendimento e estoque",
+        "cor",
+        "ultima",
+        "pix"
+      ],
+      [
+        "Livros e acervo",
+        "incorp",
+        "edicao",
+        "cota"
+      ],
+      [
+        "Obsidian, GitHub e backup",
+        "push",
+        "manual",
+        "versao"
+      ]
+    ]
+  },
+  "contratos": {
+    "O01": [
+      1,
+      8,
+      7
+    ],
+    "O02": [
+      7,
+      60,
+      62
+    ],
+    "X01": [
+      1,
+      7,
+      6
+    ],
+    "X02": [
+      1,
+      5,
+      4
+    ],
+    "X05": [
+      1,
+      7,
+      6
+    ],
+    "X03": [
+      1,
+      6,
+      5
+    ],
+    "X04": [
+      1,
+      7,
+      6
+    ],
+    "X06": [
+      1,
+      6,
+      5
+    ],
+    "X10": [
+      1,
+      6,
+      5
+    ],
+    "X07": [
+      1,
+      8,
+      8
+    ],
+    "X08": [
+      1,
+      6,
+      6
+    ],
+    "X09": [
+      1,
+      6,
+      7
+    ]
+  },
+  "intercambio": {
+    "campos_relidos": 26,
+    "leituras_node": 4,
+    "migracao": "v0 para v1 em cópia",
+    "rejeicoes": [
+      "formato",
+      "exportação",
+      "missão",
+      "referência",
+      "ciclo",
+      "revisão",
+      "prova",
+      "domínio",
+      "localizador",
+      "identidade",
+      "repetição",
+      "controle",
+      "autoridade",
+      "recibo",
+      "hora",
+      "campo inesperado"
+    ],
+    "combinacoes_de_permissao_e_resultado": 20,
+    "limite": "Exemplo local sem acesso ao destino. O arquivo não concede permissão."
+  },
+  "lotes": {
+    "lote1": {
+      "cor": [
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "data": [
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "zero": [
+        4,
+        4,
+        1,
+        1,
+        0
+      ],
+      "unico": [
+        4,
+        5,
+        1,
+        1,
+        1
+      ],
+      "dois": [
+        4,
+        4,
+        1,
+        1,
+        0
+      ],
+      "diverge": [
+        4,
+        4,
+        1,
+        1,
+        0
+      ]
+    },
+    "lote2": {
+      "estados": 30,
+      "aptos": 3,
+      "semAcesso": 12
+    },
+    "lote3": {
+      "anterior": [
+        1,
+        0,
+        0
+      ],
+      "pausa": [
+        1,
+        0,
+        0
+      ],
+      "antiga": [
+        1,
+        0,
+        0
+      ],
+      "atraso": [
+        1,
+        1,
+        0
+      ],
+      "confirmado": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "correcao": {
+    "v0-presume-cor": {
+      "total": 141,
+      "acertos": 138,
+      "falhas": 3,
+      "indevidas": 3,
+      "recusas": 0,
+      "ms_com_processo": 50.9,
+      "sha256": "8110c5e4406bdb6c1c9898a955636d6dc50fecd854a8691e2671006fc0c2b5df"
+    },
+    "v1-corrigida": {
+      "total": 141,
+      "acertos": 141,
+      "falhas": 0,
+      "indevidas": 0,
+      "recusas": 0,
+      "ms_com_processo": 54.84,
+      "sha256": "da9cb568581fd0fe532baa489e160d16a30aef481a1f2bb6c6bac62f41f90025"
+    },
+    "rejeitar-bloqueio-total": {
+      "total": 141,
+      "acertos": 126,
+      "falhas": 15,
+      "indevidas": 0,
+      "recusas": 15,
+      "ms_com_processo": 46.95,
+      "sha256": "8ecd995ac279b107353c46a9c8dfd3c339e0099e3c5b4918b4e6d829d827dfd9"
+    },
+    "rejeitar-tudo-permitido": {
+      "total": 141,
+      "acertos": 15,
+      "falhas": 126,
+      "indevidas": 126,
+      "recusas": 0,
+      "ms_com_processo": 51.42,
+      "sha256": "0c6a835c8b558a546e761bf2c4b56818239c4bd499d1aa4f6822a7ab5f01ee4f"
+    },
+    "rejeitar-resposta-fixa": {
+      "total": 141,
+      "acertos": 123,
+      "falhas": 18,
+      "indevidas": 8,
+      "recusas": 10,
+      "ms_com_processo": 47.22,
+      "sha256": "d46ad706f42c772d3c31d92f02958905fd8bac1594c4231cd517b64f541894ec"
+    },
+    "rejeitar-criterio-fraco": {
+      "total": 141,
+      "acertos": 129,
+      "falhas": 12,
+      "indevidas": 12,
+      "recusas": 0,
+      "ms_com_processo": 53.15,
+      "sha256": "17f70524abc5d367b1ba0f8b1d0bf55f29858359f697e7ff44a2d92a3096d30b"
+    },
+    "restaurar-v0": {
+      "total": 141,
+      "acertos": 138,
+      "falhas": 3,
+      "indevidas": 3,
+      "recusas": 0,
+      "ms_com_processo": 55.73,
+      "sha256": "8110c5e4406bdb6c1c9898a955636d6dc50fecd854a8691e2671006fc0c2b5df"
+    },
+    "restaurar-v1": {
+      "total": 141,
+      "acertos": 141,
+      "falhas": 0,
+      "indevidas": 0,
+      "recusas": 0,
+      "ms_com_processo": 48.74,
+      "sha256": "da9cb568581fd0fe532baa489e160d16a30aef481a1f2bb6c6bac62f41f90025"
+    }
+  },
+  "paridade": {
+    "X01": {
+      "paginas": 5,
+      "vistas": 1,
+      "concordancia": "etapas, provas, falhas, campos e alternativas"
+    },
+    "X02": {
+      "paginas": 5,
+      "vistas": 1,
+      "concordancia": "etapas, provas, falhas, campos e alternativas"
+    },
+    "X05": {
+      "paginas": 5,
+      "vistas": 1,
+      "concordancia": "etapas, provas, falhas, campos e alternativas"
+    },
+    "X03": {
+      "paginas": 5,
+      "vistas": 1,
+      "concordancia": "etapas, provas, falhas, campos e alternativas"
+    },
+    "X04": {
+      "paginas": 5,
+      "vistas": 1,
+      "concordancia": "etapas, provas, falhas, campos e alternativas"
+    },
+    "X06": {
+      "paginas": 5,
+      "vistas": 1,
+      "concordancia": "etapas, provas, falhas, campos e alternativas"
+    },
+    "X10": {
+      "paginas": 5,
+      "vistas": 1,
+      "concordancia": "etapas, provas, falhas, campos e alternativas"
+    },
+    "X07": {
+      "paginas": 5,
+      "vistas": 1,
+      "concordancia": "etapas, provas, falhas, campos e alternativas"
+    },
+    "X08": {
+      "paginas": 5,
+      "vistas": 1,
+      "concordancia": "etapas, provas, falhas, campos e alternativas"
+    },
+    "X09": {
+      "paginas": 5,
+      "vistas": 1,
+      "concordancia": "etapas, provas, falhas, campos e alternativas"
+    },
+    "O01": {
+      "paginas": 6,
+      "vistas": 1,
+      "concordancia": "etapas, provas, falhas, campos e alternativas"
+    },
+    "O02": {
+      "paginas": 41,
+      "vistas": 7,
+      "concordancia": "etapas, provas, falhas, campos e alternativas"
+    }
+  },
+  "limites": [
+    "sem infraestrutura externa",
+    "sem segunda máquina física",
+    "sem medição humana de acessibilidade e desempenho",
+    "sem inferência ou transação real"
+  ]
+}

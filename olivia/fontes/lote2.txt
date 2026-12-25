@@ -1,0 +1,1 @@
+Consulte a mesma ficha por título, atributo ou pedido. Confira responsável, trecho e revisão antes de avançar. O estoque pode receber apenas o identificador, a quantidade, a cor e a data. Revogação ou observador sem permissão bloqueiam a consulta e os derivados.

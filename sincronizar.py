@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path, PurePosixPath
 import posixpath
@@ -45,6 +46,88 @@ PERMITIDOS = OBRIGATORIOS | MATERIAIS_ENSAIO | {
     "windows/Inventario-Olivia.ps1", "windows/Piloto-PC.md",
     "windows/Piloto-PC.ps1", "windows/Testar-Piloto-PC.ps1", RECIBOS,
 } | RECONCILIACAO
+
+# Só a distribuição final. A validação de revisões anteriores não exige esta pasta.
+MANIFESTO_OLIVIA = "olivia/manifesto.json"
+SHA_MANIFESTO_OLIVIA = "90d0810733368d43b32c805684daed24eb2eae201256ff86c2c4e964c1652b49"
+PASTAS_OLIVIA = {
+    "olivia": (
+        "CHANGELOG.md", "README.md", "manifesto.json", "verificar.py",
+    ),
+    "olivia/atlas": (
+        "Catalogo-113.csv", "Cenarios-256.csv", "README.md", "Ranking-20.csv", "estudos.json",
+        "resultados.md",
+    ),
+    "olivia/diagramas": (
+        "README.md",
+    ),
+    "olivia/diagramas/experimentos/lote-01/x01": (
+        "x01.html", "x01.md", "x01.pdf", "x01.svg",
+    ),
+    "olivia/diagramas/experimentos/lote-01/x02": (
+        "x02.html", "x02.md", "x02.pdf", "x02.svg",
+    ),
+    "olivia/diagramas/experimentos/lote-01/x05": (
+        "x05.html", "x05.md", "x05.pdf", "x05.svg",
+    ),
+    "olivia/diagramas/experimentos/lote-02/x03": (
+        "x03.html", "x03.md", "x03.pdf", "x03.svg",
+    ),
+    "olivia/diagramas/experimentos/lote-02/x04": (
+        "x04.html", "x04.md", "x04.pdf", "x04.svg",
+    ),
+    "olivia/diagramas/experimentos/lote-02/x06": (
+        "x06.html", "x06.md", "x06.pdf", "x06.svg",
+    ),
+    "olivia/diagramas/experimentos/lote-02/x10": (
+        "x10.html", "x10.md", "x10.pdf", "x10.svg",
+    ),
+    "olivia/diagramas/experimentos/lote-03/x07": (
+        "x07.html", "x07.md", "x07.pdf", "x07.svg",
+    ),
+    "olivia/diagramas/experimentos/lote-03/x08": (
+        "x08.html", "x08.md", "x08.pdf", "x08.svg",
+    ),
+    "olivia/diagramas/experimentos/lote-03/x09": (
+        "x09.html", "x09.md", "x09.pdf", "x09.svg",
+    ),
+    "olivia/diagramas/oficiais/apresentacao": (
+        "o01.html", "o01.md", "o01.pdf", "o01.svg",
+    ),
+    "olivia/diagramas/oficiais/tecnico": (
+        "o02.html", "o02.md", "o02.pdf", "o02.svg",
+    ),
+    "olivia/docs": (
+        "architecture.md", "coordination.md", "criterios.md", "decisions.md", "feature-map.md",
+        "getting-started.md", "glossary.md", "limitations.md", "navigation.md", "privacy.md",
+        "recovery.md", "references.md",
+    ),
+    "olivia/docs/cadernos": (
+        "a1.md", "a2.md", "a3.md", "a4.md", "a5.md", "a6.md", "h2.md", "h3.md", "h4.md",
+    ),
+    "olivia/fontes": (
+        "README.md", "apresentacao.py", "arquitetura.py", "contratos.json", "edicoes.py",
+        "engenharia.js", "esquema.json", "experimentos.py", "gerar.py", "grafico.py", "grupo1.py",
+        "grupo2.py", "grupo3.py", "lote1.inc", "lote1.js", "lote1.txt", "lote2.inc", "lote2.js",
+        "lote2.txt", "lote3.inc", "lote3.js", "lote3.txt", "mascaras.js", "motor.js", "pagina.py",
+        "painel.js", "reserva.cjs", "tecnico.inc", "tema.css",
+    ),
+    "olivia/laboratorio": (
+        "README.md", "atlas.py", "congelado.json", "contraprovas.json", "contratos.cjs",
+        "correcao.py", "estado.py", "intercambio.py", "julgar.cjs", "lote1.cjs", "lote2.cjs",
+        "lote3.cjs", "politicas.py", "reconstruir.py", "reler.cjs", "reproducao.md",
+        "retomada.json", "rodar.py", "roteiro.cjs",
+    ),
+    "olivia/templates": (
+        "README.md",
+    ),
+    "olivia/verificacao": (
+        "cobertura.md", "etapas.json", "navegador.json", "paridade.md", "resultados.json",
+    ),
+}
+EDICAO_OLIVIA = {f"{pasta}/{nome}" for pasta, nomes in PASTAS_OLIVIA.items() for nome in nomes}
+PERMITIDOS |= EDICAO_OLIVIA
+
 PADROES_PRIVADOS = {
     "chave privada": r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----",
     "credencial reconhecível": r"\b(?:gh[pousr]_[a-zA-Z0-9]{30,}|github_pat_[a-zA-Z0-9_]{50,}|sk-(?:proj-)?[a-zA-Z0-9_-]{32,})\b",
@@ -188,10 +271,32 @@ def conferir_mensagem_do_commit(raiz, revisao):
     return True
 
 
+def conferir_distribuicao(dados):
+    presentes = EDICAO_OLIVIA.intersection(dados)
+    if not presentes:
+        return
+    if presentes != EDICAO_OLIVIA:
+        raise Falha("Distribuição da Oliv’IA incompleta. Preserve a edição anterior.")
+    manifesto = dados[MANIFESTO_OLIVIA]
+    if hashlib.sha256(manifesto).hexdigest() != SHA_MANIFESTO_OLIVIA:
+        raise Falha("O manifesto da Oliv’IA diverge da edição revisada.")
+    itens = json.loads(manifesto)["arquivos"]
+    if {"olivia/" + nome for nome in itens} != EDICAO_OLIVIA - {MANIFESTO_OLIVIA}:
+        raise Falha("Inventário divergente na distribuição da Oliv’IA.")
+    for nome, item in itens.items():
+        conteudo = dados["olivia/" + nome]
+        if len(conteudo) != item["bytes"] or hashlib.sha256(conteudo).hexdigest() != item["sha256"]:
+            raise Falha(f"Arquivo divergente na distribuição da Oliv’IA em {nome}.")
+
+
 def conferir_textos(dados):
     validar_nomes(set(dados))
+    conferir_distribuicao(dados)
     textos = {}
     for nome, conteudo in dados.items():
+        if nome in EDICAO_OLIVIA and nome.endswith(".pdf"):
+            # Somente os doze PDFs verificados byte a byte pelo manifesto fixado.
+            continue
         if nome == IMAGEM:
             if hashlib.sha256(conteudo).hexdigest() != SHA_IMAGEM:
                 raise Falha("A imagem diverge do painel fictício aprovado para publicação.")
